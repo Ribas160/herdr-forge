@@ -1,0 +1,42 @@
+{
+  "name": "MergeRequestConnection",
+  "kind": "OBJECT",
+  "fields": [
+    {
+      "name": "count",
+      "type": "Int!",
+      "args": [
+        {
+          "name": "limit",
+          "type": "Int"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "edges",
+      "type": "[MergeRequestEdge]",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "nodes",
+      "type": "[MergeRequest]",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "pageInfo",
+      "type": "PageInfo!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "totalTimeToMerge",
+      "type": "Float",
+      "args": [],
+      "deprecated": false
+    }
+  ],
+  "interfaces": []
+}

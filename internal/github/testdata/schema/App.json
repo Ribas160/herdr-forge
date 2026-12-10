@@ -1,0 +1,107 @@
+{
+  "name": "App",
+  "kind": "OBJECT",
+  "fields": [
+    {
+      "name": "clientId",
+      "type": "String",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "createdAt",
+      "type": "DateTime!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "databaseId",
+      "type": "Int",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "description",
+      "type": "String",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "id",
+      "type": "ID!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "ipAllowListEntries",
+      "type": "IpAllowListEntryConnection!",
+      "args": [
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        },
+        {
+          "name": "orderBy",
+          "type": "IpAllowListEntryOrder"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "logoBackgroundColor",
+      "type": "String!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "logoUrl",
+      "type": "URI!",
+      "args": [
+        {
+          "name": "size",
+          "type": "Int"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "name",
+      "type": "String!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "slug",
+      "type": "String!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "updatedAt",
+      "type": "DateTime!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "url",
+      "type": "URI!",
+      "args": [],
+      "deprecated": false
+    }
+  ],
+  "interfaces": [
+    "Node"
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "name": "CheckStatusState",
+  "kind": "ENUM",
+  "enumValues": [
+    {
+      "name": "REQUESTED",
+      "description": "The check suite or run has been requested.",
+      "deprecated": false
+    },
+    {
+      "name": "QUEUED",
+      "description": "The check suite or run has been queued.",
+      "deprecated": false
+    },
+    {
+      "name": "IN_PROGRESS",
+      "description": "The check suite or run is in progress.",
+      "deprecated": false
+    },
+    {
+      "name": "COMPLETED",
+      "description": "The check suite or run has been completed.",
+      "deprecated": false
+    },
+    {
+      "name": "WAITING",
+      "description": "The check suite or run is in waiting state.",
+      "deprecated": false
+    },
+    {
+      "name": "PENDING",
+      "description": "The check suite or run is in pending state.",
+      "deprecated": false
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+query SearchUsers($search: String!) {
+  users(search: $search, active: true, humans: true, first: 20) { nodes { username name } }
+}

@@ -1,0 +1,21 @@
+{
+  "name": "PullRequestReviewDecision",
+  "kind": "ENUM",
+  "enumValues": [
+    {
+      "name": "CHANGES_REQUESTED",
+      "description": "Changes have been requested on the pull request.",
+      "deprecated": false
+    },
+    {
+      "name": "APPROVED",
+      "description": "The pull request has received an approving review.",
+      "deprecated": false
+    },
+    {
+      "name": "REVIEW_REQUIRED",
+      "description": "A review is required before the pull request can be merged.",
+      "deprecated": false
+    }
+  ]
+}

@@ -1,0 +1,269 @@
+{
+  "name": "Note",
+  "kind": "OBJECT",
+  "fields": [
+    {
+      "name": "agentPresence",
+      "type": "DuoWorkflowAgentPresence",
+      "args": [],
+      "deprecated": true
+    },
+    {
+      "name": "author",
+      "type": "UserCore",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "authorIsContributor",
+      "type": "Boolean",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "awardEmoji",
+      "type": "AwardEmojiConnection",
+      "args": [
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "body",
+      "type": "String!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "bodyFirstLineHtml",
+      "type": "String!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "bodyHtml",
+      "type": "String",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "createdAt",
+      "type": "Time!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "discussion",
+      "type": "Discussion",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "duoCreatedSession",
+      "type": "DuoWorkflow",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "duoTriggeredSession",
+      "type": "DuoWorkflow",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "duoWorkflowLinks",
+      "type": "DuoWorkflowNoteLinkConnection",
+      "args": [
+        {
+          "name": "linkType",
+          "type": "DuoWorkflowNoteLinkType"
+        },
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "externalAuthor",
+      "type": "String",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "id",
+      "type": "NoteID!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "imported",
+      "type": "Boolean",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "internal",
+      "type": "Boolean",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "lastEditedAt",
+      "type": "Time",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "lastEditedBy",
+      "type": "UserCore",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "maxAccessLevelOfAuthor",
+      "type": "String",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "noteableId",
+      "type": "Int",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "noteableType",
+      "type": "String!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "position",
+      "type": "DiffPosition",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "project",
+      "type": "Project",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "resolvable",
+      "type": "Boolean!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "resolved",
+      "type": "Boolean!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "resolvedAt",
+      "type": "Time",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "resolvedBy",
+      "type": "UserCore",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "suggestions",
+      "type": "SuggestionConnection",
+      "args": [
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "system",
+      "type": "Boolean!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "systemNoteIconName",
+      "type": "String",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "systemNoteMetadata",
+      "type": "SystemNoteMetadata",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "updatedAt",
+      "type": "Time!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "url",
+      "type": "String",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "userPermissions",
+      "type": "NotePermissions!",
+      "args": [],
+      "deprecated": false
+    }
+  ],
+  "interfaces": [
+    "BaseNoteInterface",
+    "ResolvableInterface"
+  ]
+}

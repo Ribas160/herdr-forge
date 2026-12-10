@@ -1,0 +1,134 @@
+{
+  "ListClosed": {
+    "data": {
+      "list": {
+        "nodes": [
+          {
+            "fullPath": "acme/platform/services/orders",
+            "g0": {
+              "count": 0,
+              "nodes": []
+            }
+          },
+          {
+            "fullPath": "acme/group/repo-9",
+            "g0": {
+              "count": 0,
+              "nodes": []
+            }
+          }
+        ]
+      }
+    }
+  },
+  "ListMerged": {
+    "data": {
+      "list": {
+        "nodes": [
+          {
+            "fullPath": "acme/platform/services/orders",
+            "g0": {
+              "count": 1,
+              "nodes": [
+                {
+                  "iid": "119",
+                  "title": "Scrubbed merge request title 18",
+                  "webUrl": "https://gitlab.example.com/acme/platform/services/orders/-/merge_requests/119",
+                  "draft": false,
+                  "state": "merged",
+                  "project": {
+                    "fullPath": "acme/platform/services/orders"
+                  },
+                  "author": {
+                    "username": "carol"
+                  },
+                  "reviewers": {
+                    "nodes": []
+                  },
+                  "sourceBranch": "feature/change-12",
+                  "targetBranch": "master",
+                  "updatedAt": "2026-12-09T14:17:27Z",
+                  "conflicts": false,
+                  "detailedMergeStatus": "NOT_OPEN",
+                  "headPipeline": null,
+                  "approvalsLeft": 0,
+                  "approvalsRequired": 0,
+                  "userNotesCount": 0,
+                  "resolvedDiscussionsCount": 0,
+                  "resolvableDiscussionsCount": 0,
+                  "diffStatsSummary": {
+                    "additions": 22,
+                    "deletions": 11,
+                    "fileCount": 3
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "fullPath": "acme/group/repo-9",
+            "g0": {
+              "count": 0,
+              "nodes": []
+            }
+          }
+        ]
+      }
+    }
+  },
+  "ListOpened": {
+    "data": {
+      "list": {
+        "nodes": [
+          {
+            "fullPath": "acme/platform/services/orders",
+            "g0": {
+              "count": 0,
+              "nodes": []
+            }
+          },
+          {
+            "fullPath": "acme/group/repo-9",
+            "g0": {
+              "count": 1,
+              "nodes": [
+                {
+                  "iid": "120",
+                  "title": "Scrubbed merge request title 19",
+                  "webUrl": "https://gitlab.example.com/acme/group/repo-9/-/merge_requests/120",
+                  "draft": false,
+                  "state": "opened",
+                  "project": {
+                    "fullPath": "acme/group/repo-9"
+                  },
+                  "author": {
+                    "username": "dave"
+                  },
+                  "reviewers": {
+                    "nodes": []
+                  },
+                  "sourceBranch": "feature/change-13",
+                  "targetBranch": "master",
+                  "updatedAt": "2026-12-08T16:21:09Z",
+                  "conflicts": false,
+                  "detailedMergeStatus": "UNCHECKED",
+                  "headPipeline": null,
+                  "approvalsLeft": 0,
+                  "approvalsRequired": 0,
+                  "userNotesCount": 0,
+                  "resolvedDiscussionsCount": 0,
+                  "resolvableDiscussionsCount": 0,
+                  "diffStatsSummary": {
+                    "additions": 17586,
+                    "deletions": 87,
+                    "fileCount": 73
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  }
+}

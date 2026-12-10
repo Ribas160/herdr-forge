@@ -1,0 +1,34 @@
+query ListOpen($query: String!, $repos: String!) {
+  list: search(query: $query, type: ISSUE, first: 30) {
+    issueCount
+    nodes { ...PRFields ...MergeFields }
+  }
+  repos: search(query: $repos, type: REPOSITORY, first: 2) { nodes { ... on Repository { nameWithOwner } } }
+}
+
+fragment PRFields on PullRequest {
+  number
+  title
+  url
+  isDraft
+  state
+  repository { nameWithOwner }
+  author { login }
+  reviewRequests(first: 20) { nodes { requestedReviewer { ... on User { login } ... on Bot { login } ... on Mannequin { login } ... on Team { combinedSlug } } } }
+  latestReviews(first: 20) { nodes { state author { login } } }
+  headRefName
+  baseRefName
+  updatedAt
+  reviewDecision
+  statusCheckRollup { state }
+  totalCommentsCount
+  reviewThreads(first: 100) { totalCount nodes { isResolved } }
+  additions
+  deletions
+  changedFiles
+}
+
+fragment MergeFields on PullRequest {
+  mergeable
+  mergeStateStatus
+}

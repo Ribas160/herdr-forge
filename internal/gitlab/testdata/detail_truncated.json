@@ -1,0 +1,59 @@
+{
+  "Detail": {
+    "data": {
+      "project": {
+        "mergeRequest": {
+          "iid": "17",
+          "title": "Draft: try new index",
+          "webUrl": null,
+          "draft": true,
+          "state": "opened",
+          "project": { "fullPath": "acme/platform/api" },
+          "author": null,
+          "reviewers": { "nodes": [] },
+          "sourceBranch": "spike/index",
+          "targetBranch": "main",
+          "updatedAt": "2026-12-07T10:00:00Z",
+          "conflicts": false,
+          "detailedMergeStatus": null,
+          "headPipeline": null,
+          "approvalsLeft": null,
+          "approvalsRequired": null,
+          "userNotesCount": null,
+          "resolvedDiscussionsCount": null,
+          "resolvableDiscussionsCount": null,
+          "diffStatsSummary": null,
+          "createdAt": "2026-12-06T10:00:00Z",
+          "assignees": { "nodes": [] },
+          "description": null,
+          "labels": null,
+          "divergedFromTargetBranch": false,
+          "shouldBeRebased": false,
+          "commitCount": null,
+          "discussions": {
+            "pageInfo": { "hasNextPage": true },
+            "nodes": [
+              {
+                "resolved": false,
+                "resolvable": false,
+                "notes": {
+                  "nodes": [
+                    {
+                      "url": null,
+                      "author": { "username": "dave" },
+                      "body": "marked this merge request as draft",
+                      "createdAt": "2026-12-06T10:05:00Z",
+                      "system": true,
+                      "position": null
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    "errors": ["Field 'labels' failed to resolve"]
+  }
+}

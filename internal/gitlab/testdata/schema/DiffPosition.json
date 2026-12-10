@@ -1,0 +1,73 @@
+{
+  "name": "DiffPosition",
+  "kind": "OBJECT",
+  "fields": [
+    {
+      "name": "diffRefs",
+      "type": "DiffRefs!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "filePath",
+      "type": "String!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "height",
+      "type": "Int",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "newLine",
+      "type": "Int",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "newPath",
+      "type": "String",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "oldLine",
+      "type": "Int",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "oldPath",
+      "type": "String",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "positionType",
+      "type": "DiffPositionType!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "width",
+      "type": "Int",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "x",
+      "type": "Int",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "y",
+      "type": "Int",
+      "args": [],
+      "deprecated": false
+    }
+  ],
+  "interfaces": []
+}

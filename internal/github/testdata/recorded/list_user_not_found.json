@@ -1,0 +1,14 @@
+{
+  "ListOpen": {
+    "data": {
+      "list": {
+        "issueCount": 0,
+        "nodes": []
+      },
+      "root": null
+    },
+    "errors": [
+      "Could not resolve to a User with the login of 'herdr-forge-no-such-user-zz'."
+    ]
+  }
+}

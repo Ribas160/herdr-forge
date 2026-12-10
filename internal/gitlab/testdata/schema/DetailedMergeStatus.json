@@ -1,0 +1,126 @@
+{
+  "name": "DetailedMergeStatus",
+  "kind": "ENUM",
+  "enumValues": [
+    {
+      "name": "UNCHECKED",
+      "description": "Merge status has not been checked.",
+      "deprecated": false
+    },
+    {
+      "name": "CHECKING",
+      "description": "Currently checking for mergeability.",
+      "deprecated": false
+    },
+    {
+      "name": "MERGEABLE",
+      "description": "Branch can be merged.",
+      "deprecated": false
+    },
+    {
+      "name": "COMMITS_STATUS",
+      "description": "Source branch exists and contains commits.",
+      "deprecated": false
+    },
+    {
+      "name": "CI_MUST_PASS",
+      "description": "Pipeline must succeed before merging.",
+      "deprecated": false
+    },
+    {
+      "name": "CI_STILL_RUNNING",
+      "description": "Pipeline is still running.",
+      "deprecated": false
+    },
+    {
+      "name": "DISCUSSIONS_NOT_RESOLVED",
+      "description": "Discussions must be resolved before merging.",
+      "deprecated": false
+    },
+    {
+      "name": "DRAFT_STATUS",
+      "description": "Merge request must not be draft before merging.",
+      "deprecated": false
+    },
+    {
+      "name": "NOT_OPEN",
+      "description": "Merge request must be open before merging.",
+      "deprecated": false
+    },
+    {
+      "name": "NOT_APPROVED",
+      "description": "Merge request must be approved before merging.",
+      "deprecated": false
+    },
+    {
+      "name": "BLOCKED_STATUS",
+      "description": "Merge request dependencies must be merged.",
+      "deprecated": false
+    },
+    {
+      "name": "EXTERNAL_STATUS_CHECKS",
+      "description": "Status checks must pass.",
+      "deprecated": false
+    },
+    {
+      "name": "PREPARING",
+      "description": "Merge request diff is being created.",
+      "deprecated": false
+    },
+    {
+      "name": "JIRA_ASSOCIATION",
+      "description": "Either the title or description must reference a Jira issue.",
+      "deprecated": false
+    },
+    {
+      "name": "CONFLICT",
+      "description": "There are conflicts between the source and target branches.",
+      "deprecated": false
+    },
+    {
+      "name": "NEED_REBASE",
+      "description": "Merge request needs to be rebased.",
+      "deprecated": false
+    },
+    {
+      "name": "APPROVALS_SYNCING",
+      "description": "Merge request approvals currently syncing.",
+      "deprecated": false
+    },
+    {
+      "name": "LOCKED_PATHS",
+      "description": "Merge request includes locked paths.",
+      "deprecated": false
+    },
+    {
+      "name": "LOCKED_LFS_FILES",
+      "description": "Merge request includes locked LFS files.",
+      "deprecated": false
+    },
+    {
+      "name": "MERGE_TIME",
+      "description": "Merge request may not be merged until after the specified time.",
+      "deprecated": false
+    },
+    {
+      "name": "SECURITY_POLICIES_VIOLATIONS",
+      "description": "All policy rules must be satisfied.",
+      "deprecated": false
+    },
+    {
+      "name": "TITLE_NOT_MATCHING",
+      "description": "Merge request title does not match required regex.",
+      "deprecated": false
+    },
+    {
+      "name": "REQUESTED_CHANGES",
+      "description": "Indicates a reviewer has requested changes.",
+      "deprecated": false
+    },
+    {
+      "name": "SECURITY_POLICY_PIPELINE_CHECK",
+      "description": "All security policy pipelines must succeed.",
+      "deprecated": false
+    }
+  ]
+}

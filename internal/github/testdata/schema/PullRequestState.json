@@ -1,0 +1,21 @@
+{
+  "name": "PullRequestState",
+  "kind": "ENUM",
+  "enumValues": [
+    {
+      "name": "OPEN",
+      "description": "A pull request that is still open.",
+      "deprecated": false
+    },
+    {
+      "name": "CLOSED",
+      "description": "A pull request that has been closed without being merged.",
+      "deprecated": false
+    },
+    {
+      "name": "MERGED",
+      "description": "A pull request that has been closed by being merged.",
+      "deprecated": false
+    }
+  ]
+}

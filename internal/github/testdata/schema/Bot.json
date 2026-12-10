@@ -1,0 +1,64 @@
+{
+  "name": "Bot",
+  "kind": "OBJECT",
+  "fields": [
+    {
+      "name": "avatarUrl",
+      "type": "URI!",
+      "args": [
+        {
+          "name": "size",
+          "type": "Int"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "createdAt",
+      "type": "DateTime!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "databaseId",
+      "type": "Int",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "id",
+      "type": "ID!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "login",
+      "type": "String!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "resourcePath",
+      "type": "URI!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "updatedAt",
+      "type": "DateTime!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "url",
+      "type": "URI!",
+      "args": [],
+      "deprecated": false
+    }
+  ],
+  "interfaces": [
+    "Actor",
+    "Node",
+    "UniformResourceLocatable"
+  ]
+}

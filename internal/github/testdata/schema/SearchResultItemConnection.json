@@ -1,0 +1,73 @@
+{
+  "name": "SearchResultItemConnection",
+  "kind": "OBJECT",
+  "fields": [
+    {
+      "name": "codeCount",
+      "type": "Int!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "discussionCount",
+      "type": "Int!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "edges",
+      "type": "[SearchResultItemEdge]",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "issueCount",
+      "type": "Int!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "issueSearchType",
+      "type": "IssueSearchType",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "lexicalFallbackReason",
+      "type": "[LexicalFallbackReason!]",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "nodes",
+      "type": "[SearchResultItem]",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "pageInfo",
+      "type": "PageInfo!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "repositoryCount",
+      "type": "Int!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "userCount",
+      "type": "Int!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "wikiCount",
+      "type": "Int!",
+      "args": [],
+      "deprecated": false
+    }
+  ],
+  "interfaces": []
+}

@@ -1,0 +1,10 @@
+{
+  "Me": {
+    "data": {
+      "viewer": {
+        "login": "alice",
+        "name": "Alice Example"
+      }
+    }
+  }
+}

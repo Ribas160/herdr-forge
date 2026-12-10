@@ -1,0 +1,71 @@
+{
+  "name": "PipelineStatusEnum",
+  "kind": "ENUM",
+  "enumValues": [
+    {
+      "name": "CREATED",
+      "description": "Pipeline has been created.",
+      "deprecated": false
+    },
+    {
+      "name": "WAITING_FOR_RESOURCE",
+      "description": "A resource (for example, a runner) that the pipeline requires to run is unavailable.",
+      "deprecated": false
+    },
+    {
+      "name": "PREPARING",
+      "description": "Pipeline is preparing to run.",
+      "deprecated": false
+    },
+    {
+      "name": "WAITING_FOR_CALLBACK",
+      "description": "Pipeline is waiting for an external action.",
+      "deprecated": false
+    },
+    {
+      "name": "PENDING",
+      "description": "Pipeline has not started running yet.",
+      "deprecated": false
+    },
+    {
+      "name": "RUNNING",
+      "description": "Pipeline is running.",
+      "deprecated": false
+    },
+    {
+      "name": "FAILED",
+      "description": "At least one stage of the pipeline failed.",
+      "deprecated": false
+    },
+    {
+      "name": "SUCCESS",
+      "description": "Pipeline completed successfully.",
+      "deprecated": false
+    },
+    {
+      "name": "CANCELING",
+      "description": "Pipeline is in the process of canceling.",
+      "deprecated": false
+    },
+    {
+      "name": "CANCELED",
+      "description": "Pipeline was canceled before completion.",
+      "deprecated": false
+    },
+    {
+      "name": "SKIPPED",
+      "description": "Pipeline was skipped.",
+      "deprecated": false
+    },
+    {
+      "name": "MANUAL",
+      "description": "Pipeline needs to be manually started.",
+      "deprecated": false
+    },
+    {
+      "name": "SCHEDULED",
+      "description": "Pipeline is scheduled to run.",
+      "deprecated": false
+    }
+  ]
+}

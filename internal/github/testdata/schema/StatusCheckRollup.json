@@ -1,0 +1,50 @@
+{
+  "name": "StatusCheckRollup",
+  "kind": "OBJECT",
+  "fields": [
+    {
+      "name": "commit",
+      "type": "Commit",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "contexts",
+      "type": "StatusCheckRollupContextConnection!",
+      "args": [
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "id",
+      "type": "ID!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "state",
+      "type": "StatusState!",
+      "args": [],
+      "deprecated": false
+    }
+  ],
+  "interfaces": [
+    "Node"
+  ]
+}

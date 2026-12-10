@@ -1,0 +1,31 @@
+{
+  "name": "PageInfo",
+  "kind": "OBJECT",
+  "fields": [
+    {
+      "name": "endCursor",
+      "type": "String",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "hasNextPage",
+      "type": "Boolean!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "hasPreviousPage",
+      "type": "Boolean!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "startCursor",
+      "type": "String",
+      "args": [],
+      "deprecated": false
+    }
+  ],
+  "interfaces": []
+}

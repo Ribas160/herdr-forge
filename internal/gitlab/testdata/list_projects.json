@@ -1,0 +1,119 @@
+{
+  "ListOpened": {
+    "data": {
+      "list": {
+        "nodes": [
+          {
+            "fullPath": "acme/shop",
+            "g0": {
+              "count": 1,
+              "nodes": [
+                {
+                  "iid": "409",
+                  "title": "Add order totals",
+                  "webUrl": "https://gitlab.example.com/acme/shop/-/merge_requests/409",
+                  "draft": false,
+                  "state": "opened",
+                  "project": {
+                    "fullPath": "acme/shop"
+                  },
+                  "author": {
+                    "username": "carol"
+                  },
+                  "reviewers": {
+                    "nodes": [
+                      {
+                        "username": "bob",
+                        "mergeRequestInteraction": {
+                          "reviewState": "APPROVED",
+                          "approved": true
+                        }
+                      },
+                      {
+                        "username": "dave",
+                        "mergeRequestInteraction": null
+                      }
+                    ]
+                  },
+                  "sourceBranch": "feature/totals",
+                  "targetBranch": "master",
+                  "updatedAt": "2026-12-09T10:00:00Z",
+                  "conflicts": false,
+                  "detailedMergeStatus": "MERGEABLE",
+                  "headPipeline": {
+                    "status": "SUCCESS"
+                  },
+                  "approvalsLeft": 0,
+                  "approvalsRequired": 1,
+                  "userNotesCount": 4,
+                  "resolvedDiscussionsCount": 2,
+                  "resolvableDiscussionsCount": 2,
+                  "diffStatsSummary": {
+                    "additions": 120,
+                    "deletions": 8,
+                    "fileCount": 5
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "fullPath": "Acme/Billing",
+            "g0": {
+              "count": 4,
+              "nodes": [
+                {
+                  "iid": "17",
+                  "title": "Add order totals",
+                  "webUrl": "https://gitlab.example.com/acme/billing/-/merge_requests/17",
+                  "draft": false,
+                  "state": "opened",
+                  "project": {
+                    "fullPath": "acme/billing"
+                  },
+                  "author": {
+                    "username": "carol"
+                  },
+                  "reviewers": {
+                    "nodes": [
+                      {
+                        "username": "bob",
+                        "mergeRequestInteraction": {
+                          "reviewState": "APPROVED",
+                          "approved": true
+                        }
+                      },
+                      {
+                        "username": "dave",
+                        "mergeRequestInteraction": null
+                      }
+                    ]
+                  },
+                  "sourceBranch": "feature/totals",
+                  "targetBranch": "master",
+                  "updatedAt": "2026-12-10T07:00:00Z",
+                  "conflicts": false,
+                  "detailedMergeStatus": "MERGEABLE",
+                  "headPipeline": {
+                    "status": "SUCCESS"
+                  },
+                  "approvalsLeft": 0,
+                  "approvalsRequired": 1,
+                  "userNotesCount": 4,
+                  "resolvedDiscussionsCount": 2,
+                  "resolvableDiscussionsCount": 2,
+                  "diffStatsSummary": {
+                    "additions": 120,
+                    "deletions": 8,
+                    "fileCount": 5
+                  }
+                }
+              ]
+            }
+          },
+          null
+        ]
+      }
+    }
+  }
+}

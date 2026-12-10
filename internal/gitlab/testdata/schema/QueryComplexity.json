@@ -1,0 +1,19 @@
+{
+  "name": "QueryComplexity",
+  "kind": "OBJECT",
+  "fields": [
+    {
+      "name": "limit",
+      "type": "Int",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "score",
+      "type": "Int",
+      "args": [],
+      "deprecated": false
+    }
+  ],
+  "interfaces": []
+}

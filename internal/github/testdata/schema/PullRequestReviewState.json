@@ -1,0 +1,31 @@
+{
+  "name": "PullRequestReviewState",
+  "kind": "ENUM",
+  "enumValues": [
+    {
+      "name": "PENDING",
+      "description": "A review that has not yet been submitted.",
+      "deprecated": false
+    },
+    {
+      "name": "COMMENTED",
+      "description": "An informational review.",
+      "deprecated": false
+    },
+    {
+      "name": "APPROVED",
+      "description": "A review allowing the pull request to merge.",
+      "deprecated": false
+    },
+    {
+      "name": "CHANGES_REQUESTED",
+      "description": "A review blocking the pull request from merging.",
+      "deprecated": false
+    },
+    {
+      "name": "DISMISSED",
+      "description": "A review that has been dismissed.",
+      "deprecated": false
+    }
+  ]
+}

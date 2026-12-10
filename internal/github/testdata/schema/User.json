@@ -1,0 +1,1704 @@
+{
+  "name": "User",
+  "kind": "OBJECT",
+  "fields": [
+    {
+      "name": "anyPinnableItems",
+      "type": "Boolean!",
+      "args": [
+        {
+          "name": "type",
+          "type": "PinnableItemType"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "avatarUrl",
+      "type": "URI!",
+      "args": [
+        {
+          "name": "size",
+          "type": "Int"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "bio",
+      "type": "String",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "bioHTML",
+      "type": "HTML!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "canReceiveOrganizationEmailsWhenNotificationsRestricted",
+      "type": "Boolean!",
+      "args": [
+        {
+          "name": "login",
+          "type": "String!"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "commitComments",
+      "type": "CommitCommentConnection!",
+      "args": [
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "company",
+      "type": "String",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "companyHTML",
+      "type": "HTML!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "contributionsCollection",
+      "type": "ContributionsCollection!",
+      "args": [
+        {
+          "name": "organizationID",
+          "type": "ID"
+        },
+        {
+          "name": "from",
+          "type": "DateTime"
+        },
+        {
+          "name": "to",
+          "type": "DateTime"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "copilotEndpoints",
+      "type": "CopilotEndpoints",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "createdAt",
+      "type": "DateTime!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "databaseId",
+      "type": "Int",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "email",
+      "type": "String!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "enterprises",
+      "type": "EnterpriseConnection",
+      "args": [
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        },
+        {
+          "name": "orderBy",
+          "type": "EnterpriseOrder"
+        },
+        {
+          "name": "membershipType",
+          "type": "EnterpriseMembershipType"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "estimatedNextSponsorsPayoutInCents",
+      "type": "Int!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "followers",
+      "type": "FollowerConnection!",
+      "args": [
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "following",
+      "type": "FollowingConnection!",
+      "args": [
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "gist",
+      "type": "Gist",
+      "args": [
+        {
+          "name": "name",
+          "type": "String!"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "gistComments",
+      "type": "GistCommentConnection!",
+      "args": [
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "gists",
+      "type": "GistConnection!",
+      "args": [
+        {
+          "name": "privacy",
+          "type": "GistPrivacy"
+        },
+        {
+          "name": "orderBy",
+          "type": "GistOrder"
+        },
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "hasSponsorsListing",
+      "type": "Boolean!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "hovercard",
+      "type": "Hovercard!",
+      "args": [
+        {
+          "name": "primarySubjectId",
+          "type": "ID"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "id",
+      "type": "ID!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "interactionAbility",
+      "type": "RepositoryInteractionAbility",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "isBountyHunter",
+      "type": "Boolean!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "isCampusExpert",
+      "type": "Boolean!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "isDeveloperProgramMember",
+      "type": "Boolean!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "isEmployee",
+      "type": "Boolean!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "isFollowingViewer",
+      "type": "Boolean!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "isGitHubStar",
+      "type": "Boolean!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "isHireable",
+      "type": "Boolean!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "isSiteAdmin",
+      "type": "Boolean!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "isSponsoredBy",
+      "type": "Boolean!",
+      "args": [
+        {
+          "name": "accountLogin",
+          "type": "String!"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "isSponsoringViewer",
+      "type": "Boolean!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "isViewer",
+      "type": "Boolean!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "issueComments",
+      "type": "IssueCommentConnection!",
+      "args": [
+        {
+          "name": "orderBy",
+          "type": "IssueCommentOrder"
+        },
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "issueFields",
+      "type": "IssueFieldsConnection",
+      "args": [
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        },
+        {
+          "name": "orderBy",
+          "type": "IssueFieldOrder"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "issueTypes",
+      "type": "IssueTypeConnection",
+      "args": [
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        },
+        {
+          "name": "orderBy",
+          "type": "IssueTypeOrder"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "issues",
+      "type": "IssueConnection!",
+      "args": [
+        {
+          "name": "orderBy",
+          "type": "IssueOrder"
+        },
+        {
+          "name": "labels",
+          "type": "[String!]"
+        },
+        {
+          "name": "states",
+          "type": "[IssueState!]"
+        },
+        {
+          "name": "filterBy",
+          "type": "IssueFilters"
+        },
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "itemShowcase",
+      "type": "ProfileItemShowcase!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "lifetimeReceivedSponsorshipValues",
+      "type": "SponsorAndLifetimeValueConnection!",
+      "args": [
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        },
+        {
+          "name": "orderBy",
+          "type": "SponsorAndLifetimeValueOrder"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "lists",
+      "type": "UserListConnection!",
+      "args": [
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "location",
+      "type": "String",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "login",
+      "type": "String!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "monthlyEstimatedSponsorsIncomeInCents",
+      "type": "Int!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "name",
+      "type": "String",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "organization",
+      "type": "Organization",
+      "args": [
+        {
+          "name": "login",
+          "type": "String!"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "organizationVerifiedDomainEmails",
+      "type": "[String!]!",
+      "args": [
+        {
+          "name": "login",
+          "type": "String!"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "organizations",
+      "type": "OrganizationConnection!",
+      "args": [
+        {
+          "name": "orderBy",
+          "type": "OrganizationOrder"
+        },
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "packages",
+      "type": "PackageConnection!",
+      "args": [
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        },
+        {
+          "name": "names",
+          "type": "[String]"
+        },
+        {
+          "name": "repositoryId",
+          "type": "ID"
+        },
+        {
+          "name": "packageType",
+          "type": "PackageType"
+        },
+        {
+          "name": "orderBy",
+          "type": "PackageOrder"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "pinnableItems",
+      "type": "PinnableItemConnection!",
+      "args": [
+        {
+          "name": "types",
+          "type": "[PinnableItemType!]"
+        },
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "pinnedIssueFields",
+      "type": "IssueFieldsConnection",
+      "args": [
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        },
+        {
+          "name": "orderBy",
+          "type": "PinnedIssueFieldOrder"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "pinnedItems",
+      "type": "PinnableItemConnection!",
+      "args": [
+        {
+          "name": "types",
+          "type": "[PinnableItemType!]"
+        },
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "pinnedItemsRemaining",
+      "type": "Int!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "planningStatuses",
+      "type": "PlanningStatusConnection",
+      "args": [
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "project",
+      "type": "Project",
+      "args": [
+        {
+          "name": "number",
+          "type": "Int!"
+        }
+      ],
+      "deprecated": true
+    },
+    {
+      "name": "projectV2",
+      "type": "ProjectV2",
+      "args": [
+        {
+          "name": "number",
+          "type": "Int!"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "projects",
+      "type": "ProjectConnection!",
+      "args": [
+        {
+          "name": "orderBy",
+          "type": "ProjectOrder"
+        },
+        {
+          "name": "search",
+          "type": "String"
+        },
+        {
+          "name": "states",
+          "type": "[ProjectState!]"
+        },
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": true
+    },
+    {
+      "name": "projectsResourcePath",
+      "type": "URI!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "projectsUrl",
+      "type": "URI!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "projectsV2",
+      "type": "ProjectV2Connection!",
+      "args": [
+        {
+          "name": "query",
+          "type": "String"
+        },
+        {
+          "name": "orderBy",
+          "type": "ProjectV2Order"
+        },
+        {
+          "name": "minPermissionLevel",
+          "type": "ProjectV2PermissionLevel"
+        },
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "pronouns",
+      "type": "String",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "publicKeys",
+      "type": "PublicKeyConnection!",
+      "args": [
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "pullRequests",
+      "type": "PullRequestConnection!",
+      "args": [
+        {
+          "name": "states",
+          "type": "[PullRequestState!]"
+        },
+        {
+          "name": "labels",
+          "type": "[String!]"
+        },
+        {
+          "name": "headRefName",
+          "type": "String"
+        },
+        {
+          "name": "baseRefName",
+          "type": "String"
+        },
+        {
+          "name": "orderBy",
+          "type": "IssueOrder"
+        },
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "recentProjects",
+      "type": "ProjectV2Connection!",
+      "args": [
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "repositories",
+      "type": "RepositoryConnection!",
+      "args": [
+        {
+          "name": "privacy",
+          "type": "RepositoryPrivacy"
+        },
+        {
+          "name": "visibility",
+          "type": "RepositoryVisibility"
+        },
+        {
+          "name": "orderBy",
+          "type": "RepositoryOrder"
+        },
+        {
+          "name": "affiliations",
+          "type": "[RepositoryAffiliation]"
+        },
+        {
+          "name": "ownerAffiliations",
+          "type": "[RepositoryAffiliation]"
+        },
+        {
+          "name": "isLocked",
+          "type": "Boolean"
+        },
+        {
+          "name": "hasIssuesEnabled",
+          "type": "Boolean"
+        },
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        },
+        {
+          "name": "isArchived",
+          "type": "Boolean"
+        },
+        {
+          "name": "isFork",
+          "type": "Boolean"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "repositoriesContributedTo",
+      "type": "RepositoryConnection!",
+      "args": [
+        {
+          "name": "privacy",
+          "type": "RepositoryPrivacy"
+        },
+        {
+          "name": "orderBy",
+          "type": "RepositoryOrder"
+        },
+        {
+          "name": "isLocked",
+          "type": "Boolean"
+        },
+        {
+          "name": "hasIssues",
+          "type": "Boolean"
+        },
+        {
+          "name": "includeUserRepositories",
+          "type": "Boolean"
+        },
+        {
+          "name": "contributionTypes",
+          "type": "[RepositoryContributionType]"
+        },
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "repository",
+      "type": "Repository",
+      "args": [
+        {
+          "name": "name",
+          "type": "String!"
+        },
+        {
+          "name": "followRenames",
+          "type": "Boolean"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "repositoryDiscussionComments",
+      "type": "DiscussionCommentConnection!",
+      "args": [
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        },
+        {
+          "name": "repositoryId",
+          "type": "ID"
+        },
+        {
+          "name": "onlyAnswers",
+          "type": "Boolean"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "repositoryDiscussions",
+      "type": "DiscussionConnection!",
+      "args": [
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        },
+        {
+          "name": "orderBy",
+          "type": "DiscussionOrder"
+        },
+        {
+          "name": "repositoryId",
+          "type": "ID"
+        },
+        {
+          "name": "answered",
+          "type": "Boolean"
+        },
+        {
+          "name": "states",
+          "type": "[DiscussionState!]"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "resourcePath",
+      "type": "URI!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "savedReplies",
+      "type": "SavedReplyConnection",
+      "args": [
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        },
+        {
+          "name": "orderBy",
+          "type": "SavedReplyOrder"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "socialAccounts",
+      "type": "SocialAccountConnection!",
+      "args": [
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "sponsoring",
+      "type": "SponsorConnection!",
+      "args": [
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        },
+        {
+          "name": "orderBy",
+          "type": "SponsorOrder"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "sponsors",
+      "type": "SponsorConnection!",
+      "args": [
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        },
+        {
+          "name": "tierId",
+          "type": "ID"
+        },
+        {
+          "name": "orderBy",
+          "type": "SponsorOrder"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "sponsorsActivities",
+      "type": "SponsorsActivityConnection!",
+      "args": [
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        },
+        {
+          "name": "period",
+          "type": "SponsorsActivityPeriod"
+        },
+        {
+          "name": "since",
+          "type": "DateTime"
+        },
+        {
+          "name": "until",
+          "type": "DateTime"
+        },
+        {
+          "name": "orderBy",
+          "type": "SponsorsActivityOrder"
+        },
+        {
+          "name": "actions",
+          "type": "[SponsorsActivityAction!]"
+        },
+        {
+          "name": "includeAsSponsor",
+          "type": "Boolean"
+        },
+        {
+          "name": "includePrivate",
+          "type": "Boolean"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "sponsorsListing",
+      "type": "SponsorsListing",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "sponsorshipForViewerAsSponsor",
+      "type": "Sponsorship",
+      "args": [
+        {
+          "name": "activeOnly",
+          "type": "Boolean"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "sponsorshipForViewerAsSponsorable",
+      "type": "Sponsorship",
+      "args": [
+        {
+          "name": "activeOnly",
+          "type": "Boolean"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "sponsorshipNewsletters",
+      "type": "SponsorshipNewsletterConnection!",
+      "args": [
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        },
+        {
+          "name": "orderBy",
+          "type": "SponsorshipNewsletterOrder"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "sponsorshipsAsMaintainer",
+      "type": "SponsorshipConnection!",
+      "args": [
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        },
+        {
+          "name": "includePrivate",
+          "type": "Boolean"
+        },
+        {
+          "name": "orderBy",
+          "type": "SponsorshipOrder"
+        },
+        {
+          "name": "activeOnly",
+          "type": "Boolean"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "sponsorshipsAsSponsor",
+      "type": "SponsorshipConnection!",
+      "args": [
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        },
+        {
+          "name": "orderBy",
+          "type": "SponsorshipOrder"
+        },
+        {
+          "name": "maintainerLogins",
+          "type": "[String!]"
+        },
+        {
+          "name": "activeOnly",
+          "type": "Boolean"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "starredRepositories",
+      "type": "StarredRepositoryConnection!",
+      "args": [
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        },
+        {
+          "name": "ownedByViewer",
+          "type": "Boolean"
+        },
+        {
+          "name": "orderBy",
+          "type": "StarOrder"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "status",
+      "type": "UserStatus",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "suggestedListNames",
+      "type": "[UserListSuggestion!]!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "topRepositories",
+      "type": "RepositoryConnection!",
+      "args": [
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        },
+        {
+          "name": "orderBy",
+          "type": "RepositoryOrder!"
+        },
+        {
+          "name": "since",
+          "type": "DateTime"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "totalSponsorshipAmountAsSponsorInCents",
+      "type": "Int",
+      "args": [
+        {
+          "name": "since",
+          "type": "DateTime"
+        },
+        {
+          "name": "until",
+          "type": "DateTime"
+        },
+        {
+          "name": "sponsorableLogins",
+          "type": "[String!]"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "twitterUsername",
+      "type": "String",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "updatedAt",
+      "type": "DateTime!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "url",
+      "type": "URI!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "userViewType",
+      "type": "UserViewType!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "viewerCanChangePinnedItems",
+      "type": "Boolean!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "viewerCanCreateProjects",
+      "type": "Boolean!",
+      "args": [],
+      "deprecated": true
+    },
+    {
+      "name": "viewerCanFollow",
+      "type": "Boolean!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "viewerCanSponsor",
+      "type": "Boolean!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "viewerCopilotAgentCreatesChannel",
+      "type": "String",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "viewerCopilotAgentLogUpdatesChannel",
+      "type": "String",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "viewerCopilotAgentTaskUpdatesChannel",
+      "type": "String",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "viewerCopilotAgentUpdatesChannel",
+      "type": "String",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "viewerIsFollowing",
+      "type": "Boolean!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "viewerIsSponsoring",
+      "type": "Boolean!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "watching",
+      "type": "RepositoryConnection!",
+      "args": [
+        {
+          "name": "privacy",
+          "type": "RepositoryPrivacy"
+        },
+        {
+          "name": "visibility",
+          "type": "RepositoryVisibility"
+        },
+        {
+          "name": "orderBy",
+          "type": "RepositoryOrder"
+        },
+        {
+          "name": "affiliations",
+          "type": "[RepositoryAffiliation]"
+        },
+        {
+          "name": "ownerAffiliations",
+          "type": "[RepositoryAffiliation]"
+        },
+        {
+          "name": "isLocked",
+          "type": "Boolean"
+        },
+        {
+          "name": "hasIssuesEnabled",
+          "type": "Boolean"
+        },
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "websiteUrl",
+      "type": "URI",
+      "args": [],
+      "deprecated": false
+    }
+  ],
+  "interfaces": [
+    "Actor",
+    "Agentic",
+    "Node",
+    "PackageOwner",
+    "ProfileOwner",
+    "ProjectOwner",
+    "ProjectV2Owner",
+    "ProjectV2Recent",
+    "RepositoryDiscussionAuthor",
+    "RepositoryDiscussionCommentAuthor",
+    "RepositoryOwner",
+    "Sponsorable",
+    "UniformResourceLocatable"
+  ]
+}

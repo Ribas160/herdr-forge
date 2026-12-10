@@ -1,0 +1,138 @@
+{
+  "Detail": {
+    "data": {
+      "repository": {
+        "pullRequest": {
+          "number": 102,
+          "title": "Fix cart rounding",
+          "url": "https://github.com/acme/shop/pull/102",
+          "isDraft": true,
+          "state": "OPEN",
+          "repository": {
+            "nameWithOwner": "acme/shop"
+          },
+          "author": {
+            "login": "erin"
+          },
+          "reviewRequests": {
+            "nodes": [
+              {
+                "requestedReviewer": {
+                  "login": "alice"
+                }
+              }
+            ]
+          },
+          "latestReviews": {
+            "nodes": [
+              {
+                "state": "COMMENTED",
+                "author": {
+                  "login": "carol"
+                }
+              }
+            ]
+          },
+          "headRefName": "feature/topic-2",
+          "baseRefName": "master",
+          "updatedAt": "2026-11-28T13:23:36Z",
+          "reviewDecision": null,
+          "statusCheckRollup": null,
+          "totalCommentsCount": 4,
+          "reviewThreads": {
+            "totalCount": 2,
+            "nodes": [
+              {
+                "isResolved": false,
+                "path": "src/module_2/file_3.go",
+                "line": 5377,
+                "originalLine": 5377,
+                "comments": {
+                  "nodes": [
+                    {
+                      "url": "https://github.com/acme/shop/pull/102#discussion_r9036",
+                      "author": {
+                        "login": "carol"
+                      },
+                      "body": "Made-up text 13: please check the `totals` helper.\n\n- item one\n- item two",
+                      "createdAt": "2026-09-25T14:05:11Z"
+                    }
+                  ]
+                }
+              },
+              {
+                "isResolved": false,
+                "path": "src/module_0/file_4.go",
+                "line": 12,
+                "originalLine": 12,
+                "comments": {
+                  "nodes": [
+                    {
+                      "url": "https://github.com/acme/shop/pull/102#discussion_r9037",
+                      "author": {
+                        "login": "carol"
+                      },
+                      "body": "Made-up text 14: please check the `totals` helper.\n\n- item one\n- item two",
+                      "createdAt": "2026-09-25T14:27:55Z"
+                    }
+                  ]
+                }
+              }
+            ],
+            "pageInfo": {
+              "hasNextPage": false
+            }
+          },
+          "additions": 143,
+          "deletions": 44,
+          "changedFiles": 4,
+          "mergeable": "CONFLICTING",
+          "mergeStateStatus": "DIRTY",
+          "createdAt": "2026-07-27T05:19:21Z",
+          "body": "Made-up text 15: please check the `totals` helper.\n\n- item one\n- item two",
+          "assignees": {
+            "nodes": []
+          },
+          "labels": {
+            "nodes": []
+          },
+          "commits": {
+            "totalCount": 1
+          },
+          "headRefOid": "000000000000000000000000000000a1b2c3f3d4",
+          "comments": {
+            "pageInfo": {
+              "hasNextPage": false
+            },
+            "nodes": [
+              {
+                "url": "https://github.com/acme/shop/pull/102#issuecomment-9038",
+                "author": {
+                  "login": "dave"
+                },
+                "body": "Made-up text 16: please check the `totals` helper.\n\n- item one\n- item two",
+                "createdAt": "2026-08-21T05:51:52Z"
+              }
+            ]
+          },
+          "reviews": {
+            "pageInfo": {
+              "hasNextPage": false
+            },
+            "nodes": [
+              {
+                "url": "https://github.com/acme/shop/pull/102#pullrequestreview-9039",
+                "author": {
+                  "login": "carol"
+                },
+                "body": "Made-up text 17: please check the `totals` helper.\n\n- item one\n- item two",
+                "state": "COMMENTED",
+                "submittedAt": "2026-09-25T14:29:40Z"
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

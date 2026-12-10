@@ -1,0 +1,1222 @@
+{
+  "name": "PullRequest",
+  "kind": "OBJECT",
+  "fields": [
+    {
+      "name": "activeLockReason",
+      "type": "LockReason",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "additions",
+      "type": "Int!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "agentMerge",
+      "type": "PullRequestAgentMerge",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "assignedActors",
+      "type": "AssigneeConnection!",
+      "args": [
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "assignees",
+      "type": "UserConnection!",
+      "args": [
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "author",
+      "type": "Actor",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "authorAssociation",
+      "type": "CommentAuthorAssociation!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "autoMergeRequest",
+      "type": "AutoMergeRequest",
+      "args": [
+        {
+          "name": "includeStack",
+          "type": "Boolean"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "baseRef",
+      "type": "Ref",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "baseRefName",
+      "type": "String!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "baseRefOid",
+      "type": "GitObjectID!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "baseRepository",
+      "type": "Repository",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "body",
+      "type": "String!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "bodyHTML",
+      "type": "HTML!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "bodyText",
+      "type": "String!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "canBeRebased",
+      "type": "Boolean!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "changedFiles",
+      "type": "Int!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "checksResourcePath",
+      "type": "URI!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "checksUrl",
+      "type": "URI!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "closed",
+      "type": "Boolean!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "closedAt",
+      "type": "DateTime",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "closingIssuesReferences",
+      "type": "IssueConnection",
+      "args": [
+        {
+          "name": "userLinkedOnly",
+          "type": "Boolean"
+        },
+        {
+          "name": "excludeUserLinked",
+          "type": "Boolean"
+        },
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        },
+        {
+          "name": "orderBy",
+          "type": "IssueOrder"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "comments",
+      "type": "IssueCommentConnection!",
+      "args": [
+        {
+          "name": "orderBy",
+          "type": "IssueCommentOrder"
+        },
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "commits",
+      "type": "PullRequestCommitConnection!",
+      "args": [
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "createdAt",
+      "type": "DateTime!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "createdViaEmail",
+      "type": "Boolean!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "databaseId",
+      "type": "Int",
+      "args": [],
+      "deprecated": true
+    },
+    {
+      "name": "deletions",
+      "type": "Int!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "editor",
+      "type": "Actor",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "files",
+      "type": "PullRequestChangedFileConnection",
+      "args": [
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "fullDatabaseId",
+      "type": "BigInt",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "headRef",
+      "type": "Ref",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "headRefName",
+      "type": "String!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "headRefOid",
+      "type": "GitObjectID!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "headRepository",
+      "type": "Repository",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "headRepositoryOwner",
+      "type": "RepositoryOwner",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "hovercard",
+      "type": "Hovercard!",
+      "args": [
+        {
+          "name": "includeNotificationContexts",
+          "type": "Boolean"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "id",
+      "type": "ID!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "includesCreatedEdit",
+      "type": "Boolean!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "isArchived",
+      "type": "Boolean!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "isCrossRepository",
+      "type": "Boolean!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "isDraft",
+      "type": "Boolean!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "isInMergeQueue",
+      "type": "Boolean!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "isMergeQueueEnabled",
+      "type": "Boolean!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "isReadByViewer",
+      "type": "Boolean",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "labels",
+      "type": "LabelConnection",
+      "args": [
+        {
+          "name": "orderBy",
+          "type": "LabelOrder"
+        },
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "lastEditedAt",
+      "type": "DateTime",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "latestOpinionatedReviews",
+      "type": "PullRequestReviewConnection",
+      "args": [
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        },
+        {
+          "name": "writersOnly",
+          "type": "Boolean"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "latestReviews",
+      "type": "PullRequestReviewConnection",
+      "args": [
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "locked",
+      "type": "Boolean!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "maintainerCanModify",
+      "type": "Boolean!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "mergeCommit",
+      "type": "Commit",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "mergeQueue",
+      "type": "MergeQueue",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "mergeQueueEntry",
+      "type": "MergeQueueEntry",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "mergeStateStatus",
+      "type": "MergeStateStatus!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "mergeable",
+      "type": "MergeableState!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "merged",
+      "type": "Boolean!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "mergedAt",
+      "type": "DateTime",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "mergedBy",
+      "type": "Actor",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "milestone",
+      "type": "Milestone",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "number",
+      "type": "Int!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "participants",
+      "type": "UserConnection!",
+      "args": [
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "permalink",
+      "type": "URI!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "potentialMergeCommit",
+      "type": "Commit",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "projectCards",
+      "type": "ProjectCardConnection!",
+      "args": [
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        },
+        {
+          "name": "archivedStates",
+          "type": "[ProjectCardArchivedState]"
+        }
+      ],
+      "deprecated": true
+    },
+    {
+      "name": "projectItems",
+      "type": "ProjectV2ItemConnection",
+      "args": [
+        {
+          "name": "includeArchived",
+          "type": "Boolean"
+        },
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "projectV2",
+      "type": "ProjectV2",
+      "args": [
+        {
+          "name": "number",
+          "type": "Int!"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "projectsV2",
+      "type": "ProjectV2Connection!",
+      "args": [
+        {
+          "name": "query",
+          "type": "String"
+        },
+        {
+          "name": "orderBy",
+          "type": "ProjectV2Order"
+        },
+        {
+          "name": "minPermissionLevel",
+          "type": "ProjectV2PermissionLevel"
+        },
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "publishedAt",
+      "type": "DateTime",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "reactionGroups",
+      "type": "[ReactionGroup!]",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "reactions",
+      "type": "ReactionConnection!",
+      "args": [
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        },
+        {
+          "name": "content",
+          "type": "ReactionContent"
+        },
+        {
+          "name": "orderBy",
+          "type": "ReactionOrder"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "repository",
+      "type": "Repository!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "resourcePath",
+      "type": "URI!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "revertResourcePath",
+      "type": "URI!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "revertUrl",
+      "type": "URI!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "reviewDecision",
+      "type": "PullRequestReviewDecision",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "reviewRequests",
+      "type": "ReviewRequestConnection",
+      "args": [
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "reviewThreads",
+      "type": "PullRequestReviewThreadConnection!",
+      "args": [
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "reviews",
+      "type": "PullRequestReviewConnection",
+      "args": [
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        },
+        {
+          "name": "states",
+          "type": "[PullRequestReviewState!]"
+        },
+        {
+          "name": "author",
+          "type": "String"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "stack",
+      "type": "PullRequestStack",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "stackEntry",
+      "type": "PullRequestStackEntry",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "state",
+      "type": "PullRequestState!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "statusCheckRollup",
+      "type": "StatusCheckRollup",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "suggestedActors",
+      "type": "AssigneeConnection!",
+      "args": [
+        {
+          "name": "query",
+          "type": "String"
+        },
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "suggestedReviewerActors",
+      "type": "SuggestedReviewerActorConnection!",
+      "args": [
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        },
+        {
+          "name": "query",
+          "type": "String"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "suggestedReviewers",
+      "type": "[SuggestedReviewer]!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "timeline",
+      "type": "PullRequestTimelineConnection!",
+      "args": [
+        {
+          "name": "since",
+          "type": "DateTime"
+        },
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": true
+    },
+    {
+      "name": "timelineItems",
+      "type": "PullRequestTimelineItemsConnection!",
+      "args": [
+        {
+          "name": "since",
+          "type": "DateTime"
+        },
+        {
+          "name": "skip",
+          "type": "Int"
+        },
+        {
+          "name": "itemTypes",
+          "type": "[PullRequestTimelineItemsItemType!]"
+        },
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "title",
+      "type": "String!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "titleHTML",
+      "type": "HTML!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "totalCommentsCount",
+      "type": "Int",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "updatedAt",
+      "type": "DateTime!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "url",
+      "type": "URI!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "userContentEdits",
+      "type": "UserContentEditConnection",
+      "args": [
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "viewerCanApplySuggestion",
+      "type": "Boolean!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "viewerCanAssign",
+      "type": "Boolean!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "viewerCanClose",
+      "type": "Boolean!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "viewerCanDeleteHeadRef",
+      "type": "Boolean!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "viewerCanDisableAgentMerge",
+      "type": "Boolean",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "viewerCanDisableAutoMerge",
+      "type": "Boolean!",
+      "args": [
+        {
+          "name": "includeStack",
+          "type": "Boolean"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "viewerCanEditFiles",
+      "type": "Boolean!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "viewerCanEnableAgentMerge",
+      "type": "Boolean",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "viewerCanEnableAutoMerge",
+      "type": "Boolean!",
+      "args": [
+        {
+          "name": "includeStack",
+          "type": "Boolean"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "viewerCanLabel",
+      "type": "Boolean!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "viewerCanMergeAsAdmin",
+      "type": "Boolean!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "viewerCanReact",
+      "type": "Boolean!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "viewerCanReopen",
+      "type": "Boolean!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "viewerCanSeeAgentMerge",
+      "type": "Boolean",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "viewerCanSubscribe",
+      "type": "Boolean!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "viewerCanUpdate",
+      "type": "Boolean!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "viewerCanUpdateBranch",
+      "type": "Boolean!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "viewerCannotUpdateReasons",
+      "type": "[CommentCannotUpdateReason!]!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "viewerDidAuthor",
+      "type": "Boolean!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "viewerLatestReview",
+      "type": "PullRequestReview",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "viewerLatestReviewRequest",
+      "type": "ReviewRequest",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "viewerMergeBodyText",
+      "type": "String!",
+      "args": [
+        {
+          "name": "mergeType",
+          "type": "PullRequestMergeMethod"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "viewerMergeHeadlineText",
+      "type": "String!",
+      "args": [
+        {
+          "name": "mergeType",
+          "type": "PullRequestMergeMethod"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "viewerSubscription",
+      "type": "SubscriptionState",
+      "args": [],
+      "deprecated": false
+    }
+  ],
+  "interfaces": [
+    "Assignable",
+    "Closable",
+    "Comment",
+    "Labelable",
+    "Lockable",
+    "Node",
+    "ProjectV2Owner",
+    "Reactable",
+    "RepositoryNode",
+    "Subscribable",
+    "UniformResourceLocatable",
+    "Updatable",
+    "UpdatableComment"
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "name": "ReviewRequest",
+  "kind": "OBJECT",
+  "fields": [
+    {
+      "name": "asCodeOwner",
+      "type": "Boolean!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "databaseId",
+      "type": "Int",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "id",
+      "type": "ID!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "pullRequest",
+      "type": "PullRequest!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "requestedReviewer",
+      "type": "RequestedReviewer",
+      "args": [],
+      "deprecated": false
+    }
+  ],
+  "interfaces": [
+    "Node"
+  ]
+}

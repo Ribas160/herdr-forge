@@ -1,0 +1,622 @@
+{
+  "Items": [
+    {
+      "Ref": {
+        "Repo": "acme/shop",
+        "Number": 109
+      },
+      "Title": "Cache product images",
+      "URL": "https://github.com/acme/shop/pull/109",
+      "State": "merged",
+      "Author": {
+        "Username": "heidi",
+        "Name": ""
+      },
+      "Reviewers": [
+        {
+          "Username": "ivan",
+          "Name": "",
+          "State": "reviewed",
+          "Approved": false
+        },
+        {
+          "Username": "dave",
+          "Name": "",
+          "State": "approved",
+          "Approved": true
+        }
+      ],
+      "SourceBranch": "feature/topic-9",
+      "TargetBranch": "master",
+      "UpdatedAt": "2026-12-10T15:54:29Z",
+      "HasConflicts": false,
+      "Merge": "merged",
+      "PipelineStatus": "failed",
+      "ApprovalsGiven": 1,
+      "ApprovalsRequired": 1,
+      "Comments": 8,
+      "ThreadsResolved": 1,
+      "ThreadsResolvable": 1,
+      "Additions": 510,
+      "Deletions": 484,
+      "Files": 6
+    },
+    {
+      "Ref": {
+        "Repo": "acme/shop",
+        "Number": 115
+      },
+      "Title": "Speed up search index 14",
+      "URL": "https://github.com/acme/shop/pull/115",
+      "State": "open",
+      "Author": {
+        "Username": "olivia",
+        "Name": ""
+      },
+      "Reviewers": [
+        {
+          "Username": "carol",
+          "Name": "",
+          "State": "reviewed",
+          "Approved": false
+        },
+        {
+          "Username": "dave",
+          "Name": "",
+          "State": "changes_requested",
+          "Approved": false
+        }
+      ],
+      "SourceBranch": "feature/topic-15",
+      "TargetBranch": "master",
+      "UpdatedAt": "2026-12-10T13:43:10Z",
+      "HasConflicts": false,
+      "Merge": "approval",
+      "PipelineStatus": "passed",
+      "ApprovalsGiven": 0,
+      "ApprovalsRequired": 1,
+      "Comments": 21,
+      "ThreadsResolved": 0,
+      "ThreadsResolvable": 6,
+      "Additions": 101,
+      "Deletions": 5,
+      "Files": 2
+    },
+    {
+      "Ref": {
+        "Repo": "acme/shop",
+        "Number": 116
+      },
+      "Title": "Tidy checkout copy 15",
+      "URL": "https://github.com/acme/shop/pull/116",
+      "State": "open",
+      "Author": {
+        "Username": "peggy",
+        "Name": ""
+      },
+      "Reviewers": null,
+      "SourceBranch": "feature/topic-16",
+      "TargetBranch": "master",
+      "UpdatedAt": "2026-12-09T21:12:57Z",
+      "HasConflicts": false,
+      "Merge": "approval",
+      "PipelineStatus": "passed",
+      "ApprovalsGiven": 0,
+      "ApprovalsRequired": 1,
+      "Comments": 0,
+      "ThreadsResolved": 0,
+      "ThreadsResolvable": 0,
+      "Additions": 325,
+      "Deletions": 0,
+      "Files": 2
+    },
+    {
+      "Ref": {
+        "Repo": "acme/shop",
+        "Number": 117
+      },
+      "Title": "Handle empty baskets 16",
+      "URL": "https://github.com/acme/shop/pull/117",
+      "State": "open",
+      "Author": {
+        "Username": "rupert",
+        "Name": ""
+      },
+      "Reviewers": [
+        {
+          "Username": "ivan",
+          "Name": "",
+          "State": "reviewed",
+          "Approved": false
+        }
+      ],
+      "SourceBranch": "feature/topic-17",
+      "TargetBranch": "master",
+      "UpdatedAt": "2026-12-09T11:39:28Z",
+      "HasConflicts": false,
+      "Merge": "approval",
+      "PipelineStatus": "passed",
+      "ApprovalsGiven": 0,
+      "ApprovalsRequired": 1,
+      "Comments": 1,
+      "ThreadsResolved": 0,
+      "ThreadsResolvable": 0,
+      "Additions": 31,
+      "Deletions": 0,
+      "Files": 3
+    },
+    {
+      "Ref": {
+        "Repo": "acme/shop",
+        "Number": 110
+      },
+      "Title": "Split invoice job",
+      "URL": "https://github.com/acme/shop/pull/110",
+      "State": "merged",
+      "Author": {
+        "Username": "judy",
+        "Name": ""
+      },
+      "Reviewers": [
+        {
+          "Username": "dave",
+          "Name": "",
+          "State": "reviewed",
+          "Approved": false
+        },
+        {
+          "Username": "carol",
+          "Name": "",
+          "State": "reviewed",
+          "Approved": false
+        },
+        {
+          "Username": "mallory",
+          "Name": "",
+          "State": "reviewed",
+          "Approved": false
+        }
+      ],
+      "SourceBranch": "feature/topic-10",
+      "TargetBranch": "master",
+      "UpdatedAt": "2026-12-09T07:04:16Z",
+      "HasConflicts": false,
+      "Merge": "merged",
+      "PipelineStatus": "failed",
+      "ApprovalsGiven": 0,
+      "ApprovalsRequired": 0,
+      "Comments": 22,
+      "ThreadsResolved": 5,
+      "ThreadsResolvable": 8,
+      "Additions": 1889,
+      "Deletions": 40,
+      "Files": 48
+    },
+    {
+      "Ref": {
+        "Repo": "acme/shop",
+        "Number": 111
+      },
+      "Title": "Add order totals 10",
+      "URL": "https://github.com/acme/shop/pull/111",
+      "State": "merged",
+      "Author": {
+        "Username": "dave",
+        "Name": ""
+      },
+      "Reviewers": [
+        {
+          "Username": "carol",
+          "Name": "",
+          "State": "pending",
+          "Approved": false
+        }
+      ],
+      "SourceBranch": "feature/topic-11",
+      "TargetBranch": "master",
+      "UpdatedAt": "2026-12-07T17:58:08Z",
+      "HasConflicts": false,
+      "Merge": "merged",
+      "PipelineStatus": "passed",
+      "ApprovalsGiven": 0,
+      "ApprovalsRequired": 1,
+      "Comments": 1,
+      "ThreadsResolved": 0,
+      "ThreadsResolvable": 0,
+      "Additions": 9,
+      "Deletions": 8,
+      "Files": 9
+    },
+    {
+      "Ref": {
+        "Repo": "acme/shop",
+        "Number": 103
+      },
+      "Title": "Rework pricing rules",
+      "URL": "https://github.com/acme/shop/pull/103",
+      "State": "closed",
+      "Author": {
+        "Username": "carol",
+        "Name": ""
+      },
+      "Reviewers": null,
+      "SourceBranch": "feature/topic-3",
+      "TargetBranch": "master",
+      "UpdatedAt": "2026-12-07T14:50:02Z",
+      "HasConflicts": false,
+      "Merge": "closed",
+      "PipelineStatus": "failed",
+      "ApprovalsGiven": 0,
+      "ApprovalsRequired": 1,
+      "Comments": 1,
+      "ThreadsResolved": 0,
+      "ThreadsResolvable": 0,
+      "Additions": 188,
+      "Deletions": 0,
+      "Files": 3
+    },
+    {
+      "Ref": {
+        "Repo": "acme/shop",
+        "Number": 112
+      },
+      "Title": "Fix cart rounding 11",
+      "URL": "https://github.com/acme/shop/pull/112",
+      "State": "merged",
+      "Author": {
+        "Username": "dave",
+        "Name": ""
+      },
+      "Reviewers": [
+        {
+          "Username": "carol",
+          "Name": "",
+          "State": "approved",
+          "Approved": true
+        }
+      ],
+      "SourceBranch": "feature/topic-12",
+      "TargetBranch": "master",
+      "UpdatedAt": "2026-12-03T06:43:07Z",
+      "HasConflicts": false,
+      "Merge": "merged",
+      "PipelineStatus": "failed",
+      "ApprovalsGiven": 1,
+      "ApprovalsRequired": 1,
+      "Comments": 11,
+      "ThreadsResolved": 1,
+      "ThreadsResolvable": 1,
+      "Additions": 199,
+      "Deletions": 49,
+      "Files": 7
+    },
+    {
+      "Ref": {
+        "Repo": "acme/shop",
+        "Number": 118
+      },
+      "Title": "Add refund webhook 17",
+      "URL": "https://github.com/acme/shop/pull/118",
+      "State": "open",
+      "Author": {
+        "Username": "dave",
+        "Name": ""
+      },
+      "Reviewers": [
+        {
+          "Username": "carol",
+          "Name": "",
+          "State": "pending",
+          "Approved": false
+        }
+      ],
+      "SourceBranch": "feature/topic-18",
+      "TargetBranch": "master",
+      "UpdatedAt": "2026-12-02T12:10:17Z",
+      "HasConflicts": true,
+      "Merge": "conflicts",
+      "PipelineStatus": "passed",
+      "ApprovalsGiven": 0,
+      "ApprovalsRequired": 1,
+      "Comments": 1,
+      "ThreadsResolved": 0,
+      "ThreadsResolvable": 0,
+      "Additions": 216,
+      "Deletions": 4,
+      "Files": 6
+    },
+    {
+      "Ref": {
+        "Repo": "acme/shop",
+        "Number": 113
+      },
+      "Title": "Rework pricing rules 12",
+      "URL": "https://github.com/acme/shop/pull/113",
+      "State": "merged",
+      "Author": {
+        "Username": "niaj",
+        "Name": ""
+      },
+      "Reviewers": [
+        {
+          "Username": "dave",
+          "Name": "",
+          "State": "approved",
+          "Approved": true
+        }
+      ],
+      "SourceBranch": "feature/topic-13",
+      "TargetBranch": "master",
+      "UpdatedAt": "2026-12-01T19:15:58Z",
+      "HasConflicts": false,
+      "Merge": "merged",
+      "PipelineStatus": "failed",
+      "ApprovalsGiven": 1,
+      "ApprovalsRequired": 1,
+      "Comments": 1,
+      "ThreadsResolved": 0,
+      "ThreadsResolvable": 0,
+      "Additions": 4,
+      "Deletions": 3,
+      "Files": 1
+    },
+    {
+      "Ref": {
+        "Repo": "acme/shop",
+        "Number": 114
+      },
+      "Title": "Bump build tooling 13",
+      "URL": "https://github.com/acme/shop/pull/114",
+      "State": "merged",
+      "Author": {
+        "Username": "niaj",
+        "Name": ""
+      },
+      "Reviewers": [
+        {
+          "Username": "carol",
+          "Name": "",
+          "State": "approved",
+          "Approved": true
+        }
+      ],
+      "SourceBranch": "feature/topic-14",
+      "TargetBranch": "master",
+      "UpdatedAt": "2026-12-01T17:15:28Z",
+      "HasConflicts": false,
+      "Merge": "merged",
+      "PipelineStatus": "failed",
+      "ApprovalsGiven": 1,
+      "ApprovalsRequired": 1,
+      "Comments": 1,
+      "ThreadsResolved": 0,
+      "ThreadsResolvable": 0,
+      "Additions": 15,
+      "Deletions": 15,
+      "Files": 2
+    },
+    {
+      "Ref": {
+        "Repo": "acme/shop",
+        "Number": 119
+      },
+      "Title": "Cache product images 18",
+      "URL": "https://github.com/acme/shop/pull/119",
+      "State": "open",
+      "Author": {
+        "Username": "sybil",
+        "Name": ""
+      },
+      "Reviewers": null,
+      "SourceBranch": "feature/topic-19",
+      "TargetBranch": "master",
+      "UpdatedAt": "2026-11-28T13:23:37Z",
+      "HasConflicts": true,
+      "Merge": "conflicts",
+      "PipelineStatus": "none",
+      "ApprovalsGiven": 0,
+      "ApprovalsRequired": 1,
+      "Comments": 2,
+      "ThreadsResolved": 0,
+      "ThreadsResolvable": 0,
+      "Additions": 38,
+      "Deletions": 23,
+      "Files": 4
+    },
+    {
+      "Ref": {
+        "Repo": "acme/shop",
+        "Number": 120
+      },
+      "Title": "Split invoice job 19",
+      "URL": "https://github.com/acme/shop/pull/120",
+      "State": "open",
+      "Author": {
+        "Username": "trent",
+        "Name": ""
+      },
+      "Reviewers": null,
+      "SourceBranch": "feature/topic-20",
+      "TargetBranch": "master",
+      "UpdatedAt": "2026-11-28T13:23:37Z",
+      "HasConflicts": true,
+      "Merge": "conflicts",
+      "PipelineStatus": "none",
+      "ApprovalsGiven": 0,
+      "ApprovalsRequired": 1,
+      "Comments": 7,
+      "ThreadsResolved": 0,
+      "ThreadsResolvable": 0,
+      "Additions": 16,
+      "Deletions": 10,
+      "Files": 5
+    },
+    {
+      "Ref": {
+        "Repo": "acme/shop",
+        "Number": 104
+      },
+      "Title": "Bump build tooling",
+      "URL": "https://github.com/acme/shop/pull/104",
+      "State": "closed",
+      "Author": {
+        "Username": "frank",
+        "Name": ""
+      },
+      "Reviewers": null,
+      "SourceBranch": "feature/topic-4",
+      "TargetBranch": "master",
+      "UpdatedAt": "2026-11-09T19:57:28Z",
+      "HasConflicts": false,
+      "Merge": "closed",
+      "PipelineStatus": "failed",
+      "ApprovalsGiven": 0,
+      "ApprovalsRequired": 1,
+      "Comments": 3,
+      "ThreadsResolved": 0,
+      "ThreadsResolvable": 0,
+      "Additions": 182,
+      "Deletions": 94,
+      "Files": 156
+    },
+    {
+      "Ref": {
+        "Repo": "acme/shop",
+        "Number": 105
+      },
+      "Title": "Speed up search index",
+      "URL": "https://github.com/acme/shop/pull/105",
+      "State": "closed",
+      "Author": {
+        "Username": "erin",
+        "Name": ""
+      },
+      "Reviewers": [
+        {
+          "Username": "alice",
+          "Name": "",
+          "State": "pending",
+          "Approved": false
+        }
+      ],
+      "SourceBranch": "feature/topic-5",
+      "TargetBranch": "master",
+      "UpdatedAt": "2026-11-04T11:58:43Z",
+      "HasConflicts": false,
+      "Merge": "closed",
+      "PipelineStatus": "none",
+      "ApprovalsGiven": 0,
+      "ApprovalsRequired": 1,
+      "Comments": 0,
+      "ThreadsResolved": 0,
+      "ThreadsResolvable": 0,
+      "Additions": 58,
+      "Deletions": 11,
+      "Files": 3
+    },
+    {
+      "Ref": {
+        "Repo": "acme/shop",
+        "Number": 106
+      },
+      "Title": "Tidy checkout copy",
+      "URL": "https://github.com/acme/shop/pull/106",
+      "State": "closed",
+      "Author": {
+        "Username": "erin",
+        "Name": ""
+      },
+      "Reviewers": null,
+      "SourceBranch": "feature/topic-6",
+      "TargetBranch": "master",
+      "UpdatedAt": "2026-10-30T10:40:55Z",
+      "HasConflicts": false,
+      "Merge": "closed",
+      "PipelineStatus": "none",
+      "ApprovalsGiven": 0,
+      "ApprovalsRequired": 1,
+      "Comments": 2,
+      "ThreadsResolved": 0,
+      "ThreadsResolvable": 0,
+      "Additions": 43,
+      "Deletions": 3,
+      "Files": 4
+    },
+    {
+      "Ref": {
+        "Repo": "acme/shop",
+        "Number": 107
+      },
+      "Title": "Handle empty baskets",
+      "URL": "https://github.com/acme/shop/pull/107",
+      "State": "closed",
+      "Author": {
+        "Username": "grace",
+        "Name": ""
+      },
+      "Reviewers": [
+        {
+          "Username": "carol",
+          "Name": "",
+          "State": "reviewed",
+          "Approved": false
+        }
+      ],
+      "SourceBranch": "feature/topic-7",
+      "TargetBranch": "master",
+      "UpdatedAt": "2026-10-23T17:05:12Z",
+      "HasConflicts": false,
+      "Merge": "closed",
+      "PipelineStatus": "failed",
+      "ApprovalsGiven": 0,
+      "ApprovalsRequired": 1,
+      "Comments": 2,
+      "ThreadsResolved": 0,
+      "ThreadsResolvable": 0,
+      "Additions": 3,
+      "Deletions": 3,
+      "Files": 1
+    },
+    {
+      "Ref": {
+        "Repo": "acme/shop",
+        "Number": 108
+      },
+      "Title": "Add refund webhook",
+      "URL": "https://github.com/acme/shop/pull/108",
+      "State": "closed",
+      "Author": {
+        "Username": "erin",
+        "Name": ""
+      },
+      "Reviewers": [
+        {
+          "Username": "dave",
+          "Name": "",
+          "State": "changes_requested",
+          "Approved": false
+        }
+      ],
+      "SourceBranch": "feature/topic-8",
+      "TargetBranch": "master",
+      "UpdatedAt": "2026-10-20T19:21:44Z",
+      "HasConflicts": false,
+      "Merge": "closed",
+      "PipelineStatus": "none",
+      "ApprovalsGiven": 0,
+      "ApprovalsRequired": 1,
+      "Comments": 3,
+      "ThreadsResolved": 0,
+      "ThreadsResolvable": 2,
+      "Additions": 28,
+      "Deletions": 4,
+      "Files": 5
+    }
+  ],
+  "Total": 473,
+  "Capped": true,
+  "TabCounts": null,
+  "MissingRepos": [
+    "herdr-forge-missing/none"
+  ]
+}

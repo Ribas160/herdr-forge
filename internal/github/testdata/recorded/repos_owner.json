@@ -1,0 +1,28 @@
+{
+  "SearchRepos": {
+    "data": {
+      "search": {
+        "nodes": [
+          {
+            "nameWithOwner": "acme/shop"
+          },
+          {
+            "nameWithOwner": "acme/api"
+          },
+          {
+            "nameWithOwner": "acme/docs"
+          },
+          {
+            "nameWithOwner": "acme/cli"
+          },
+          {
+            "nameWithOwner": "acme/infra"
+          },
+          {
+            "nameWithOwner": "acme/auth"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,602 @@
+{
+  "Detail": {
+    "data": {
+      "repository": {
+        "pullRequest": {
+          "number": 101,
+          "title": "Add order totals",
+          "url": "https://github.com/acme/shop/pull/101",
+          "isDraft": false,
+          "state": "MERGED",
+          "repository": {
+            "nameWithOwner": "acme/shop"
+          },
+          "author": {
+            "login": "bob"
+          },
+          "reviewRequests": {
+            "nodes": [
+              {
+                "requestedReviewer": {
+                  "login": "carol"
+                }
+              }
+            ]
+          },
+          "latestReviews": {
+            "nodes": [
+              {
+                "state": "COMMENTED",
+                "author": {
+                  "login": "dave"
+                }
+              },
+              {
+                "state": "CHANGES_REQUESTED",
+                "author": {
+                  "login": "alice"
+                }
+              }
+            ]
+          },
+          "headRefName": "feature/topic-1",
+          "baseRefName": "master",
+          "updatedAt": "2026-10-22T16:07:46Z",
+          "reviewDecision": "CHANGES_REQUESTED",
+          "statusCheckRollup": {
+            "state": "FAILURE",
+            "contexts": {
+              "pageInfo": {
+                "hasNextPage": false
+              },
+              "nodes": [
+                {
+                  "__typename": "CheckRun",
+                  "name": "build",
+                  "status": "COMPLETED",
+                  "conclusion": "SKIPPED",
+                  "detailsUrl": "https://github.com/acme/shop/actions/runs/9001/job/9002",
+                  "url": "https://github.com/acme/shop/runs/9002",
+                  "startedAt": "2026-06-04T20:59:48Z",
+                  "completedAt": "2026-06-04T20:59:48Z",
+                  "checkSuite": {
+                    "app": {
+                      "name": "GitHub Actions"
+                    },
+                    "workflowRun": {
+                      "databaseId": 9001,
+                      "workflow": {
+                        "name": "CI"
+                      }
+                    }
+                  }
+                },
+                {
+                  "__typename": "CheckRun",
+                  "name": "lint",
+                  "status": "COMPLETED",
+                  "conclusion": "SUCCESS",
+                  "detailsUrl": "https://github.com/acme/shop/actions/runs/9003/job/9004",
+                  "url": "https://github.com/acme/shop/runs/9004",
+                  "startedAt": "2026-06-04T20:59:50Z",
+                  "completedAt": "2026-06-04T21:09:26Z",
+                  "checkSuite": {
+                    "app": {
+                      "name": "GitHub Actions"
+                    },
+                    "workflowRun": {
+                      "databaseId": 9003,
+                      "workflow": {
+                        "name": "Release"
+                      }
+                    }
+                  }
+                },
+                {
+                  "__typename": "CheckRun",
+                  "name": "test",
+                  "status": "COMPLETED",
+                  "conclusion": "SUCCESS",
+                  "detailsUrl": "https://github.com/acme/shop/actions/runs/9005/job/9006",
+                  "url": "https://github.com/acme/shop/runs/9006",
+                  "startedAt": "2026-06-04T20:59:52Z",
+                  "completedAt": "2026-06-04T21:00:33Z",
+                  "checkSuite": {
+                    "app": {
+                      "name": "GitHub Actions"
+                    },
+                    "workflowRun": {
+                      "databaseId": 9005,
+                      "workflow": {
+                        "name": "Docs"
+                      }
+                    }
+                  }
+                },
+                {
+                  "__typename": "CheckRun",
+                  "name": "package",
+                  "status": "COMPLETED",
+                  "conclusion": "SUCCESS",
+                  "detailsUrl": "https://github.com/acme/shop/actions/runs/9007/job/9008",
+                  "url": "https://github.com/acme/shop/runs/9008",
+                  "startedAt": "2026-06-04T20:59:51Z",
+                  "completedAt": "2026-06-04T21:00:05Z",
+                  "checkSuite": {
+                    "app": {
+                      "name": "GitHub Actions"
+                    },
+                    "workflowRun": {
+                      "databaseId": 9007,
+                      "workflow": {
+                        "name": "Security"
+                      }
+                    }
+                  }
+                },
+                {
+                  "__typename": "CheckRun",
+                  "name": "deploy-preview",
+                  "status": "COMPLETED",
+                  "conclusion": "SUCCESS",
+                  "detailsUrl": "https://github.com/acme/shop/actions/runs/9009/job/9010",
+                  "url": "https://github.com/acme/shop/runs/9010",
+                  "startedAt": "2026-06-04T20:59:52Z",
+                  "completedAt": "2026-06-04T20:59:59Z",
+                  "checkSuite": {
+                    "app": {
+                      "name": "GitHub Actions"
+                    },
+                    "workflowRun": {
+                      "databaseId": 9009,
+                      "workflow": {
+                        "name": "Nightly"
+                      }
+                    }
+                  }
+                },
+                {
+                  "__typename": "CheckRun",
+                  "name": "e2e",
+                  "status": "COMPLETED",
+                  "conclusion": "SUCCESS",
+                  "detailsUrl": "https://github.com/acme/shop/actions/runs/9005/job/9011",
+                  "url": "https://github.com/acme/shop/runs/9011",
+                  "startedAt": "2026-06-04T20:59:52Z",
+                  "completedAt": "2026-06-04T21:00:58Z",
+                  "checkSuite": {
+                    "app": {
+                      "name": "GitHub Actions"
+                    },
+                    "workflowRun": {
+                      "databaseId": 9005,
+                      "workflow": {
+                        "name": "Docs"
+                      }
+                    }
+                  }
+                },
+                {
+                  "__typename": "CheckRun",
+                  "name": "docs",
+                  "status": "COMPLETED",
+                  "conclusion": "CANCELLED",
+                  "detailsUrl": "https://github.com/acme/shop/actions/runs/9009/job/9012",
+                  "url": "https://github.com/acme/shop/runs/9012",
+                  "startedAt": "2026-06-10T17:32:42Z",
+                  "completedAt": "2026-06-10T17:32:43Z",
+                  "checkSuite": {
+                    "app": {
+                      "name": "GitHub Actions"
+                    },
+                    "workflowRun": {
+                      "databaseId": 9009,
+                      "workflow": {
+                        "name": "Nightly"
+                      }
+                    }
+                  }
+                },
+                {
+                  "__typename": "CheckRun",
+                  "name": "typecheck",
+                  "status": "COMPLETED",
+                  "conclusion": "CANCELLED",
+                  "detailsUrl": "https://github.com/acme/shop/actions/runs/9009/job/9013",
+                  "url": "https://github.com/acme/shop/runs/9013",
+                  "startedAt": "2026-06-04T20:59:51Z",
+                  "completedAt": "2026-06-04T21:00:12Z",
+                  "checkSuite": {
+                    "app": {
+                      "name": "GitHub Actions"
+                    },
+                    "workflowRun": {
+                      "databaseId": 9009,
+                      "workflow": {
+                        "name": "Nightly"
+                      }
+                    }
+                  }
+                },
+                {
+                  "__typename": "CheckRun",
+                  "name": "audit",
+                  "status": "COMPLETED",
+                  "conclusion": "CANCELLED",
+                  "detailsUrl": "https://github.com/acme/shop/actions/runs/9009/job/9014",
+                  "url": "https://github.com/acme/shop/runs/9014",
+                  "startedAt": "2026-06-04T20:59:51Z",
+                  "completedAt": "2026-06-04T21:00:12Z",
+                  "checkSuite": {
+                    "app": {
+                      "name": "GitHub Actions"
+                    },
+                    "workflowRun": {
+                      "databaseId": 9009,
+                      "workflow": {
+                        "name": "Nightly"
+                      }
+                    }
+                  }
+                },
+                {
+                  "__typename": "CheckRun",
+                  "name": "coverage",
+                  "status": "COMPLETED",
+                  "conclusion": "CANCELLED",
+                  "detailsUrl": "https://github.com/acme/shop/actions/runs/9009/job/9015",
+                  "url": "https://github.com/acme/shop/runs/9015",
+                  "startedAt": "2026-06-04T20:59:51Z",
+                  "completedAt": "2026-06-04T21:00:10Z",
+                  "checkSuite": {
+                    "app": {
+                      "name": "GitHub Actions"
+                    },
+                    "workflowRun": {
+                      "databaseId": 9009,
+                      "workflow": {
+                        "name": "Nightly"
+                      }
+                    }
+                  }
+                },
+                {
+                  "__typename": "CheckRun",
+                  "name": "job-10",
+                  "status": "COMPLETED",
+                  "conclusion": "CANCELLED",
+                  "detailsUrl": "https://github.com/acme/shop/actions/runs/9009/job/9016",
+                  "url": "https://github.com/acme/shop/runs/9016",
+                  "startedAt": "2026-06-04T20:59:51Z",
+                  "completedAt": "2026-06-04T21:00:11Z",
+                  "checkSuite": {
+                    "app": {
+                      "name": "GitHub Actions"
+                    },
+                    "workflowRun": {
+                      "databaseId": 9009,
+                      "workflow": {
+                        "name": "Nightly"
+                      }
+                    }
+                  }
+                },
+                {
+                  "__typename": "CheckRun",
+                  "name": "job-11",
+                  "status": "COMPLETED",
+                  "conclusion": "CANCELLED",
+                  "detailsUrl": "https://github.com/acme/shop/actions/runs/9009/job/9017",
+                  "url": "https://github.com/acme/shop/runs/9017",
+                  "startedAt": "2026-06-04T20:59:51Z",
+                  "completedAt": "2026-06-04T21:00:12Z",
+                  "checkSuite": {
+                    "app": {
+                      "name": "GitHub Actions"
+                    },
+                    "workflowRun": {
+                      "databaseId": 9009,
+                      "workflow": {
+                        "name": "Nightly"
+                      }
+                    }
+                  }
+                },
+                {
+                  "__typename": "CheckRun",
+                  "name": "job-12",
+                  "status": "COMPLETED",
+                  "conclusion": "FAILURE",
+                  "detailsUrl": "https://github.com/acme/shop/actions/runs/9009/job/9018",
+                  "url": "https://github.com/acme/shop/runs/9018",
+                  "startedAt": "2026-06-04T20:59:50Z",
+                  "completedAt": "2026-06-04T21:00:07Z",
+                  "checkSuite": {
+                    "app": {
+                      "name": "GitHub Actions"
+                    },
+                    "workflowRun": {
+                      "databaseId": 9009,
+                      "workflow": {
+                        "name": "Nightly"
+                      }
+                    }
+                  }
+                },
+                {
+                  "__typename": "CheckRun",
+                  "name": "job-13",
+                  "status": "COMPLETED",
+                  "conclusion": "FAILURE",
+                  "detailsUrl": "https://github.com/acme/shop/actions/runs/9009/job/9019",
+                  "url": "https://github.com/acme/shop/runs/9019",
+                  "startedAt": "2026-06-04T20:59:51Z",
+                  "completedAt": "2026-06-04T21:00:18Z",
+                  "checkSuite": {
+                    "app": {
+                      "name": "GitHub Actions"
+                    },
+                    "workflowRun": {
+                      "databaseId": 9009,
+                      "workflow": {
+                        "name": "Nightly"
+                      }
+                    }
+                  }
+                },
+                {
+                  "__typename": "CheckRun",
+                  "name": "job-14",
+                  "status": "COMPLETED",
+                  "conclusion": "SUCCESS",
+                  "detailsUrl": "https://github.com/acme/shop/actions/runs/9009/job/9020",
+                  "url": "https://github.com/acme/shop/runs/9020",
+                  "startedAt": "2026-06-04T20:59:50Z",
+                  "completedAt": "2026-06-04T21:01:12Z",
+                  "checkSuite": {
+                    "app": {
+                      "name": "GitHub Actions"
+                    },
+                    "workflowRun": {
+                      "databaseId": 9009,
+                      "workflow": {
+                        "name": "Nightly"
+                      }
+                    }
+                  }
+                },
+                {
+                  "__typename": "CheckRun",
+                  "name": "job-15",
+                  "status": "COMPLETED",
+                  "conclusion": "SUCCESS",
+                  "detailsUrl": "https://github.com/acme/shop/actions/runs/9009/job/9021",
+                  "url": "https://github.com/acme/shop/runs/9021",
+                  "startedAt": "2026-06-04T20:59:51Z",
+                  "completedAt": "2026-06-04T20:59:56Z",
+                  "checkSuite": {
+                    "app": {
+                      "name": "GitHub Actions"
+                    },
+                    "workflowRun": {
+                      "databaseId": 9009,
+                      "workflow": {
+                        "name": "Nightly"
+                      }
+                    }
+                  }
+                },
+                {
+                  "__typename": "CheckRun",
+                  "name": "job-16",
+                  "status": "COMPLETED",
+                  "conclusion": "FAILURE",
+                  "detailsUrl": "https://github.com/acme/shop/runs/9022",
+                  "url": "https://github.com/acme/shop/runs/9022",
+                  "startedAt": "2026-06-10T17:33:26Z",
+                  "completedAt": "2026-06-10T17:33:26Z",
+                  "checkSuite": {
+                    "app": {
+                      "name": "GitHub Actions"
+                    },
+                    "workflowRun": {
+                      "databaseId": 9007,
+                      "workflow": {
+                        "name": "Security"
+                      }
+                    }
+                  }
+                },
+                {
+                  "__typename": "CheckRun",
+                  "name": "job-17",
+                  "status": "COMPLETED",
+                  "conclusion": "SUCCESS",
+                  "detailsUrl": "https://github.com/acme/shop/runs/9023",
+                  "url": "https://github.com/acme/shop/runs/9023",
+                  "startedAt": "2026-06-04T21:00:25Z",
+                  "completedAt": "2026-06-04T21:00:27Z",
+                  "checkSuite": {
+                    "app": {
+                      "name": "GitHub Advanced Security"
+                    },
+                    "workflowRun": null
+                  }
+                }
+              ]
+            }
+          },
+          "totalCommentsCount": 21,
+          "reviewThreads": {
+            "totalCount": 3,
+            "nodes": [
+              {
+                "isResolved": true,
+                "path": "src/module_0/file_1.go",
+                "line": null,
+                "originalLine": 309,
+                "comments": {
+                  "nodes": [
+                    {
+                      "url": "https://github.com/acme/shop/pull/101#discussion_r9024",
+                      "author": {
+                        "login": "alice"
+                      },
+                      "body": "Made-up text 1: please check the `totals` helper.\n\n- item one\n- item two",
+                      "createdAt": "2026-05-22T06:53:56Z"
+                    }
+                  ]
+                }
+              },
+              {
+                "isResolved": true,
+                "path": "src/module_1/file_2.go",
+                "line": 1,
+                "originalLine": 1,
+                "comments": {
+                  "nodes": [
+                    {
+                      "url": "https://github.com/acme/shop/pull/101#discussion_r9025",
+                      "author": {
+                        "login": "alice"
+                      },
+                      "body": "Made-up text 2: please check the `totals` helper.\n\n- item one\n- item two",
+                      "createdAt": "2026-05-22T06:55:14Z"
+                    }
+                  ]
+                }
+              },
+              {
+                "isResolved": true,
+                "path": "src/module_2/file_3.go",
+                "line": null,
+                "originalLine": 4201,
+                "comments": {
+                  "nodes": [
+                    {
+                      "url": "https://github.com/acme/shop/pull/101#discussion_r9026",
+                      "author": {
+                        "login": "dave"
+                      },
+                      "body": "Made-up text 3: please check the `totals` helper.\n\n- item one\n- item two",
+                      "createdAt": "2026-05-22T17:03:08Z"
+                    }
+                  ]
+                }
+              }
+            ],
+            "pageInfo": {
+              "hasNextPage": false
+            }
+          },
+          "additions": 9,
+          "deletions": 1,
+          "changedFiles": 2,
+          "mergeable": "UNKNOWN",
+          "mergeStateStatus": "UNKNOWN",
+          "createdAt": "2026-03-01T13:47:13Z",
+          "body": "Made-up text 4: please check the `totals` helper.\n\n- item one\n- item two",
+          "assignees": {
+            "nodes": []
+          },
+          "labels": {
+            "nodes": []
+          },
+          "commits": {
+            "totalCount": 1
+          },
+          "headRefOid": "000000000000000000000000000000a1b2c3d4e5",
+          "comments": {
+            "pageInfo": {
+              "hasNextPage": false
+            },
+            "nodes": [
+              {
+                "url": "https://github.com/acme/shop/pull/101#issuecomment-9027",
+                "author": {
+                  "login": "carol"
+                },
+                "body": "Made-up text 5: please check the `totals` helper.\n\n- item one\n- item two",
+                "createdAt": "2026-04-10T23:08:08Z"
+              },
+              {
+                "url": "https://github.com/acme/shop/pull/101#issuecomment-9028",
+                "author": {
+                  "login": "alice"
+                },
+                "body": "Made-up text 6: please check the `totals` helper.\n\n- item one\n- item two",
+                "createdAt": "2026-04-12T10:45:55Z"
+              },
+              {
+                "url": "https://github.com/acme/shop/pull/101#issuecomment-9029",
+                "author": {
+                  "login": "bob"
+                },
+                "body": "Made-up text 7: please check the `totals` helper.\n\n- item one\n- item two",
+                "createdAt": "2026-05-22T05:06:34Z"
+              },
+              {
+                "url": "https://github.com/acme/shop/pull/101#issuecomment-9030",
+                "author": {
+                  "login": "bob"
+                },
+                "body": "Made-up text 8: please check the `totals` helper.\n\n- item one\n- item two",
+                "createdAt": "2026-05-22T05:08:34Z"
+              },
+              {
+                "url": "https://github.com/acme/shop/pull/101#issuecomment-9031",
+                "author": {
+                  "login": "bob"
+                },
+                "body": "Made-up text 9: please check the `totals` helper.\n\n- item one\n- item two",
+                "createdAt": "2026-05-22T05:12:35Z"
+              },
+              {
+                "url": "https://github.com/acme/shop/pull/101#issuecomment-9032",
+                "author": {
+                  "login": "bob"
+                },
+                "body": "Made-up text 10: please check the `totals` helper.\n\n- item one\n- item two",
+                "createdAt": "2026-05-22T05:25:15Z"
+              }
+            ]
+          },
+          "reviews": {
+            "pageInfo": {
+              "hasNextPage": false
+            },
+            "nodes": [
+              {
+                "url": "https://github.com/acme/shop/pull/101#pullrequestreview-9033",
+                "author": {
+                  "login": "alice"
+                },
+                "body": "Made-up text 11: please check the `totals` helper.\n\n- item one\n- item two",
+                "state": "CHANGES_REQUESTED",
+                "submittedAt": "2026-04-05T06:54:25Z"
+              },
+              {
+                "url": "https://github.com/acme/shop/pull/101#pullrequestreview-9034",
+                "author": {
+                  "login": "alice"
+                },
+                "body": "Made-up text 12: please check the `totals` helper.\n\n- item one\n- item two",
+                "state": "CHANGES_REQUESTED",
+                "submittedAt": "2026-05-22T07:41:59Z"
+              },
+              {
+                "url": "https://github.com/acme/shop/pull/101#pullrequestreview-9035",
+                "author": {
+                  "login": "dave"
+                },
+                "body": "",
+                "state": "COMMENTED",
+                "submittedAt": "2026-05-22T17:03:07Z"
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

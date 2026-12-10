@@ -1,0 +1,523 @@
+{
+  "Items": [
+    {
+      "Ref": {
+        "Repo": "acme/group/repo-6",
+        "Number": 113
+      },
+      "Title": "Scrubbed merge request title 12",
+      "URL": "https://gitlab.example.com/acme/group/repo-6/-/merge_requests/113",
+      "State": "open",
+      "Author": {
+        "Username": "alice",
+        "Name": ""
+      },
+      "Reviewers": null,
+      "SourceBranch": "feature/change-8",
+      "TargetBranch": "staging",
+      "UpdatedAt": "2026-12-10T08:21:28Z",
+      "HasConflicts": false,
+      "Merge": "ready",
+      "PipelineStatus": "passed",
+      "ApprovalsGiven": 0,
+      "ApprovalsRequired": 0,
+      "Comments": 0,
+      "ThreadsResolved": 0,
+      "ThreadsResolvable": 0,
+      "Additions": 868,
+      "Deletions": 172,
+      "Files": 21
+    },
+    {
+      "Ref": {
+        "Repo": "acme/group/repo-6",
+        "Number": 114
+      },
+      "Title": "Scrubbed merge request title 13",
+      "URL": "https://gitlab.example.com/acme/group/repo-6/-/merge_requests/114",
+      "State": "open",
+      "Author": {
+        "Username": "alice",
+        "Name": ""
+      },
+      "Reviewers": [
+        {
+          "Username": "bob",
+          "Name": "",
+          "State": "pending",
+          "Approved": false
+        }
+      ],
+      "SourceBranch": "feature/change-9",
+      "TargetBranch": "staging",
+      "UpdatedAt": "2026-12-10T08:16:12Z",
+      "HasConflicts": false,
+      "Merge": "conflicts",
+      "PipelineStatus": "passed",
+      "ApprovalsGiven": 0,
+      "ApprovalsRequired": 0,
+      "Comments": 0,
+      "ThreadsResolved": 0,
+      "ThreadsResolvable": 0,
+      "Additions": 1143,
+      "Deletions": 934,
+      "Files": 42
+    },
+    {
+      "Ref": {
+        "Repo": "acme/group/repo-5",
+        "Number": 107
+      },
+      "Title": "Scrubbed merge request title 6",
+      "URL": "https://gitlab.example.com/acme/group/repo-5/-/merge_requests/107",
+      "State": "merged",
+      "Author": {
+        "Username": "alice",
+        "Name": ""
+      },
+      "Reviewers": null,
+      "SourceBranch": "feature/change-6",
+      "TargetBranch": "master",
+      "UpdatedAt": "2026-12-09T14:38:40Z",
+      "HasConflicts": false,
+      "Merge": "merged",
+      "PipelineStatus": "passed",
+      "ApprovalsGiven": 0,
+      "ApprovalsRequired": 0,
+      "Comments": 0,
+      "ThreadsResolved": 0,
+      "ThreadsResolvable": 0,
+      "Additions": 1157,
+      "Deletions": 612,
+      "Files": 27
+    },
+    {
+      "Ref": {
+        "Repo": "acme/group/repo-6",
+        "Number": 108
+      },
+      "Title": "Scrubbed merge request title 7",
+      "URL": "https://gitlab.example.com/acme/group/repo-6/-/merge_requests/108",
+      "State": "merged",
+      "Author": {
+        "Username": "alice",
+        "Name": ""
+      },
+      "Reviewers": null,
+      "SourceBranch": "feature/change-6",
+      "TargetBranch": "master",
+      "UpdatedAt": "2026-12-09T14:38:36Z",
+      "HasConflicts": false,
+      "Merge": "merged",
+      "PipelineStatus": "passed",
+      "ApprovalsGiven": 0,
+      "ApprovalsRequired": 0,
+      "Comments": 0,
+      "ThreadsResolved": 0,
+      "ThreadsResolvable": 0,
+      "Additions": 980,
+      "Deletions": 139,
+      "Files": 11
+    },
+    {
+      "Ref": {
+        "Repo": "acme/tools/cli",
+        "Number": 109
+      },
+      "Title": "Scrubbed merge request title 8",
+      "URL": "https://gitlab.example.com/acme/tools/cli/-/merge_requests/109",
+      "State": "merged",
+      "Author": {
+        "Username": "alice",
+        "Name": ""
+      },
+      "Reviewers": null,
+      "SourceBranch": "feature/change-6",
+      "TargetBranch": "master",
+      "UpdatedAt": "2026-12-09T13:48:13Z",
+      "HasConflicts": false,
+      "Merge": "merged",
+      "PipelineStatus": "none",
+      "ApprovalsGiven": 0,
+      "ApprovalsRequired": 0,
+      "Comments": 0,
+      "ThreadsResolved": 0,
+      "ThreadsResolvable": 0,
+      "Additions": 155,
+      "Deletions": 0,
+      "Files": 3
+    },
+    {
+      "Ref": {
+        "Repo": "acme/group/repo-7",
+        "Number": 110
+      },
+      "Title": "Scrubbed merge request title 9",
+      "URL": "https://gitlab.example.com/acme/group/repo-7/-/merge_requests/110",
+      "State": "merged",
+      "Author": {
+        "Username": "alice",
+        "Name": ""
+      },
+      "Reviewers": null,
+      "SourceBranch": "feature/change-6",
+      "TargetBranch": "master",
+      "UpdatedAt": "2026-12-09T13:15:48Z",
+      "HasConflicts": false,
+      "Merge": "merged",
+      "PipelineStatus": "passed",
+      "ApprovalsGiven": 0,
+      "ApprovalsRequired": 0,
+      "Comments": 0,
+      "ThreadsResolved": 0,
+      "ThreadsResolvable": 0,
+      "Additions": 1125,
+      "Deletions": 3,
+      "Files": 14
+    },
+    {
+      "Ref": {
+        "Repo": "acme/platform/worker",
+        "Number": 111
+      },
+      "Title": "Scrubbed merge request title 10",
+      "URL": "https://gitlab.example.com/acme/platform/worker/-/merge_requests/111",
+      "State": "merged",
+      "Author": {
+        "Username": "alice",
+        "Name": ""
+      },
+      "Reviewers": null,
+      "SourceBranch": "feature/change-6",
+      "TargetBranch": "master",
+      "UpdatedAt": "2026-12-09T12:28:27Z",
+      "HasConflicts": false,
+      "Merge": "merged",
+      "PipelineStatus": "passed",
+      "ApprovalsGiven": 0,
+      "ApprovalsRequired": 0,
+      "Comments": 0,
+      "ThreadsResolved": 0,
+      "ThreadsResolvable": 0,
+      "Additions": 2276,
+      "Deletions": 82,
+      "Files": 45
+    },
+    {
+      "Ref": {
+        "Repo": "acme/group/repo-6",
+        "Number": 112
+      },
+      "Title": "Scrubbed merge request title 11",
+      "URL": "https://gitlab.example.com/acme/group/repo-6/-/merge_requests/112",
+      "State": "merged",
+      "Author": {
+        "Username": "alice",
+        "Name": ""
+      },
+      "Reviewers": null,
+      "SourceBranch": "feature/change-7",
+      "TargetBranch": "staging",
+      "UpdatedAt": "2026-12-09T09:39:32Z",
+      "HasConflicts": false,
+      "Merge": "merged",
+      "PipelineStatus": "passed",
+      "ApprovalsGiven": 0,
+      "ApprovalsRequired": 0,
+      "Comments": 0,
+      "ThreadsResolved": 0,
+      "ThreadsResolvable": 0,
+      "Additions": 7,
+      "Deletions": 0,
+      "Files": 1
+    },
+    {
+      "Ref": {
+        "Repo": "acme/platform/auth",
+        "Number": 115
+      },
+      "Title": "Scrubbed merge request title 14",
+      "URL": "https://gitlab.example.com/acme/platform/auth/-/merge_requests/115",
+      "State": "open",
+      "Author": {
+        "Username": "alice",
+        "Name": ""
+      },
+      "Reviewers": null,
+      "SourceBranch": "feature/change-10",
+      "TargetBranch": "staging",
+      "UpdatedAt": "2026-12-08T08:15:44Z",
+      "HasConflicts": false,
+      "Merge": "conflicts",
+      "PipelineStatus": "passed",
+      "ApprovalsGiven": 0,
+      "ApprovalsRequired": 0,
+      "Comments": 0,
+      "ThreadsResolved": 0,
+      "ThreadsResolvable": 0,
+      "Additions": 129,
+      "Deletions": 189,
+      "Files": 17
+    },
+    {
+      "Ref": {
+        "Repo": "acme/platform/api",
+        "Number": 101
+      },
+      "Title": "Scrubbed merge request title 1",
+      "URL": "https://gitlab.example.com/acme/platform/api/-/merge_requests/101",
+      "State": "closed",
+      "Author": {
+        "Username": "alice",
+        "Name": ""
+      },
+      "Reviewers": null,
+      "SourceBranch": "feature/change-1",
+      "TargetBranch": "staging",
+      "UpdatedAt": "2026-12-07T12:18:53Z",
+      "HasConflicts": true,
+      "Merge": "closed",
+      "PipelineStatus": "passed",
+      "ApprovalsGiven": 0,
+      "ApprovalsRequired": 0,
+      "Comments": 0,
+      "ThreadsResolved": 0,
+      "ThreadsResolvable": 0,
+      "Additions": 1,
+      "Deletions": 1,
+      "Files": 1
+    },
+    {
+      "Ref": {
+        "Repo": "acme/group/repo-5",
+        "Number": 116
+      },
+      "Title": "Scrubbed merge request title 15",
+      "URL": "https://gitlab.example.com/acme/group/repo-5/-/merge_requests/116",
+      "State": "open",
+      "Author": {
+        "Username": "alice",
+        "Name": ""
+      },
+      "Reviewers": null,
+      "SourceBranch": "feature/change-11",
+      "TargetBranch": "staging",
+      "UpdatedAt": "2026-12-07T07:50:26Z",
+      "HasConflicts": false,
+      "Merge": "checking",
+      "PipelineStatus": "passed",
+      "ApprovalsGiven": 0,
+      "ApprovalsRequired": 0,
+      "Comments": 0,
+      "ThreadsResolved": 0,
+      "ThreadsResolvable": 0,
+      "Additions": 256,
+      "Deletions": 28,
+      "Files": 12
+    },
+    {
+      "Ref": {
+        "Repo": "acme/group/repo-6",
+        "Number": 117
+      },
+      "Title": "Scrubbed merge request title 16",
+      "URL": "https://gitlab.example.com/acme/group/repo-6/-/merge_requests/117",
+      "State": "open",
+      "Author": {
+        "Username": "alice",
+        "Name": ""
+      },
+      "Reviewers": null,
+      "SourceBranch": "feature/change-11",
+      "TargetBranch": "staging",
+      "UpdatedAt": "2026-12-07T07:50:23Z",
+      "HasConflicts": false,
+      "Merge": "conflicts",
+      "PipelineStatus": "passed",
+      "ApprovalsGiven": 0,
+      "ApprovalsRequired": 0,
+      "Comments": 0,
+      "ThreadsResolved": 0,
+      "ThreadsResolvable": 0,
+      "Additions": 1648,
+      "Deletions": 174,
+      "Files": 20
+    },
+    {
+      "Ref": {
+        "Repo": "acme/group/repo-8",
+        "Number": 118
+      },
+      "Title": "Scrubbed merge request title 17",
+      "URL": "https://gitlab.example.com/acme/group/repo-8/-/merge_requests/118",
+      "State": "open",
+      "Author": {
+        "Username": "alice",
+        "Name": ""
+      },
+      "Reviewers": null,
+      "SourceBranch": "feature/change-11",
+      "TargetBranch": "staging",
+      "UpdatedAt": "2026-12-07T07:50:16Z",
+      "HasConflicts": false,
+      "Merge": "conflicts",
+      "PipelineStatus": "passed",
+      "ApprovalsGiven": 0,
+      "ApprovalsRequired": 0,
+      "Comments": 0,
+      "ThreadsResolved": 0,
+      "ThreadsResolvable": 0,
+      "Additions": 271,
+      "Deletions": 380,
+      "Files": 46
+    },
+    {
+      "Ref": {
+        "Repo": "acme/platform/auth",
+        "Number": 102
+      },
+      "Title": "Scrubbed merge request title 2",
+      "URL": "https://gitlab.example.com/acme/platform/auth/-/merge_requests/102",
+      "State": "closed",
+      "Author": {
+        "Username": "alice",
+        "Name": ""
+      },
+      "Reviewers": null,
+      "SourceBranch": "feature/change-2",
+      "TargetBranch": "staging",
+      "UpdatedAt": "2026-12-02T10:51:42Z",
+      "HasConflicts": false,
+      "Merge": "closed",
+      "PipelineStatus": "passed",
+      "ApprovalsGiven": 0,
+      "ApprovalsRequired": 0,
+      "Comments": 0,
+      "ThreadsResolved": 0,
+      "ThreadsResolvable": 0,
+      "Additions": 54,
+      "Deletions": 0,
+      "Files": 2
+    },
+    {
+      "Ref": {
+        "Repo": "acme/platform/worker",
+        "Number": 103
+      },
+      "Title": "Scrubbed merge request title 3",
+      "URL": "https://gitlab.example.com/acme/platform/worker/-/merge_requests/103",
+      "State": "closed",
+      "Author": {
+        "Username": "alice",
+        "Name": ""
+      },
+      "Reviewers": null,
+      "SourceBranch": "feature/change-3",
+      "TargetBranch": "staging",
+      "UpdatedAt": "2026-11-30T09:25:36Z",
+      "HasConflicts": false,
+      "Merge": "closed",
+      "PipelineStatus": "passed",
+      "ApprovalsGiven": 0,
+      "ApprovalsRequired": 0,
+      "Comments": 0,
+      "ThreadsResolved": 0,
+      "ThreadsResolvable": 0,
+      "Additions": 26,
+      "Deletions": 1,
+      "Files": 1
+    },
+    {
+      "Ref": {
+        "Repo": "acme/tools/cli",
+        "Number": 104
+      },
+      "Title": "Scrubbed merge request title 4",
+      "URL": "https://gitlab.example.com/acme/tools/cli/-/merge_requests/104",
+      "State": "closed",
+      "Author": {
+        "Username": "alice",
+        "Name": ""
+      },
+      "Reviewers": null,
+      "SourceBranch": "feature/change-4",
+      "TargetBranch": "staging",
+      "UpdatedAt": "2026-11-23T09:44:33Z",
+      "HasConflicts": true,
+      "Merge": "closed",
+      "PipelineStatus": "none",
+      "ApprovalsGiven": 0,
+      "ApprovalsRequired": 0,
+      "Comments": 1,
+      "ThreadsResolved": 0,
+      "ThreadsResolvable": 0,
+      "Additions": 232,
+      "Deletions": 23,
+      "Files": 6
+    },
+    {
+      "Ref": {
+        "Repo": "acme/platform/auth",
+        "Number": 105
+      },
+      "Title": "Scrubbed merge request title 5",
+      "URL": "https://gitlab.example.com/acme/platform/auth/-/merge_requests/105",
+      "State": "closed",
+      "Author": {
+        "Username": "alice",
+        "Name": ""
+      },
+      "Reviewers": null,
+      "SourceBranch": "feature/change-5",
+      "TargetBranch": "master",
+      "UpdatedAt": "2026-11-19T09:25:44Z",
+      "HasConflicts": false,
+      "Merge": "closed",
+      "PipelineStatus": "none",
+      "ApprovalsGiven": 0,
+      "ApprovalsRequired": 0,
+      "Comments": 1,
+      "ThreadsResolved": 0,
+      "ThreadsResolvable": 0,
+      "Additions": 3,
+      "Deletions": 34,
+      "Files": 1
+    },
+    {
+      "Ref": {
+        "Repo": "acme/platform/auth",
+        "Number": 106
+      },
+      "Title": "Scrubbed merge request title 5",
+      "URL": "https://gitlab.example.com/acme/platform/auth/-/merge_requests/106",
+      "State": "closed",
+      "Author": {
+        "Username": "alice",
+        "Name": ""
+      },
+      "Reviewers": null,
+      "SourceBranch": "feature/change-5",
+      "TargetBranch": "staging",
+      "UpdatedAt": "2026-11-16T07:37:10Z",
+      "HasConflicts": false,
+      "Merge": "closed",
+      "PipelineStatus": "none",
+      "ApprovalsGiven": 0,
+      "ApprovalsRequired": 0,
+      "Comments": 0,
+      "ThreadsResolved": 0,
+      "ThreadsResolvable": 0,
+      "Additions": 585,
+      "Deletions": 0,
+      "Files": 5
+    }
+  ],
+  "Total": 629,
+  "Capped": true,
+  "TabCounts": {
+    "authored": 17,
+    "custom": 1,
+    "review": 1
+  },
+  "MissingRepos": null
+}

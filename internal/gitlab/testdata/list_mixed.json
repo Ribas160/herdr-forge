@@ -1,0 +1,170 @@
+{
+  "ListOpened": {
+    "data": {
+      "list": {
+        "g0": {
+          "count": 3,
+          "nodes": [
+            {
+              "iid": "409",
+              "title": "Add order totals",
+              "webUrl": "https://gitlab.example.com/acme/shop/-/merge_requests/409",
+              "draft": false,
+              "state": "opened",
+              "project": { "fullPath": "acme/shop" },
+              "author": { "username": "carol" },
+              "reviewers": {
+                "nodes": [
+                  { "username": "bob", "mergeRequestInteraction": { "reviewState": "APPROVED", "approved": true } },
+                  { "username": "dave", "mergeRequestInteraction": null }
+                ]
+              },
+              "sourceBranch": "feature/totals",
+              "targetBranch": "master",
+              "updatedAt": "2026-12-09T10:00:00Z",
+              "conflicts": false,
+              "detailedMergeStatus": "MERGEABLE",
+              "headPipeline": { "status": "SUCCESS" },
+              "approvalsLeft": 0,
+              "approvalsRequired": 1,
+              "userNotesCount": 4,
+              "resolvedDiscussionsCount": 2,
+              "resolvableDiscussionsCount": 2,
+              "diffStatsSummary": { "additions": 120, "deletions": 8, "fileCount": 5 }
+            },
+            {
+              "iid": "17",
+              "title": "Draft: try new index",
+              "webUrl": "https://gitlab.example.com/acme/billing/-/merge_requests/17",
+              "draft": true,
+              "state": "opened",
+              "project": { "fullPath": "acme/billing" },
+              "author": null,
+              "reviewers": { "nodes": [] },
+              "sourceBranch": "spike/index",
+              "targetBranch": "master",
+              "updatedAt": "2026-12-07T08:30:00Z",
+              "conflicts": false,
+              "detailedMergeStatus": null,
+              "headPipeline": null,
+              "approvalsLeft": null,
+              "approvalsRequired": null,
+              "userNotesCount": null,
+              "resolvedDiscussionsCount": null,
+              "resolvableDiscussionsCount": null,
+              "diffStatsSummary": null
+            },
+            {
+              "iid": "52",
+              "title": "Rework pricing rules",
+              "webUrl": "https://gitlab.example.com/acme/shop/-/merge_requests/52",
+              "draft": false,
+              "state": "locked",
+              "project": { "fullPath": "acme/shop" },
+              "author": { "username": "dave" },
+              "reviewers": {
+                "nodes": [
+                  { "username": "carol", "mergeRequestInteraction": { "reviewState": "REQUESTED_CHANGES", "approved": false } }
+                ]
+              },
+              "sourceBranch": "feature/pricing",
+              "targetBranch": "master",
+              "updatedAt": "2026-12-05T12:00:00Z",
+              "conflicts": true,
+              "detailedMergeStatus": "CONFLICT",
+              "headPipeline": { "status": "FAILED" },
+              "approvalsLeft": 2,
+              "approvalsRequired": 2,
+              "userNotesCount": 11,
+              "resolvedDiscussionsCount": 3,
+              "resolvableDiscussionsCount": 7,
+              "diffStatsSummary": { "additions": 40, "deletions": 60, "fileCount": 9 }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "ListMerged": {
+    "data": {
+      "list": {
+        "g0": {
+          "count": 1,
+          "nodes": [
+            {
+              "iid": "401",
+              "title": "Fix rounding",
+              "webUrl": "https://gitlab.example.com/acme/shop/-/merge_requests/401",
+              "draft": false,
+              "state": "merged",
+              "project": { "fullPath": "acme/shop" },
+              "author": { "username": "carol" },
+              "reviewers": { "nodes": [] },
+              "sourceBranch": "fix/rounding",
+              "targetBranch": "master",
+              "updatedAt": "2026-12-08T09:00:00Z",
+              "conflicts": false,
+              "detailedMergeStatus": "NOT_OPEN",
+              "headPipeline": { "status": "SUCCESS" },
+              "approvalsLeft": 0,
+              "approvalsRequired": 1,
+              "userNotesCount": 1,
+              "resolvedDiscussionsCount": 0,
+              "resolvableDiscussionsCount": 0,
+              "diffStatsSummary": { "additions": 2, "deletions": 2, "fileCount": 1 }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "ListClosed": {
+    "data": {
+      "list": {
+        "g0": {
+          "count": 1,
+          "nodes": [
+            {
+              "iid": "12",
+              "title": "Old approach",
+              "webUrl": "https://gitlab.example.com/acme/billing/-/merge_requests/12",
+              "draft": true,
+              "state": "closed",
+              "project": { "fullPath": "acme/billing" },
+              "author": { "username": "carol" },
+              "reviewers": { "nodes": [] },
+              "sourceBranch": "old/approach",
+              "targetBranch": "master",
+              "updatedAt": "2026-12-06T09:00:00Z",
+              "conflicts": false,
+              "detailedMergeStatus": "NOT_OPEN",
+              "headPipeline": { "status": "CANCELED" },
+              "approvalsLeft": 1,
+              "approvalsRequired": 1,
+              "userNotesCount": 0,
+              "resolvedDiscussionsCount": 0,
+              "resolvableDiscussionsCount": 0,
+              "diffStatsSummary": { "additions": 10, "deletions": 0, "fileCount": 2 }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "TabCounts": {
+    "data": {
+      "c0": {
+        "g0": { "count": 4 },
+        "g1": { "count": 9 },
+        "g2": { "count": 1 }
+      },
+      "c1": {
+        "nodes": [
+          { "fullPath": "acme/shop", "g0": { "count": 2 }, "g1": { "count": 5 }, "g2": { "count": 0 } },
+          { "fullPath": "acme/billing", "g0": { "count": 1 }, "g1": { "count": 0 }, "g2": { "count": 3 } }
+        ]
+      },
+      "c2": null
+    }
+  }
+}

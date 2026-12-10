@@ -1,0 +1,54 @@
+query Detail($repo: ID!, $iid: String!) {
+  project(fullPath: $repo) {
+    mergeRequest(iid: $iid) {
+      ...MRFields
+      createdAt
+      assignees { nodes { username } }
+      description
+      labels { nodes { title } }
+      divergedFromTargetBranch
+      shouldBeRebased
+      commitCount
+      discussions(first: 100) {
+        pageInfo { hasNextPage }
+        nodes {
+          resolved
+          resolvable
+          notes { nodes { url author { username } body createdAt system position { filePath newLine oldLine } } }
+        }
+      }
+      headPipeline {
+        id
+        status
+        duration
+        sha
+        createdAt
+        user { username }
+        stages { nodes { name status jobs(first: 100) { nodes { name status duration webPath } } } }
+      }
+    }
+  }
+}
+
+fragment MRFields on MergeRequest {
+  iid
+  title
+  webUrl
+  draft
+  state
+  project { fullPath }
+  author { username }
+  reviewers { nodes { username mergeRequestInteraction { reviewState approved } } }
+  sourceBranch
+  targetBranch
+  updatedAt
+  conflicts
+  detailedMergeStatus
+  headPipeline { status }
+  approvalsLeft
+  approvalsRequired
+  userNotesCount
+  resolvedDiscussionsCount
+  resolvableDiscussionsCount
+  diffStatsSummary { additions deletions fileCount }
+}

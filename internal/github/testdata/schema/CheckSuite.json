@@ -1,0 +1,169 @@
+{
+  "name": "CheckSuite",
+  "kind": "OBJECT",
+  "fields": [
+    {
+      "name": "app",
+      "type": "App",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "branch",
+      "type": "Ref",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "checkRuns",
+      "type": "CheckRunConnection",
+      "args": [
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        },
+        {
+          "name": "filterBy",
+          "type": "CheckRunFilter"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "commit",
+      "type": "Commit!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "conclusion",
+      "type": "CheckConclusionState",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "createdAt",
+      "type": "DateTime!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "creator",
+      "type": "User",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "databaseId",
+      "type": "Int",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "id",
+      "type": "ID!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "matchingPullRequests",
+      "type": "PullRequestConnection",
+      "args": [
+        {
+          "name": "states",
+          "type": "[PullRequestState!]"
+        },
+        {
+          "name": "labels",
+          "type": "[String!]"
+        },
+        {
+          "name": "headRefName",
+          "type": "String"
+        },
+        {
+          "name": "baseRefName",
+          "type": "String"
+        },
+        {
+          "name": "orderBy",
+          "type": "IssueOrder"
+        },
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "push",
+      "type": "Push",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "repository",
+      "type": "Repository!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "resourcePath",
+      "type": "URI!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "status",
+      "type": "CheckStatusState!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "updatedAt",
+      "type": "DateTime!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "url",
+      "type": "URI!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "workflowRun",
+      "type": "WorkflowRun",
+      "args": [],
+      "deprecated": false
+    }
+  ],
+  "interfaces": [
+    "Node"
+  ]
+}

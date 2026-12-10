@@ -1,0 +1,31 @@
+{
+  "name": "PullRequestCommitConnection",
+  "kind": "OBJECT",
+  "fields": [
+    {
+      "name": "edges",
+      "type": "[PullRequestCommitEdge]",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "nodes",
+      "type": "[PullRequestCommit]",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "pageInfo",
+      "type": "PageInfo!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "totalCount",
+      "type": "Int!",
+      "args": [],
+      "deprecated": false
+    }
+  ],
+  "interfaces": []
+}

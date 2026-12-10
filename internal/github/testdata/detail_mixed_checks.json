@@ -1,0 +1,105 @@
+{
+  "Detail": {
+    "data": {
+      "repository": {
+        "pullRequest": {
+          "number": 52,
+          "title": "Rework pricing rules",
+          "url": "https://github.com/acme/shop/pull/52",
+          "isDraft": false,
+          "state": "OPEN",
+          "repository": { "nameWithOwner": "acme/shop" },
+          "author": { "login": "dave" },
+          "reviewRequests": { "nodes": [] },
+          "latestReviews": { "nodes": [{ "state": "APPROVED", "author": { "login": "bob" } }] },
+          "headRefName": "feature/pricing",
+          "baseRefName": "main",
+          "updatedAt": "2026-12-05T12:00:00Z",
+          "mergeable": "MERGEABLE",
+          "mergeStateStatus": "BLOCKED",
+          "reviewDecision": "APPROVED",
+          "statusCheckRollup": {
+            "state": "PENDING",
+            "contexts": {
+              "pageInfo": { "hasNextPage": true },
+              "nodes": [
+                {
+                  "__typename": "CheckRun",
+                  "name": "lint",
+                  "status": "COMPLETED",
+                  "conclusion": "SUCCESS",
+                  "detailsUrl": "https://github.com/acme/shop/actions/runs/7101/job/8101",
+                  "url": "https://github.com/acme/shop/runs/8101",
+                  "startedAt": "2026-12-05T11:00:00Z",
+                  "completedAt": "2026-12-05T11:01:00Z",
+                  "checkSuite": { "app": { "name": "GitHub Actions" }, "workflowRun": { "databaseId": 7101, "workflow": { "name": "CI" } } }
+                },
+                {
+                  "__typename": "CheckRun",
+                  "name": "e2e",
+                  "status": "IN_PROGRESS",
+                  "conclusion": null,
+                  "detailsUrl": "https://github.com/acme/shop/actions/runs/7101/job/8102",
+                  "url": "https://github.com/acme/shop/runs/8102",
+                  "startedAt": "2026-12-05T11:01:10Z",
+                  "completedAt": null,
+                  "checkSuite": { "app": { "name": "GitHub Actions" }, "workflowRun": { "databaseId": 7101, "workflow": { "name": "CI" } } }
+                },
+                {
+                  "__typename": "CheckRun",
+                  "name": "publish docs",
+                  "status": "QUEUED",
+                  "conclusion": null,
+                  "detailsUrl": null,
+                  "url": "https://github.com/acme/shop/runs/8201",
+                  "startedAt": null,
+                  "completedAt": null,
+                  "checkSuite": { "app": { "name": "GitHub Actions" }, "workflowRun": { "databaseId": 7201, "workflow": { "name": "Docs" } } }
+                },
+                {
+                  "__typename": "CheckRun",
+                  "name": "coverage",
+                  "status": "COMPLETED",
+                  "conclusion": "NEUTRAL",
+                  "detailsUrl": "https://ci.example.com/acme/shop/coverage/1",
+                  "url": "https://github.com/acme/shop/runs/8301",
+                  "startedAt": "2026-12-05T10:59:00Z",
+                  "completedAt": "2026-12-05T11:00:30Z",
+                  "checkSuite": { "app": { "name": "Example Coverage" }, "workflowRun": null }
+                },
+                {
+                  "__typename": "StatusContext",
+                  "context": "ci/example: build",
+                  "state": "SUCCESS",
+                  "targetUrl": "https://ci.example.com/acme/shop/build/9",
+                  "createdAt": "2026-12-05T10:58:00Z"
+                },
+                {
+                  "__typename": "StatusContext",
+                  "context": "ci/example: deploy",
+                  "state": "EXPECTED",
+                  "targetUrl": null,
+                  "createdAt": "2026-12-05T10:58:30Z"
+                },
+                { "__typename": "SomethingNew" }
+              ]
+            }
+          },
+          "totalCommentsCount": 0,
+          "reviewThreads": { "totalCount": 0, "pageInfo": { "hasNextPage": false }, "nodes": [] },
+          "additions": 40,
+          "deletions": 60,
+          "changedFiles": 9,
+          "createdAt": "2026-12-01T08:00:00Z",
+          "body": "",
+          "assignees": { "nodes": [] },
+          "labels": null,
+          "commits": { "totalCount": 1 },
+          "headRefOid": "1111111111111111111111111111111111111111",
+          "comments": { "pageInfo": { "hasNextPage": false }, "nodes": [] },
+          "reviews": { "pageInfo": { "hasNextPage": false }, "nodes": [] }
+        }
+      }
+    }
+  }
+}

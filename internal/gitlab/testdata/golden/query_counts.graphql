@@ -1,0 +1,26 @@
+query TabCounts($c0_search: String!, $c1_repos: [String!]!, $c1_author: String!, $c2_username: String!, $c2_author: String!, $c2_search: String!) {
+  c0: currentUser {
+    g0: reviewRequestedMergeRequests(state: opened, search: $c0_search) {
+      count
+    }
+    g1: reviewRequestedMergeRequests(state: merged, search: $c0_search) {
+      count
+    }
+  }
+  c1: projects(fullPaths: $c1_repos, first: 1) {
+    nodes {
+      fullPath
+      g0: mergeRequests(state: opened, draft: false, authorUsername: $c1_author) {
+        count
+      }
+    }
+  }
+  c2: user(username: $c2_username) {
+    g0: reviewRequestedMergeRequests(state: opened, draft: true, authorUsername: $c2_author, search: $c2_search) {
+      count
+    }
+    g1: reviewRequestedMergeRequests(state: closed, authorUsername: $c2_author, search: $c2_search) {
+      count
+    }
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "name": "Actor",
+  "kind": "INTERFACE",
+  "fields": [
+    {
+      "name": "avatarUrl",
+      "type": "URI!",
+      "args": [
+        {
+          "name": "size",
+          "type": "Int"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "login",
+      "type": "String!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "resourcePath",
+      "type": "URI!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "url",
+      "type": "URI!",
+      "args": [],
+      "deprecated": false
+    }
+  ],
+  "interfaces": [],
+  "possibleTypes": [
+    "Bot",
+    "EnterpriseUserAccount",
+    "Mannequin",
+    "Organization",
+    "User"
+  ]
+}

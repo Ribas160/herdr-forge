@@ -1,0 +1,36 @@
+{
+  "name": "MergeRequestReviewState",
+  "kind": "ENUM",
+  "enumValues": [
+    {
+      "name": "UNREVIEWED",
+      "description": "Awaiting review from merge request reviewer.",
+      "deprecated": false
+    },
+    {
+      "name": "REVIEWED",
+      "description": "Merge request reviewer has reviewed.",
+      "deprecated": false
+    },
+    {
+      "name": "REQUESTED_CHANGES",
+      "description": "Merge request reviewer has requested changes.",
+      "deprecated": false
+    },
+    {
+      "name": "APPROVED",
+      "description": "Merge request reviewer has approved the changes.",
+      "deprecated": false
+    },
+    {
+      "name": "UNAPPROVED",
+      "description": "Merge request reviewer removed their approval of the changes.",
+      "deprecated": false
+    },
+    {
+      "name": "REVIEW_STARTED",
+      "description": "Merge request reviewer has started a review.",
+      "deprecated": false
+    }
+  ]
+}

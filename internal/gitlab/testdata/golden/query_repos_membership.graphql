@@ -1,0 +1,3 @@
+query SearchRepos {
+  projects(membership: true, first: 20) { nodes { fullPath } }
+}

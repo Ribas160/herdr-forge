@@ -1,0 +1,7 @@
+query TabCounts($c0_g0: String!, $c0_g1: String!, $c1_g0: String!, $c2_g0: String!, $c2_g1: String!) {
+  c0_g0: search(query: $c0_g0, type: ISSUE, first: 0) { issueCount }
+  c0_g1: search(query: $c0_g1, type: ISSUE, first: 0) { issueCount }
+  c1_g0: search(query: $c1_g0, type: ISSUE, first: 0) { issueCount }
+  c2_g0: search(query: $c2_g0, type: ISSUE, first: 0) { issueCount }
+  c2_g1: search(query: $c2_g1, type: ISSUE, first: 0) { issueCount }
+}

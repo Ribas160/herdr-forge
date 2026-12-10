@@ -1,0 +1,41 @@
+{
+  "SearchRepos": {
+    "data": {
+      "search": {
+        "nodes": [
+          {
+            "nameWithOwner": "acme/api"
+          },
+          {
+            "nameWithOwner": "acme/infra"
+          },
+          {
+            "nameWithOwner": "acme/search"
+          },
+          {
+            "nameWithOwner": "alice/mobile"
+          },
+          {
+            "nameWithOwner": "alice/payments"
+          },
+          {
+            "nameWithOwner": "alice/repo-12"
+          }
+        ]
+      }
+    }
+  },
+  "ViewerOrgs": {
+    "data": {
+      "viewer": {
+        "organizations": {
+          "nodes": [
+            {
+              "login": "acme"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

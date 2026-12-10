@@ -1,0 +1,51 @@
+{
+  "name": "CheckConclusionState",
+  "kind": "ENUM",
+  "enumValues": [
+    {
+      "name": "ACTION_REQUIRED",
+      "description": "The check suite or run requires action.",
+      "deprecated": false
+    },
+    {
+      "name": "TIMED_OUT",
+      "description": "The check suite or run has timed out.",
+      "deprecated": false
+    },
+    {
+      "name": "CANCELLED",
+      "description": "The check suite or run has been cancelled.",
+      "deprecated": false
+    },
+    {
+      "name": "FAILURE",
+      "description": "The check suite or run has failed.",
+      "deprecated": false
+    },
+    {
+      "name": "SUCCESS",
+      "description": "The check suite or run has succeeded.",
+      "deprecated": false
+    },
+    {
+      "name": "NEUTRAL",
+      "description": "The check suite or run was neutral.",
+      "deprecated": false
+    },
+    {
+      "name": "SKIPPED",
+      "description": "The check suite or run was skipped.",
+      "deprecated": false
+    },
+    {
+      "name": "STARTUP_FAILURE",
+      "description": "The check suite or run has failed at startup.",
+      "deprecated": false
+    },
+    {
+      "name": "STALE",
+      "description": "The check suite or run was marked stale by GitHub. Only GitHub can use this conclusion.",
+      "deprecated": false
+    }
+  ]
+}

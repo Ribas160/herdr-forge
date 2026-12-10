@@ -1,0 +1,13 @@
+{
+  "SearchRepos": {
+    "data": {
+      "projects": {
+        "nodes": [
+          { "fullPath": "acme/shop" },
+          null,
+          { "fullPath": "acme/platform/api" }
+        ]
+      }
+    }
+  }
+}

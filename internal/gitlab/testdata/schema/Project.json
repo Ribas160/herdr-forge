@@ -1,0 +1,6675 @@
+{
+  "name": "Project",
+  "kind": "OBJECT",
+  "fields": [
+    {
+      "name": "actualRepositorySizeLimit",
+      "type": "Float",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "adminEditPath",
+      "type": "String",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "adminShowPath",
+      "type": "String",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "agentConfigurations",
+      "type": "AgentConfigurationConnection",
+      "args": [
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "aiCatalogItem",
+      "type": "AiCatalogItem",
+      "args": [
+        {
+          "name": "id",
+          "type": "AiCatalogItemID!"
+        },
+        {
+          "name": "showSoftDeleted",
+          "type": "Boolean"
+        }
+      ],
+      "deprecated": true
+    },
+    {
+      "name": "aiCatalogItemConsumerForItem",
+      "type": "AiCatalogItemConsumer",
+      "args": [
+        {
+          "name": "id",
+          "type": "AiCatalogItemID!"
+        }
+      ],
+      "deprecated": true
+    },
+    {
+      "name": "aiCatalogItems",
+      "type": "AiCatalogItemConnection!",
+      "args": [
+        {
+          "name": "itemTypes",
+          "type": "[AiCatalogItemType!]"
+        },
+        {
+          "name": "enabled",
+          "type": "Boolean"
+        },
+        {
+          "name": "allAvailable",
+          "type": "Boolean"
+        },
+        {
+          "name": "search",
+          "type": "String"
+        },
+        {
+          "name": "sort",
+          "type": "AiCatalogItemsSort"
+        },
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": true
+    },
+    {
+      "name": "aiFlowTriggers",
+      "type": "AiFlowTriggerTypeConnection",
+      "args": [
+        {
+          "name": "ids",
+          "type": "[AiFlowTriggerID!]"
+        },
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": true
+    },
+    {
+      "name": "aiGovernanceMetrics",
+      "type": "AiGovernanceMetrics",
+      "args": [
+        {
+          "name": "timeframe",
+          "type": "AiGovernanceMetricsTimeframe"
+        },
+        {
+          "name": "agentClass",
+          "type": "AiGovernanceAgentClass"
+        }
+      ],
+      "deprecated": true
+    },
+    {
+      "name": "aiGovernanceSessions",
+      "type": "AiGovernanceSessionConnection",
+      "args": [
+        {
+          "name": "id",
+          "type": "AiGovernanceSessionID"
+        },
+        {
+          "name": "flowType",
+          "type": "String"
+        },
+        {
+          "name": "agentClass",
+          "type": "AiGovernanceAgentClass"
+        },
+        {
+          "name": "sessionStartedAfter",
+          "type": "Time"
+        },
+        {
+          "name": "sessionStartedBefore",
+          "type": "Time"
+        },
+        {
+          "name": "triggeredByUserId",
+          "type": "UserID"
+        },
+        {
+          "name": "not",
+          "type": "AiGovernanceSessionNegatedFilterInput"
+        },
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": true
+    },
+    {
+      "name": "aiGovernanceToolCalls",
+      "type": "AiGovernanceToolCallsReport",
+      "args": [
+        {
+          "name": "timeframe",
+          "type": "AiGovernanceMetricsTimeframe"
+        },
+        {
+          "name": "agentClass",
+          "type": "AiGovernanceAgentClass"
+        }
+      ],
+      "deprecated": true
+    },
+    {
+      "name": "aiMetrics",
+      "type": "AiMetrics",
+      "args": [
+        {
+          "name": "startDate",
+          "type": "Date"
+        },
+        {
+          "name": "endDate",
+          "type": "Date"
+        }
+      ],
+      "deprecated": true
+    },
+    {
+      "name": "aiUsageData",
+      "type": "AiUsageData",
+      "args": [],
+      "deprecated": true
+    },
+    {
+      "name": "aiUserMetrics",
+      "type": "AiUserMetricsConnection",
+      "args": [
+        {
+          "name": "startDate",
+          "type": "Date"
+        },
+        {
+          "name": "endDate",
+          "type": "Date"
+        },
+        {
+          "name": "sort",
+          "type": "AiUserMetricsSort"
+        },
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": true
+    },
+    {
+      "name": "aiXrayReports",
+      "type": "AiXrayReportConnection!",
+      "args": [
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": true
+    },
+    {
+      "name": "alertManagementAlert",
+      "type": "AlertManagementAlert",
+      "args": [
+        {
+          "name": "iid",
+          "type": "String"
+        },
+        {
+          "name": "statuses",
+          "type": "[AlertManagementStatus!]"
+        },
+        {
+          "name": "sort",
+          "type": "AlertManagementAlertSort"
+        },
+        {
+          "name": "domain",
+          "type": "AlertManagementDomainFilter!"
+        },
+        {
+          "name": "search",
+          "type": "String"
+        },
+        {
+          "name": "assigneeUsername",
+          "type": "String"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "alertManagementAlertStatusCounts",
+      "type": "AlertManagementAlertStatusCountsType",
+      "args": [
+        {
+          "name": "search",
+          "type": "String"
+        },
+        {
+          "name": "assigneeUsername",
+          "type": "String"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "alertManagementAlerts",
+      "type": "AlertManagementAlertConnection",
+      "args": [
+        {
+          "name": "iid",
+          "type": "String"
+        },
+        {
+          "name": "statuses",
+          "type": "[AlertManagementStatus!]"
+        },
+        {
+          "name": "sort",
+          "type": "AlertManagementAlertSort"
+        },
+        {
+          "name": "domain",
+          "type": "AlertManagementDomainFilter!"
+        },
+        {
+          "name": "search",
+          "type": "String"
+        },
+        {
+          "name": "assigneeUsername",
+          "type": "String"
+        },
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "alertManagementHttpIntegrations",
+      "type": "AlertManagementHttpIntegrationConnection",
+      "args": [
+        {
+          "name": "id",
+          "type": "AlertManagementHttpIntegrationID"
+        },
+        {
+          "name": "types",
+          "type": "[AlertManagementIntegrationType!]"
+        },
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "alertManagementIntegrations",
+      "type": "AlertManagementIntegrationConnection",
+      "args": [
+        {
+          "name": "id",
+          "type": "GlobalID"
+        },
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": true
+    },
+    {
+      "name": "alertManagementPayloadFields",
+      "type": "[AlertManagementPayloadAlertField!]",
+      "args": [
+        {
+          "name": "payloadExample",
+          "type": "String!"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "allowMergeOnSkippedPipeline",
+      "type": "Boolean",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "allowsMultipleMergeRequestAssignees",
+      "type": "Boolean!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "allowsMultipleMergeRequestReviewers",
+      "type": "Boolean!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "analytics",
+      "type": "Analytics",
+      "args": [],
+      "deprecated": true
+    },
+    {
+      "name": "analyzerStatuses",
+      "type": "[AnalyzerProjectStatusType!]",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "apiFuzzingCiConfiguration",
+      "type": "ApiFuzzingCiConfiguration",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "approvalPolicies",
+      "type": "ApprovalPolicyConnection",
+      "args": [
+        {
+          "name": "relationship",
+          "type": "SecurityPolicyRelationType"
+        },
+        {
+          "name": "includeUnscoped",
+          "type": "Boolean"
+        },
+        {
+          "name": "deduplicatePolicies",
+          "type": "Boolean"
+        },
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "archived",
+      "type": "Boolean",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "ascpComponents",
+      "type": "AscpComponentConnection",
+      "args": [
+        {
+          "name": "title",
+          "type": "String"
+        },
+        {
+          "name": "subDirectory",
+          "type": "String"
+        },
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": true
+    },
+    {
+      "name": "ascpScans",
+      "type": "AscpScanConnection",
+      "args": [
+        {
+          "name": "scanType",
+          "type": "AscpScanType"
+        },
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": true
+    },
+    {
+      "name": "autocloseReferencedIssues",
+      "type": "Boolean",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "autocompleteUsers",
+      "type": "[AutocompletedUser!]",
+      "args": [
+        {
+          "name": "search",
+          "type": "String"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "availableDeployKeys",
+      "type": "AccessLevelDeployKeyConnection",
+      "args": [
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        },
+        {
+          "name": "titleQuery",
+          "type": "String"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "avatarUrl",
+      "type": "String",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "board",
+      "type": "Board",
+      "args": [
+        {
+          "name": "id",
+          "type": "BoardID!"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "boards",
+      "type": "BoardConnection",
+      "args": [
+        {
+          "name": "id",
+          "type": "BoardID"
+        },
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "branchRules",
+      "type": "BranchRuleConnection",
+      "args": [
+        {
+          "name": "buildMissing",
+          "type": "Boolean"
+        },
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "ciAccessAuthorizedAgents",
+      "type": "ClusterAgentAuthorizationCiAccessConnection",
+      "args": [
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "ciCdSettings",
+      "type": "ProjectCiCdSetting",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "ciConfigPathOrDefault",
+      "type": "String!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "ciConfigVariables",
+      "type": "[CiConfigVariable!]",
+      "args": [
+        {
+          "name": "failOnCacheMiss",
+          "type": "Boolean"
+        },
+        {
+          "name": "ref",
+          "type": "String!"
+        }
+      ],
+      "deprecated": true
+    },
+    {
+      "name": "ciDownstreamProjectSubscriptions",
+      "type": "CiProjectSubscriptionConnection",
+      "args": [
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": true
+    },
+    {
+      "name": "ciJobTokenAuthLogs",
+      "type": "CiJobTokenAuthLogConnection",
+      "args": [
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": true
+    },
+    {
+      "name": "ciJobTokenScope",
+      "type": "CiJobTokenScopeType",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "ciJobTokenScopeAllowlist",
+      "type": "CiJobTokenScopeAllowlist",
+      "args": [],
+      "deprecated": true
+    },
+    {
+      "name": "ciPipelineCreationInputs",
+      "type": "[CiInputsSpec!]",
+      "args": [
+        {
+          "name": "failOnCacheMiss",
+          "type": "Boolean"
+        },
+        {
+          "name": "ref",
+          "type": "String!"
+        }
+      ],
+      "deprecated": true
+    },
+    {
+      "name": "ciPipelineCreationRequest",
+      "type": "CiPipelineCreationRequest",
+      "args": [
+        {
+          "name": "requestId",
+          "type": "String!"
+        }
+      ],
+      "deprecated": true
+    },
+    {
+      "name": "ciSubscribedProjects",
+      "type": "CiSubscriptionsProjectConnection",
+      "args": [
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": true
+    },
+    {
+      "name": "ciSubscriptionsProjects",
+      "type": "CiSubscriptionsProjectConnection",
+      "args": [
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": true
+    },
+    {
+      "name": "ciTemplate",
+      "type": "CiTemplate",
+      "args": [
+        {
+          "name": "name",
+          "type": "String!"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "ciUpstreamProjectSubscriptions",
+      "type": "CiProjectSubscriptionConnection",
+      "args": [
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": true
+    },
+    {
+      "name": "ciVariables",
+      "type": "CiProjectVariableConnection",
+      "args": [
+        {
+          "name": "sort",
+          "type": "CiVariableSort"
+        },
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "clusterAgent",
+      "type": "ClusterAgent",
+      "args": [
+        {
+          "name": "hasVulnerabilities",
+          "type": "Boolean"
+        },
+        {
+          "name": "hasRemoteDevelopmentAgentConfig",
+          "type": "Boolean"
+        },
+        {
+          "name": "hasWorkspacesAgentConfig",
+          "type": "Boolean"
+        },
+        {
+          "name": "hasRemoteDevelopmentEnabled",
+          "type": "Boolean"
+        },
+        {
+          "name": "name",
+          "type": "String!"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "clusterAgents",
+      "type": "ClusterAgentConnection",
+      "args": [
+        {
+          "name": "hasVulnerabilities",
+          "type": "Boolean"
+        },
+        {
+          "name": "hasRemoteDevelopmentAgentConfig",
+          "type": "Boolean"
+        },
+        {
+          "name": "hasWorkspacesAgentConfig",
+          "type": "Boolean"
+        },
+        {
+          "name": "hasRemoteDevelopmentEnabled",
+          "type": "Boolean"
+        },
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "codeCoverageSummary",
+      "type": "CodeCoverageSummary",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "commitReferences",
+      "type": "CommitReferences",
+      "args": [
+        {
+          "name": "commitSha",
+          "type": "String!"
+        }
+      ],
+      "deprecated": true
+    },
+    {
+      "name": "complianceControlStatus",
+      "type": "ProjectComplianceControlStatusTypeConnection",
+      "args": [
+        {
+          "name": "filters",
+          "type": "ProjectComplianceControlStatusInput"
+        },
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": true
+    },
+    {
+      "name": "complianceFrameworks",
+      "type": "ComplianceFrameworkConnection",
+      "args": [
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        },
+        {
+          "name": "sort",
+          "type": "ComplianceFrameworkSort"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "complianceRequirementStatuses",
+      "type": "ProjectComplianceRequirementStatusConnection",
+      "args": [
+        {
+          "name": "filters",
+          "type": "ProjectRequirementComplianceStatusInput"
+        },
+        {
+          "name": "orderBy",
+          "type": "ProjectComplianceRequirementStatusOrderBy"
+        },
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": true
+    },
+    {
+      "name": "complianceStandardsAdherence",
+      "type": "ComplianceStandardsAdherenceConnection",
+      "args": [
+        {
+          "name": "filters",
+          "type": "ComplianceStandardsProjectAdherenceInput"
+        },
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "componentUsages",
+      "type": "CiCatalogResourceComponentUsageConnection",
+      "args": [
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "componentVersions",
+      "type": "ComponentVersionConnection!",
+      "args": [
+        {
+          "name": "componentName",
+          "type": "String!"
+        },
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": true
+    },
+    {
+      "name": "components",
+      "type": "[Component!]",
+      "args": [
+        {
+          "name": "name",
+          "type": "String"
+        }
+      ],
+      "deprecated": true
+    },
+    {
+      "name": "containerExpirationPolicy",
+      "type": "ContainerExpirationPolicy",
+      "args": [],
+      "deprecated": true
+    },
+    {
+      "name": "containerProtectionRepositoryRules",
+      "type": "ContainerProtectionRepositoryRuleConnection",
+      "args": [
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "containerProtectionTagRules",
+      "type": "ContainerProtectionTagRuleConnection",
+      "args": [
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "containerRegistryEnabled",
+      "type": "Boolean",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "containerRepositories",
+      "type": "ContainerRepositoryConnection",
+      "args": [
+        {
+          "name": "name",
+          "type": "String"
+        },
+        {
+          "name": "sort",
+          "type": "ContainerRepositorySort"
+        },
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "containerRepositoriesCount",
+      "type": "Int!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "containerScanningForRegistryEnabled",
+      "type": "Boolean",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "containerTagsExpirationPolicy",
+      "type": "ContainerTagsExpirationPolicy",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "corpuses",
+      "type": "CoverageFuzzingCorpusConnection",
+      "args": [
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "createdAt",
+      "type": "Time",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "customAttributes",
+      "type": "[CustomAttribute!]",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "customizableDashboardVisualizations",
+      "type": "CustomizableDashboardVisualizationConnection",
+      "args": [
+        {
+          "name": "slug",
+          "type": "String"
+        },
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": true
+    },
+    {
+      "name": "customizableDashboards",
+      "type": "CustomizableDashboardConnection",
+      "args": [
+        {
+          "name": "slug",
+          "type": "String"
+        },
+        {
+          "name": "category",
+          "type": "CustomizableDashboardCategory"
+        },
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": true
+    },
+    {
+      "name": "dastProfile",
+      "type": "DastProfile",
+      "args": [
+        {
+          "name": "hasDastProfileSchedule",
+          "type": "Boolean"
+        },
+        {
+          "name": "id",
+          "type": "DastProfileID!"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "dastProfiles",
+      "type": "DastProfileConnection",
+      "args": [
+        {
+          "name": "hasDastProfileSchedule",
+          "type": "Boolean"
+        },
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "dastScannerProfiles",
+      "type": "DastScannerProfileConnection",
+      "args": [
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "dastSiteProfile",
+      "type": "DastSiteProfile",
+      "args": [
+        {
+          "name": "id",
+          "type": "DastSiteProfileID!"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "dastSiteProfiles",
+      "type": "DastSiteProfileConnection",
+      "args": [
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "dastSiteValidations",
+      "type": "DastSiteValidationConnection",
+      "args": [
+        {
+          "name": "normalizedTargetUrls",
+          "type": "[String!]"
+        },
+        {
+          "name": "status",
+          "type": "DastSiteValidationStatusEnum"
+        },
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "dataTransfer",
+      "type": "ProjectDataTransfer",
+      "args": [
+        {
+          "name": "from",
+          "type": "Date"
+        },
+        {
+          "name": "to",
+          "type": "Date"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "defaultMergeRequestTarget",
+      "type": "Project",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "dependencies",
+      "type": "DependencyConnection",
+      "args": [
+        {
+          "name": "sort",
+          "type": "DependencySort"
+        },
+        {
+          "name": "packageManagers",
+          "type": "[PackageManager!]"
+        },
+        {
+          "name": "componentNames",
+          "type": "[String!]"
+        },
+        {
+          "name": "componentIds",
+          "type": "[SbomComponentID!]"
+        },
+        {
+          "name": "sourceTypes",
+          "type": "[SbomSourceType!]"
+        },
+        {
+          "name": "componentVersions",
+          "type": "[String!]"
+        },
+        {
+          "name": "licenses",
+          "type": "[String!]"
+        },
+        {
+          "name": "notComponentVersions",
+          "type": "[String!]"
+        },
+        {
+          "name": "policyViolations",
+          "type": "[PolicyViolations!]"
+        },
+        {
+          "name": "trackedRefIds",
+          "type": "[SecurityProjectTrackedContextID!]"
+        },
+        {
+          "name": "trackedRefsScope",
+          "type": "SecurityTrackedRefScope"
+        },
+        {
+          "name": "malware",
+          "type": "Boolean"
+        },
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "dependencyFirewallActivitySummary",
+      "type": "DependencyFirewallActivitySummary",
+      "args": [
+        {
+          "name": "from",
+          "type": "Date"
+        },
+        {
+          "name": "to",
+          "type": "Date"
+        }
+      ],
+      "deprecated": true
+    },
+    {
+      "name": "dependencyFirewallRuleActivity",
+      "type": "[DependencyFirewallRuleActivity!]",
+      "args": [
+        {
+          "name": "from",
+          "type": "Date"
+        },
+        {
+          "name": "to",
+          "type": "Date"
+        }
+      ],
+      "deprecated": true
+    },
+    {
+      "name": "dependencyPaths",
+      "type": "DependencyPathPage",
+      "args": [
+        {
+          "name": "occurrence",
+          "type": "SbomOccurrenceID!"
+        },
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "limit",
+          "type": "Int"
+        }
+      ],
+      "deprecated": true
+    },
+    {
+      "name": "dependencyProxyPackagesSetting",
+      "type": "DependencyProxyPackagesSetting",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "dependencyTrackedRefs",
+      "type": "DependencyTrackedRefConnection",
+      "args": [
+        {
+          "name": "componentVersionId",
+          "type": "SbomComponentVersionID!"
+        },
+        {
+          "name": "search",
+          "type": "String"
+        },
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": true
+    },
+    {
+      "name": "deployment",
+      "type": "Deployment",
+      "args": [
+        {
+          "name": "iid",
+          "type": "ID!"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "description",
+      "type": "String",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "descriptionHtml",
+      "type": "String",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "detailedImportStatus",
+      "type": "DetailedImportStatus",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "dora",
+      "type": "Dora",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "duoAgenticChatAvailable",
+      "type": "Boolean",
+      "args": [],
+      "deprecated": true
+    },
+    {
+      "name": "duoContextExclusionSettings",
+      "type": "DuoContextExclusionSettings",
+      "args": [],
+      "deprecated": true
+    },
+    {
+      "name": "duoDependencyBumpBreakingChangesAvailable",
+      "type": "Boolean",
+      "args": [],
+      "deprecated": true
+    },
+    {
+      "name": "duoFeaturesEnabled",
+      "type": "Boolean",
+      "args": [],
+      "deprecated": true
+    },
+    {
+      "name": "duoMcpServersCount",
+      "type": "Int",
+      "args": [],
+      "deprecated": true
+    },
+    {
+      "name": "duoWorkflowEvents",
+      "type": "DuoWorkflowEventConnection",
+      "args": [
+        {
+          "name": "workflowId",
+          "type": "AiDuoWorkflowsWorkflowID!"
+        },
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "duoWorkflowRunnerAvailable",
+      "type": "Boolean",
+      "args": [],
+      "deprecated": true
+    },
+    {
+      "name": "duoWorkflowSessionArtifacts",
+      "type": "DuoWorkflowSessionArtifactConnection",
+      "args": [
+        {
+          "name": "workflowDefinition",
+          "type": "String"
+        },
+        {
+          "name": "agentClass",
+          "type": "AiGovernanceAgentClass"
+        },
+        {
+          "name": "workflowCreatedAfter",
+          "type": "Time"
+        },
+        {
+          "name": "workflowCreatedBefore",
+          "type": "Time"
+        },
+        {
+          "name": "not",
+          "type": "DuoWorkflowSessionArtifactNegatedFilterInput"
+        },
+        {
+          "name": "workflowId",
+          "type": "AiDuoWorkflowsWorkflowID"
+        },
+        {
+          "name": "triggeredByUserId",
+          "type": "UserID"
+        },
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": true
+    },
+    {
+      "name": "duoWorkflowStatusCheck",
+      "type": "DuoWorkflowEnablement",
+      "args": [],
+      "deprecated": true
+    },
+    {
+      "name": "duoWorkflowUsableRunnerType",
+      "type": "String",
+      "args": [],
+      "deprecated": true
+    },
+    {
+      "name": "duoWorkflowWorkflows",
+      "type": "DuoWorkflowConnection",
+      "args": [
+        {
+          "name": "projectPath",
+          "type": "ID"
+        },
+        {
+          "name": "projectId",
+          "type": "ProjectID"
+        },
+        {
+          "name": "type",
+          "type": "String"
+        },
+        {
+          "name": "excludeTypes",
+          "type": "[String!]"
+        },
+        {
+          "name": "excludeSourceTypes",
+          "type": "[DuoWorkflowSourceType!]"
+        },
+        {
+          "name": "sort",
+          "type": "DuoWorkflowsWorkflowSort"
+        },
+        {
+          "name": "environment",
+          "type": "WorkflowEnvironment"
+        },
+        {
+          "name": "workflowId",
+          "type": "AiDuoWorkflowsWorkflowID"
+        },
+        {
+          "name": "ids",
+          "type": "[AiDuoWorkflowsWorkflowID!]"
+        },
+        {
+          "name": "search",
+          "type": "String"
+        },
+        {
+          "name": "statusGroup",
+          "type": "DuoWorkflowStatusGroup"
+        },
+        {
+          "name": "statuses",
+          "type": "[DuoWorkflowStatus!]"
+        },
+        {
+          "name": "updatedAfter",
+          "type": "ISO8601DateTime"
+        },
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "editPath",
+      "type": "String!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "environment",
+      "type": "Environment",
+      "args": [
+        {
+          "name": "name",
+          "type": "String"
+        },
+        {
+          "name": "search",
+          "type": "String"
+        },
+        {
+          "name": "states",
+          "type": "[String!]"
+        },
+        {
+          "name": "type",
+          "type": "String"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "environments",
+      "type": "EnvironmentConnection",
+      "args": [
+        {
+          "name": "name",
+          "type": "String"
+        },
+        {
+          "name": "search",
+          "type": "String"
+        },
+        {
+          "name": "states",
+          "type": "[String!]"
+        },
+        {
+          "name": "type",
+          "type": "String"
+        },
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "exploreCatalogPath",
+      "type": "String",
+      "args": [],
+      "deprecated": true
+    },
+    {
+      "name": "flowMetrics",
+      "type": "ProjectValueStreamAnalyticsFlowMetrics",
+      "args": [],
+      "deprecated": true
+    },
+    {
+      "name": "forkDetails",
+      "type": "ForkDetails",
+      "args": [
+        {
+          "name": "ref",
+          "type": "String"
+        }
+      ],
+      "deprecated": true
+    },
+    {
+      "name": "forkTargets",
+      "type": "NamespaceConnection",
+      "args": [
+        {
+          "name": "search",
+          "type": "String"
+        },
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "forkedFrom",
+      "type": "Project",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "forkingAccessLevel",
+      "type": "ProjectFeatureAccess",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "forksCount",
+      "type": "Int!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "fullPath",
+      "type": "ID!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "gitlabSubscriptionsPreviewBillableUserChange",
+      "type": "PreviewBillableUserChange",
+      "args": [
+        {
+          "name": "addGroupId",
+          "type": "Int"
+        },
+        {
+          "name": "addUserEmails",
+          "type": "[String!]"
+        },
+        {
+          "name": "addUserIds",
+          "type": "[Int!]"
+        },
+        {
+          "name": "memberRoleId",
+          "type": "Int"
+        },
+        {
+          "name": "role",
+          "type": "GitlabSubscriptionsUserRole!"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "googleCloudArtifactRegistryRepository",
+      "type": "GoogleCloudArtifactRegistryRepository",
+      "args": [],
+      "deprecated": true
+    },
+    {
+      "name": "grafanaIntegration",
+      "type": "GrafanaIntegration",
+      "args": [],
+      "deprecated": true
+    },
+    {
+      "name": "group",
+      "type": "Group",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "hasJiraVulnerabilityIssueCreationEnabled",
+      "type": "Boolean!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "httpUrlToRepo",
+      "type": "String",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "id",
+      "type": "ID!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "importStatus",
+      "type": "String",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "incidentManagementEscalationPolicies",
+      "type": "EscalationPolicyTypeConnection",
+      "args": [
+        {
+          "name": "name",
+          "type": "String"
+        },
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "incidentManagementEscalationPolicy",
+      "type": "EscalationPolicyType",
+      "args": [
+        {
+          "name": "name",
+          "type": "String"
+        },
+        {
+          "name": "id",
+          "type": "IncidentManagementEscalationPolicyID!"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "incidentManagementOncallSchedules",
+      "type": "IncidentManagementOncallScheduleConnection",
+      "args": [
+        {
+          "name": "iids",
+          "type": "[ID!]"
+        },
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "incidentManagementTimelineEvent",
+      "type": "TimelineEventType",
+      "args": [
+        {
+          "name": "incidentId",
+          "type": "IssueID!"
+        },
+        {
+          "name": "id",
+          "type": "IncidentManagementTimelineEventID!"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "incidentManagementTimelineEventTags",
+      "type": "[TimelineEventTagType!]",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "incidentManagementTimelineEvents",
+      "type": "TimelineEventTypeConnection",
+      "args": [
+        {
+          "name": "incidentId",
+          "type": "IssueID!"
+        },
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "inheritedCiVariables",
+      "type": "InheritedCiVariableConnection",
+      "args": [
+        {
+          "name": "sort",
+          "type": "CiGroupVariablesSort"
+        },
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "isCatalogResource",
+      "type": "Boolean",
+      "args": [],
+      "deprecated": true
+    },
+    {
+      "name": "isForked",
+      "type": "Boolean!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "isPublished",
+      "type": "Boolean",
+      "args": [],
+      "deprecated": true
+    },
+    {
+      "name": "isSelfArchived",
+      "type": "Boolean",
+      "args": [],
+      "deprecated": true
+    },
+    {
+      "name": "isSelfDeletionInProgress",
+      "type": "Boolean!",
+      "args": [],
+      "deprecated": true
+    },
+    {
+      "name": "isSelfDeletionScheduled",
+      "type": "Boolean!",
+      "args": [],
+      "deprecated": true
+    },
+    {
+      "name": "issue",
+      "type": "Issue",
+      "args": [
+        {
+          "name": "search",
+          "type": "String"
+        },
+        {
+          "name": "in",
+          "type": "[IssuableSearchableField!]"
+        },
+        {
+          "name": "assigneeId",
+          "type": "String"
+        },
+        {
+          "name": "assigneeUsername",
+          "type": "String"
+        },
+        {
+          "name": "assigneeUsernames",
+          "type": "[String!]"
+        },
+        {
+          "name": "assigneeWildcardId",
+          "type": "AssigneeWildcardId"
+        },
+        {
+          "name": "authorUsername",
+          "type": "String"
+        },
+        {
+          "name": "closedAfter",
+          "type": "Time"
+        },
+        {
+          "name": "closedBefore",
+          "type": "Time"
+        },
+        {
+          "name": "confidential",
+          "type": "Boolean"
+        },
+        {
+          "name": "createdAfter",
+          "type": "Time"
+        },
+        {
+          "name": "createdBefore",
+          "type": "Time"
+        },
+        {
+          "name": "crmContactId",
+          "type": "String"
+        },
+        {
+          "name": "crmOrganizationId",
+          "type": "String"
+        },
+        {
+          "name": "dueAfter",
+          "type": "Time"
+        },
+        {
+          "name": "dueBefore",
+          "type": "Time"
+        },
+        {
+          "name": "iid",
+          "type": "String"
+        },
+        {
+          "name": "iids",
+          "type": "[String!]"
+        },
+        {
+          "name": "labelName",
+          "type": "[String]"
+        },
+        {
+          "name": "milestoneTitle",
+          "type": "[String]"
+        },
+        {
+          "name": "milestoneWildcardId",
+          "type": "MilestoneWildcardId"
+        },
+        {
+          "name": "myReactionEmoji",
+          "type": "String"
+        },
+        {
+          "name": "not",
+          "type": "NegatedIssueFilterInput"
+        },
+        {
+          "name": "or",
+          "type": "UnionedIssueFilterInput"
+        },
+        {
+          "name": "subscribed",
+          "type": "SubscriptionStatus"
+        },
+        {
+          "name": "types",
+          "type": "[IssueType!]"
+        },
+        {
+          "name": "updatedAfter",
+          "type": "Time"
+        },
+        {
+          "name": "updatedBefore",
+          "type": "Time"
+        },
+        {
+          "name": "workItemTypeIds",
+          "type": "[WorkItemsTypeID!]"
+        },
+        {
+          "name": "customField",
+          "type": "[WorkItemWidgetCustomFieldFilterInputType!]"
+        },
+        {
+          "name": "epicId",
+          "type": "String"
+        },
+        {
+          "name": "epicWildcardId",
+          "type": "EpicWildcardId"
+        },
+        {
+          "name": "includeSubepics",
+          "type": "Boolean"
+        },
+        {
+          "name": "iterationId",
+          "type": "[ID]"
+        },
+        {
+          "name": "iterationTitle",
+          "type": "String"
+        },
+        {
+          "name": "iterationWildcardId",
+          "type": "IterationWildcardId"
+        },
+        {
+          "name": "iterationCadenceId",
+          "type": "[IterationsCadenceID!]"
+        },
+        {
+          "name": "weight",
+          "type": "String"
+        },
+        {
+          "name": "weightWildcardId",
+          "type": "WeightWildcardId"
+        },
+        {
+          "name": "healthStatusFilter",
+          "type": "HealthStatusFilter"
+        },
+        {
+          "name": "status",
+          "type": "WorkItemWidgetStatusFilterInput"
+        },
+        {
+          "name": "sort",
+          "type": "IssueSort"
+        },
+        {
+          "name": "state",
+          "type": "IssuableState"
+        },
+        {
+          "name": "healthStatus",
+          "type": "HealthStatus"
+        },
+        {
+          "name": "releaseTag",
+          "type": "[String!]"
+        },
+        {
+          "name": "releaseTagWildcardId",
+          "type": "ReleaseTagWildcardId"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "issueStatusCounts",
+      "type": "IssueStatusCountsType",
+      "args": [
+        {
+          "name": "search",
+          "type": "String"
+        },
+        {
+          "name": "in",
+          "type": "[IssuableSearchableField!]"
+        },
+        {
+          "name": "assigneeId",
+          "type": "String"
+        },
+        {
+          "name": "assigneeUsername",
+          "type": "String"
+        },
+        {
+          "name": "assigneeUsernames",
+          "type": "[String!]"
+        },
+        {
+          "name": "assigneeWildcardId",
+          "type": "AssigneeWildcardId"
+        },
+        {
+          "name": "authorUsername",
+          "type": "String"
+        },
+        {
+          "name": "closedAfter",
+          "type": "Time"
+        },
+        {
+          "name": "closedBefore",
+          "type": "Time"
+        },
+        {
+          "name": "confidential",
+          "type": "Boolean"
+        },
+        {
+          "name": "createdAfter",
+          "type": "Time"
+        },
+        {
+          "name": "createdBefore",
+          "type": "Time"
+        },
+        {
+          "name": "crmContactId",
+          "type": "String"
+        },
+        {
+          "name": "crmOrganizationId",
+          "type": "String"
+        },
+        {
+          "name": "dueAfter",
+          "type": "Time"
+        },
+        {
+          "name": "dueBefore",
+          "type": "Time"
+        },
+        {
+          "name": "iid",
+          "type": "String"
+        },
+        {
+          "name": "iids",
+          "type": "[String!]"
+        },
+        {
+          "name": "labelName",
+          "type": "[String]"
+        },
+        {
+          "name": "milestoneTitle",
+          "type": "[String]"
+        },
+        {
+          "name": "milestoneWildcardId",
+          "type": "MilestoneWildcardId"
+        },
+        {
+          "name": "myReactionEmoji",
+          "type": "String"
+        },
+        {
+          "name": "not",
+          "type": "NegatedIssueFilterInput"
+        },
+        {
+          "name": "or",
+          "type": "UnionedIssueFilterInput"
+        },
+        {
+          "name": "subscribed",
+          "type": "SubscriptionStatus"
+        },
+        {
+          "name": "types",
+          "type": "[IssueType!]"
+        },
+        {
+          "name": "updatedAfter",
+          "type": "Time"
+        },
+        {
+          "name": "updatedBefore",
+          "type": "Time"
+        },
+        {
+          "name": "workItemTypeIds",
+          "type": "[WorkItemsTypeID!]"
+        },
+        {
+          "name": "customField",
+          "type": "[WorkItemWidgetCustomFieldFilterInputType!]"
+        },
+        {
+          "name": "epicId",
+          "type": "String"
+        },
+        {
+          "name": "epicWildcardId",
+          "type": "EpicWildcardId"
+        },
+        {
+          "name": "includeSubepics",
+          "type": "Boolean"
+        },
+        {
+          "name": "iterationId",
+          "type": "[ID]"
+        },
+        {
+          "name": "iterationTitle",
+          "type": "String"
+        },
+        {
+          "name": "iterationWildcardId",
+          "type": "IterationWildcardId"
+        },
+        {
+          "name": "iterationCadenceId",
+          "type": "[IterationsCadenceID!]"
+        },
+        {
+          "name": "weight",
+          "type": "String"
+        },
+        {
+          "name": "weightWildcardId",
+          "type": "WeightWildcardId"
+        },
+        {
+          "name": "healthStatusFilter",
+          "type": "HealthStatusFilter"
+        },
+        {
+          "name": "status",
+          "type": "WorkItemWidgetStatusFilterInput"
+        },
+        {
+          "name": "releaseTag",
+          "type": "[String!]"
+        },
+        {
+          "name": "releaseTagWildcardId",
+          "type": "ReleaseTagWildcardId"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "issues",
+      "type": "IssueConnection",
+      "args": [
+        {
+          "name": "search",
+          "type": "String"
+        },
+        {
+          "name": "in",
+          "type": "[IssuableSearchableField!]"
+        },
+        {
+          "name": "assigneeId",
+          "type": "String"
+        },
+        {
+          "name": "assigneeUsername",
+          "type": "String"
+        },
+        {
+          "name": "assigneeUsernames",
+          "type": "[String!]"
+        },
+        {
+          "name": "assigneeWildcardId",
+          "type": "AssigneeWildcardId"
+        },
+        {
+          "name": "authorUsername",
+          "type": "String"
+        },
+        {
+          "name": "closedAfter",
+          "type": "Time"
+        },
+        {
+          "name": "closedBefore",
+          "type": "Time"
+        },
+        {
+          "name": "confidential",
+          "type": "Boolean"
+        },
+        {
+          "name": "createdAfter",
+          "type": "Time"
+        },
+        {
+          "name": "createdBefore",
+          "type": "Time"
+        },
+        {
+          "name": "crmContactId",
+          "type": "String"
+        },
+        {
+          "name": "crmOrganizationId",
+          "type": "String"
+        },
+        {
+          "name": "dueAfter",
+          "type": "Time"
+        },
+        {
+          "name": "dueBefore",
+          "type": "Time"
+        },
+        {
+          "name": "iid",
+          "type": "String"
+        },
+        {
+          "name": "iids",
+          "type": "[String!]"
+        },
+        {
+          "name": "labelName",
+          "type": "[String]"
+        },
+        {
+          "name": "milestoneTitle",
+          "type": "[String]"
+        },
+        {
+          "name": "milestoneWildcardId",
+          "type": "MilestoneWildcardId"
+        },
+        {
+          "name": "myReactionEmoji",
+          "type": "String"
+        },
+        {
+          "name": "not",
+          "type": "NegatedIssueFilterInput"
+        },
+        {
+          "name": "or",
+          "type": "UnionedIssueFilterInput"
+        },
+        {
+          "name": "subscribed",
+          "type": "SubscriptionStatus"
+        },
+        {
+          "name": "types",
+          "type": "[IssueType!]"
+        },
+        {
+          "name": "updatedAfter",
+          "type": "Time"
+        },
+        {
+          "name": "updatedBefore",
+          "type": "Time"
+        },
+        {
+          "name": "workItemTypeIds",
+          "type": "[WorkItemsTypeID!]"
+        },
+        {
+          "name": "customField",
+          "type": "[WorkItemWidgetCustomFieldFilterInputType!]"
+        },
+        {
+          "name": "epicId",
+          "type": "String"
+        },
+        {
+          "name": "epicWildcardId",
+          "type": "EpicWildcardId"
+        },
+        {
+          "name": "includeSubepics",
+          "type": "Boolean"
+        },
+        {
+          "name": "iterationId",
+          "type": "[ID]"
+        },
+        {
+          "name": "iterationTitle",
+          "type": "String"
+        },
+        {
+          "name": "iterationWildcardId",
+          "type": "IterationWildcardId"
+        },
+        {
+          "name": "iterationCadenceId",
+          "type": "[IterationsCadenceID!]"
+        },
+        {
+          "name": "weight",
+          "type": "String"
+        },
+        {
+          "name": "weightWildcardId",
+          "type": "WeightWildcardId"
+        },
+        {
+          "name": "healthStatusFilter",
+          "type": "HealthStatusFilter"
+        },
+        {
+          "name": "status",
+          "type": "WorkItemWidgetStatusFilterInput"
+        },
+        {
+          "name": "sort",
+          "type": "IssueSort"
+        },
+        {
+          "name": "state",
+          "type": "IssuableState"
+        },
+        {
+          "name": "healthStatus",
+          "type": "HealthStatus"
+        },
+        {
+          "name": "releaseTag",
+          "type": "[String!]"
+        },
+        {
+          "name": "releaseTagWildcardId",
+          "type": "ReleaseTagWildcardId"
+        },
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "issuesAccessLevel",
+      "type": "ProjectFeatureAccess",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "issuesEnabled",
+      "type": "Boolean",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "iterationCadences",
+      "type": "IterationCadenceConnection",
+      "args": [
+        {
+          "name": "id",
+          "type": "IterationsCadenceID"
+        },
+        {
+          "name": "title",
+          "type": "String"
+        },
+        {
+          "name": "durationInWeeks",
+          "type": "Int"
+        },
+        {
+          "name": "automatic",
+          "type": "Boolean"
+        },
+        {
+          "name": "active",
+          "type": "Boolean"
+        },
+        {
+          "name": "includeAncestorGroups",
+          "type": "Boolean"
+        },
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "iterations",
+      "type": "IterationConnection",
+      "args": [
+        {
+          "name": "timeframe",
+          "type": "Timeframe"
+        },
+        {
+          "name": "state",
+          "type": "IterationState"
+        },
+        {
+          "name": "title",
+          "type": "String"
+        },
+        {
+          "name": "search",
+          "type": "String"
+        },
+        {
+          "name": "in",
+          "type": "[IterationSearchableField!]"
+        },
+        {
+          "name": "id",
+          "type": "ID"
+        },
+        {
+          "name": "iid",
+          "type": "ID"
+        },
+        {
+          "name": "includeAncestors",
+          "type": "Boolean"
+        },
+        {
+          "name": "includeDescendants",
+          "type": "Boolean"
+        },
+        {
+          "name": "iterationCadenceIds",
+          "type": "[IterationsCadenceID!]"
+        },
+        {
+          "name": "sort",
+          "type": "IterationSort"
+        },
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "jiraImportStatus",
+      "type": "String",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "jiraImports",
+      "type": "JiraImportConnection",
+      "args": [
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "job",
+      "type": "CiJob",
+      "args": [
+        {
+          "name": "id",
+          "type": "JobID!"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "jobAnalytics",
+      "type": "CiJobAnalyticsConnection",
+      "args": [
+        {
+          "name": "nameSearch",
+          "type": "String"
+        },
+        {
+          "name": "sort",
+          "type": "CiJobAnalyticsSort"
+        },
+        {
+          "name": "source",
+          "type": "CiPipelineSources"
+        },
+        {
+          "name": "ref",
+          "type": "String"
+        },
+        {
+          "name": "fromTime",
+          "type": "Time"
+        },
+        {
+          "name": "toTime",
+          "type": "Time"
+        },
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": true
+    },
+    {
+      "name": "jobs",
+      "type": "CiJobConnection",
+      "args": [
+        {
+          "name": "statuses",
+          "type": "[CiJobStatus!]"
+        },
+        {
+          "name": "withArtifacts",
+          "type": "Boolean"
+        },
+        {
+          "name": "name",
+          "type": "String"
+        },
+        {
+          "name": "sources",
+          "type": "[CiJobSource!]"
+        },
+        {
+          "name": "kind",
+          "type": "CiJobKind"
+        },
+        {
+          "name": "pipelineIid",
+          "type": "String"
+        },
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "jobsEnabled",
+      "type": "Boolean",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "label",
+      "type": "Label",
+      "args": [
+        {
+          "name": "title",
+          "type": "String!"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "labels",
+      "type": "LabelConnection",
+      "args": [
+        {
+          "name": "title",
+          "type": "String"
+        },
+        {
+          "name": "searchTerm",
+          "type": "String"
+        },
+        {
+          "name": "fuzzySearch",
+          "type": "Boolean"
+        },
+        {
+          "name": "searchIn",
+          "type": "[LabelSearchFieldList!]!"
+        },
+        {
+          "name": "includeAncestorGroups",
+          "type": "Boolean"
+        },
+        {
+          "name": "archived",
+          "type": "Boolean"
+        },
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "languages",
+      "type": "[RepositoryLanguage!]",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "lastActivityAt",
+      "type": "Time",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "lfsEnabled",
+      "type": "Boolean",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "licensedFeatureAvailability",
+      "type": "LicensedFeatureAvailability!",
+      "args": [
+        {
+          "name": "feature",
+          "type": "LicensedFeature!"
+        }
+      ],
+      "deprecated": true
+    },
+    {
+      "name": "markedForDeletion",
+      "type": "Boolean",
+      "args": [],
+      "deprecated": true
+    },
+    {
+      "name": "markedForDeletionOn",
+      "type": "Time",
+      "args": [],
+      "deprecated": true
+    },
+    {
+      "name": "maxAccessLevel",
+      "type": "AccessLevel!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "memberRoles",
+      "type": "MemberRoleConnection",
+      "args": [
+        {
+          "name": "assignable",
+          "type": "Boolean"
+        },
+        {
+          "name": "id",
+          "type": "MemberRoleID"
+        },
+        {
+          "name": "ids",
+          "type": "[MemberRoleID!]"
+        },
+        {
+          "name": "orderBy",
+          "type": "MemberRolesOrderBy"
+        },
+        {
+          "name": "sort",
+          "type": "SortDirectionEnum"
+        },
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": true
+    },
+    {
+      "name": "mergeCommitTemplate",
+      "type": "String",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "mergeRequest",
+      "type": "MergeRequest",
+      "args": [
+        {
+          "name": "iid",
+          "type": "String!"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "mergeRequestTitleRegex",
+      "type": "String",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "mergeRequestTitleRegexDescription",
+      "type": "String",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "mergeRequestViolations",
+      "type": "ComplianceViolationConnection",
+      "args": [
+        {
+          "name": "sort",
+          "type": "ComplianceViolationSort"
+        },
+        {
+          "name": "filters",
+          "type": "ComplianceViolationProjectInput"
+        },
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "mergeRequests",
+      "type": "MergeRequestConnection",
+      "args": [
+        {
+          "name": "search",
+          "type": "String"
+        },
+        {
+          "name": "in",
+          "type": "[IssuableSearchableField!]"
+        },
+        {
+          "name": "approvedBy",
+          "type": "[String!]"
+        },
+        {
+          "name": "releaseTag",
+          "type": "String"
+        },
+        {
+          "name": "iids",
+          "type": "[String!]"
+        },
+        {
+          "name": "mergedBy",
+          "type": "String"
+        },
+        {
+          "name": "myReactionEmoji",
+          "type": "String"
+        },
+        {
+          "name": "or",
+          "type": "UnionedMergeRequestFilterInput"
+        },
+        {
+          "name": "sourceBranches",
+          "type": "[String!]"
+        },
+        {
+          "name": "targetBranches",
+          "type": "[String!]"
+        },
+        {
+          "name": "state",
+          "type": "MergeRequestState"
+        },
+        {
+          "name": "draft",
+          "type": "Boolean"
+        },
+        {
+          "name": "blobPath",
+          "type": "String"
+        },
+        {
+          "name": "closedAfter",
+          "type": "Time"
+        },
+        {
+          "name": "closedBefore",
+          "type": "Time"
+        },
+        {
+          "name": "createdAfter",
+          "type": "Time"
+        },
+        {
+          "name": "createdBefore",
+          "type": "Time"
+        },
+        {
+          "name": "deployedAfter",
+          "type": "Time"
+        },
+        {
+          "name": "deployedBefore",
+          "type": "Time"
+        },
+        {
+          "name": "deploymentId",
+          "type": "String"
+        },
+        {
+          "name": "environmentName",
+          "type": "String"
+        },
+        {
+          "name": "updatedAfter",
+          "type": "Time"
+        },
+        {
+          "name": "updatedBefore",
+          "type": "Time"
+        },
+        {
+          "name": "ignoredReviewerUsername",
+          "type": "String"
+        },
+        {
+          "name": "labelName",
+          "type": "[String]"
+        },
+        {
+          "name": "labels",
+          "type": "[String!]"
+        },
+        {
+          "name": "mergedAfter",
+          "type": "Time"
+        },
+        {
+          "name": "mergedBefore",
+          "type": "Time"
+        },
+        {
+          "name": "milestoneTitle",
+          "type": "String"
+        },
+        {
+          "name": "milestoneWildcardId",
+          "type": "MilestoneWildcardId"
+        },
+        {
+          "name": "reviewState",
+          "type": "MergeRequestReviewState"
+        },
+        {
+          "name": "reviewStates",
+          "type": "[MergeRequestReviewState!]"
+        },
+        {
+          "name": "sort",
+          "type": "MergeRequestSort"
+        },
+        {
+          "name": "subscribed",
+          "type": "SubscriptionStatus"
+        },
+        {
+          "name": "not",
+          "type": "MergeRequestsResolverNegatedParams"
+        },
+        {
+          "name": "approver",
+          "type": "[String!]"
+        },
+        {
+          "name": "assigneeUsername",
+          "type": "String"
+        },
+        {
+          "name": "assigneeUsernames",
+          "type": "[String!]"
+        },
+        {
+          "name": "assigneeWildcardId",
+          "type": "AssigneeWildcardId"
+        },
+        {
+          "name": "authorUsername",
+          "type": "String"
+        },
+        {
+          "name": "reviewerUsername",
+          "type": "String"
+        },
+        {
+          "name": "reviewerWildcardId",
+          "type": "ReviewerWildcardId"
+        },
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "mergeRequestsAccessLevel",
+      "type": "ProjectFeatureAccess",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "mergeRequestsDefaultTargetSelf",
+      "type": "Boolean",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "mergeRequestsDisableCommittersApproval",
+      "type": "Boolean!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "mergeRequestsEnabled",
+      "type": "Boolean",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "mergeRequestsFfOnlyEnabled",
+      "type": "Boolean",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "mergeTrains",
+      "type": "MergeTrainConnection",
+      "args": [
+        {
+          "name": "status",
+          "type": "MergeTrainStatus"
+        },
+        {
+          "name": "targetBranches",
+          "type": "[String!]"
+        },
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": true
+    },
+    {
+      "name": "milestones",
+      "type": "MilestoneConnection",
+      "args": [
+        {
+          "name": "timeframe",
+          "type": "Timeframe"
+        },
+        {
+          "name": "ids",
+          "type": "[ID!]"
+        },
+        {
+          "name": "state",
+          "type": "MilestoneStateEnum"
+        },
+        {
+          "name": "title",
+          "type": "String"
+        },
+        {
+          "name": "searchTitle",
+          "type": "String"
+        },
+        {
+          "name": "containingDate",
+          "type": "Time"
+        },
+        {
+          "name": "sort",
+          "type": "MilestoneSort"
+        },
+        {
+          "name": "includeAncestors",
+          "type": "Boolean"
+        },
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "mlExperiments",
+      "type": "MlExperimentConnection",
+      "args": [
+        {
+          "name": "name",
+          "type": "String"
+        },
+        {
+          "name": "orderBy",
+          "type": "MlModelsOrderBy"
+        },
+        {
+          "name": "sort",
+          "type": "SortDirectionEnum"
+        },
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "mlModels",
+      "type": "MlModelConnection",
+      "args": [
+        {
+          "name": "name",
+          "type": "String"
+        },
+        {
+          "name": "orderBy",
+          "type": "MlModelsOrderBy"
+        },
+        {
+          "name": "sort",
+          "type": "SortDirectionEnum"
+        },
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": true
+    },
+    {
+      "name": "name",
+      "type": "String!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "nameWithNamespace",
+      "type": "String!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "namespace",
+      "type": "Namespace",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "nestedEnvironments",
+      "type": "NestedEnvironmentConnection",
+      "args": [
+        {
+          "name": "name",
+          "type": "String"
+        },
+        {
+          "name": "search",
+          "type": "String"
+        },
+        {
+          "name": "states",
+          "type": "[String!]"
+        },
+        {
+          "name": "type",
+          "type": "String"
+        },
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "observabilityLogsLinks",
+      "type": "ObservabilityLogConnection",
+      "args": [
+        {
+          "name": "serviceName",
+          "type": "String"
+        },
+        {
+          "name": "severityNumber",
+          "type": "Int"
+        },
+        {
+          "name": "timestamp",
+          "type": "ISO8601DateTime"
+        },
+        {
+          "name": "traceIdentifier",
+          "type": "String"
+        },
+        {
+          "name": "fingerprint",
+          "type": "String"
+        },
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": true
+    },
+    {
+      "name": "observabilityMetricsLinks",
+      "type": "ObservabilityMetricConnection",
+      "args": [
+        {
+          "name": "name",
+          "type": "String"
+        },
+        {
+          "name": "type",
+          "type": "OpenTelemetryMetricType"
+        },
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": true
+    },
+    {
+      "name": "observabilityTracesLinks",
+      "type": "ObservabilityTraceConnection",
+      "args": [
+        {
+          "name": "traceIdentifier",
+          "type": "String"
+        },
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": true
+    },
+    {
+      "name": "onlyAllowMergeIfAllDiscussionsAreResolved",
+      "type": "Boolean",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "onlyAllowMergeIfAllStatusChecksPassed",
+      "type": "Boolean",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "onlyAllowMergeIfPipelineSucceeds",
+      "type": "Boolean",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "openIssuesCount",
+      "type": "Int",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "openMergeRequestsCount",
+      "type": "Int",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "orbit",
+      "type": "OrbitNamespace",
+      "args": [],
+      "deprecated": true
+    },
+    {
+      "name": "organizationEditPath",
+      "type": "String",
+      "args": [],
+      "deprecated": true
+    },
+    {
+      "name": "packages",
+      "type": "PackageConnection",
+      "args": [
+        {
+          "name": "sort",
+          "type": "PackageSort"
+        },
+        {
+          "name": "packageName",
+          "type": "String"
+        },
+        {
+          "name": "packageType",
+          "type": "PackageTypeEnum"
+        },
+        {
+          "name": "packageVersion",
+          "type": "String"
+        },
+        {
+          "name": "status",
+          "type": "PackageStatus"
+        },
+        {
+          "name": "includeVersionless",
+          "type": "Boolean"
+        },
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "packagesCleanupPolicy",
+      "type": "PackagesCleanupPolicy",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "packagesProtectionRules",
+      "type": "PackagesProtectionRuleConnection",
+      "args": [
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": true
+    },
+    {
+      "name": "pagesDeployments",
+      "type": "PagesDeploymentConnection",
+      "args": [
+        {
+          "name": "active",
+          "type": "Boolean"
+        },
+        {
+          "name": "sort",
+          "type": "Sort"
+        },
+        {
+          "name": "versioned",
+          "type": "Boolean"
+        },
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "pagesForceHttps",
+      "type": "Boolean!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "pagesUseUniqueDomain",
+      "type": "Boolean!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "path",
+      "type": "String!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "pathLocks",
+      "type": "PathLockConnection",
+      "args": [
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "pendingMemberApprovals",
+      "type": "MemberApprovalConnection",
+      "args": [
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "permanentDeletionDate",
+      "type": "String",
+      "args": [],
+      "deprecated": true
+    },
+    {
+      "name": "pipeline",
+      "type": "Pipeline",
+      "args": [
+        {
+          "name": "id",
+          "type": "CiPipelineID"
+        },
+        {
+          "name": "iid",
+          "type": "ID"
+        },
+        {
+          "name": "sha",
+          "type": "String"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "pipelineAnalytics",
+      "type": "PipelineAnalytics",
+      "args": [
+        {
+          "name": "source",
+          "type": "CiPipelineSources"
+        },
+        {
+          "name": "ref",
+          "type": "String"
+        },
+        {
+          "name": "fromTime",
+          "type": "Time"
+        },
+        {
+          "name": "toTime",
+          "type": "Time"
+        },
+        {
+          "name": "subgroupFullPaths",
+          "type": "[String!]"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "pipelineCounts",
+      "type": "PipelineCounts",
+      "args": [
+        {
+          "name": "ref",
+          "type": "String"
+        },
+        {
+          "name": "sha",
+          "type": "String"
+        },
+        {
+          "name": "source",
+          "type": "String"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "pipelineExecutionPolicies",
+      "type": "PipelineExecutionPolicyConnection",
+      "args": [
+        {
+          "name": "relationship",
+          "type": "SecurityPolicyRelationType"
+        },
+        {
+          "name": "includeUnscoped",
+          "type": "Boolean"
+        },
+        {
+          "name": "deduplicatePolicies",
+          "type": "Boolean"
+        },
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "pipelineExecutionSchedulePolicies",
+      "type": "PipelineExecutionSchedulePolicyConnection",
+      "args": [
+        {
+          "name": "relationship",
+          "type": "SecurityPolicyRelationType"
+        },
+        {
+          "name": "includeUnscoped",
+          "type": "Boolean"
+        },
+        {
+          "name": "deduplicatePolicies",
+          "type": "Boolean"
+        },
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "pipelineScheduleStatusCounts",
+      "type": "PipelineScheduleStatusCount",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "pipelineSchedules",
+      "type": "PipelineScheduleConnection",
+      "args": [
+        {
+          "name": "status",
+          "type": "PipelineScheduleStatus"
+        },
+        {
+          "name": "ids",
+          "type": "[ID!]"
+        },
+        {
+          "name": "sort",
+          "type": "PipelineScheduleSort"
+        },
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "pipelineTriggers",
+      "type": "PipelineTriggerConnection",
+      "args": [
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": true
+    },
+    {
+      "name": "pipelines",
+      "type": "PipelineConnection",
+      "args": [
+        {
+          "name": "status",
+          "type": "PipelineStatusEnum"
+        },
+        {
+          "name": "scope",
+          "type": "PipelineScopeEnum"
+        },
+        {
+          "name": "ref",
+          "type": "String"
+        },
+        {
+          "name": "refType",
+          "type": "RefType"
+        },
+        {
+          "name": "sha",
+          "type": "String"
+        },
+        {
+          "name": "source",
+          "type": "String"
+        },
+        {
+          "name": "ids",
+          "type": "[ID!]"
+        },
+        {
+          "name": "updatedAfter",
+          "type": "Time"
+        },
+        {
+          "name": "updatedBefore",
+          "type": "Time"
+        },
+        {
+          "name": "username",
+          "type": "String"
+        },
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "preReceiveSecretDetectionEnabled",
+      "type": "Boolean",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "preventMergeWithoutJiraIssueEnabled",
+      "type": "Boolean!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "printingMergeRequestLinkEnabled",
+      "type": "Boolean",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "projectMembers",
+      "type": "MemberInterfaceConnection",
+      "args": [
+        {
+          "name": "search",
+          "type": "String"
+        },
+        {
+          "name": "sort",
+          "type": "MemberSort"
+        },
+        {
+          "name": "relations",
+          "type": "[ProjectMemberRelation!]"
+        },
+        {
+          "name": "accessLevels",
+          "type": "[AccessLevelEnum!]"
+        },
+        {
+          "name": "ids",
+          "type": "[ID!]"
+        },
+        {
+          "name": "userTypes",
+          "type": "[UserType!]"
+        },
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "projectPlanLimits",
+      "type": "ProjectPlanLimits",
+      "args": [],
+      "deprecated": true
+    },
+    {
+      "name": "protectableBranches",
+      "type": "[String!]",
+      "args": [],
+      "deprecated": true
+    },
+    {
+      "name": "publicJobs",
+      "type": "Boolean",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "pushRules",
+      "type": "PushRules",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "recentIssueBoards",
+      "type": "BoardConnection",
+      "args": [
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "release",
+      "type": "Release",
+      "args": [
+        {
+          "name": "tagName",
+          "type": "String!"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "releases",
+      "type": "ReleaseConnection",
+      "args": [
+        {
+          "name": "sort",
+          "type": "ReleaseSort"
+        },
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "removeSourceBranchAfterMerge",
+      "type": "Boolean",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "repository",
+      "type": "Repository",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "repositorySizeExcess",
+      "type": "Float",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "requestAccessEnabled",
+      "type": "Boolean",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "requirement",
+      "type": "Requirement",
+      "args": [
+        {
+          "name": "sort",
+          "type": "Sort"
+        },
+        {
+          "name": "state",
+          "type": "RequirementState"
+        },
+        {
+          "name": "search",
+          "type": "String"
+        },
+        {
+          "name": "authorUsername",
+          "type": "[String!]"
+        },
+        {
+          "name": "iid",
+          "type": "ID"
+        },
+        {
+          "name": "iids",
+          "type": "[ID!]"
+        },
+        {
+          "name": "workItemIid",
+          "type": "ID"
+        },
+        {
+          "name": "workItemIids",
+          "type": "[ID!]"
+        },
+        {
+          "name": "lastTestReportState",
+          "type": "RequirementStatusFilter"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "requirementStatesCount",
+      "type": "RequirementStatesCount",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "requirements",
+      "type": "RequirementConnection",
+      "args": [
+        {
+          "name": "sort",
+          "type": "Sort"
+        },
+        {
+          "name": "state",
+          "type": "RequirementState"
+        },
+        {
+          "name": "search",
+          "type": "String"
+        },
+        {
+          "name": "authorUsername",
+          "type": "[String!]"
+        },
+        {
+          "name": "iid",
+          "type": "ID"
+        },
+        {
+          "name": "iids",
+          "type": "[ID!]"
+        },
+        {
+          "name": "workItemIid",
+          "type": "ID"
+        },
+        {
+          "name": "workItemIids",
+          "type": "[ID!]"
+        },
+        {
+          "name": "lastTestReportState",
+          "type": "RequirementStatusFilter"
+        },
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "rootGroup",
+      "type": "Group",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "runnerCloudProvisioning",
+      "type": "CiRunnerCloudProvisioning",
+      "args": [
+        {
+          "name": "provider",
+          "type": "CiRunnerCloudProvider!"
+        },
+        {
+          "name": "cloudProjectId",
+          "type": "GoogleCloudProject!"
+        }
+      ],
+      "deprecated": true
+    },
+    {
+      "name": "runners",
+      "type": "CiRunnerConnection",
+      "args": [
+        {
+          "name": "active",
+          "type": "Boolean"
+        },
+        {
+          "name": "paused",
+          "type": "Boolean"
+        },
+        {
+          "name": "status",
+          "type": "CiRunnerStatus"
+        },
+        {
+          "name": "type",
+          "type": "CiRunnerType"
+        },
+        {
+          "name": "tagList",
+          "type": "[String!]"
+        },
+        {
+          "name": "search",
+          "type": "String"
+        },
+        {
+          "name": "sort",
+          "type": "CiRunnerSort"
+        },
+        {
+          "name": "upgradeStatus",
+          "type": "CiRunnerUpgradeStatus"
+        },
+        {
+          "name": "creatorId",
+          "type": "UserID"
+        },
+        {
+          "name": "creatorUsername",
+          "type": "String"
+        },
+        {
+          "name": "versionPrefix",
+          "type": "String"
+        },
+        {
+          "name": "ownerFullPath",
+          "type": "String"
+        },
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "sastCiConfiguration",
+      "type": "SastCiConfiguration",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "savedReplies",
+      "type": "ProjectSavedReplyConnection",
+      "args": [
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "savedReply",
+      "type": "ProjectSavedReply",
+      "args": [
+        {
+          "name": "id",
+          "type": "ProjectsSavedReplyID!"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "scanExecutionPolicies",
+      "type": "ScanExecutionPolicyConnection",
+      "args": [
+        {
+          "name": "actionScanTypes",
+          "type": "[SecurityReportTypeEnum!]"
+        },
+        {
+          "name": "relationship",
+          "type": "SecurityPolicyRelationType"
+        },
+        {
+          "name": "includeUnscoped",
+          "type": "Boolean"
+        },
+        {
+          "name": "deduplicatePolicies",
+          "type": "Boolean"
+        },
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "scanProfileStatuses",
+      "type": "[ScanProfileProjectStatus!]",
+      "args": [],
+      "deprecated": true
+    },
+    {
+      "name": "scanResultPolicies",
+      "type": "ScanResultPolicyConnection",
+      "args": [
+        {
+          "name": "relationship",
+          "type": "SecurityPolicyRelationType"
+        },
+        {
+          "name": "includeUnscoped",
+          "type": "Boolean"
+        },
+        {
+          "name": "deduplicatePolicies",
+          "type": "Boolean"
+        },
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": true
+    },
+    {
+      "name": "secretPushProtectionEnabled",
+      "type": "Boolean",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "securityAttributes",
+      "type": "SecurityAttributeConnection",
+      "args": [
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": true
+    },
+    {
+      "name": "securityConfigurationPath",
+      "type": "String",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "securityDashboardPath",
+      "type": "String",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "securityExclusion",
+      "type": "ProjectSecurityExclusion",
+      "args": [
+        {
+          "name": "scanner",
+          "type": "ExclusionScannerEnum"
+        },
+        {
+          "name": "type",
+          "type": "ExclusionTypeEnum"
+        },
+        {
+          "name": "active",
+          "type": "Boolean"
+        },
+        {
+          "name": "id",
+          "type": "SecurityProjectSecurityExclusionID!"
+        }
+      ],
+      "deprecated": true
+    },
+    {
+      "name": "securityExclusions",
+      "type": "ProjectSecurityExclusionConnection",
+      "args": [
+        {
+          "name": "scanner",
+          "type": "ExclusionScannerEnum"
+        },
+        {
+          "name": "type",
+          "type": "ExclusionTypeEnum"
+        },
+        {
+          "name": "active",
+          "type": "Boolean"
+        },
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": true
+    },
+    {
+      "name": "securityMetrics",
+      "type": "SecurityMetrics",
+      "args": [
+        {
+          "name": "projectId",
+          "type": "[ID!]"
+        },
+        {
+          "name": "reportType",
+          "type": "[VulnerabilityReportType!]"
+        },
+        {
+          "name": "securityAttributesFilters",
+          "type": "[AttributeFilterInput!]"
+        },
+        {
+          "name": "trackedRefIds",
+          "type": "[SecurityProjectTrackedContextID!]"
+        }
+      ],
+      "deprecated": true
+    },
+    {
+      "name": "securityPolicies",
+      "type": "SecurityPolicyTypeConnection",
+      "args": [
+        {
+          "name": "relationship",
+          "type": "SecurityPolicyRelationType"
+        },
+        {
+          "name": "includeUnscoped",
+          "type": "Boolean"
+        },
+        {
+          "name": "type",
+          "type": "PolicyType"
+        },
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": true
+    },
+    {
+      "name": "securityPolicyEligibleProjects",
+      "type": "ProjectConnection",
+      "args": [
+        {
+          "name": "search",
+          "type": "String"
+        },
+        {
+          "name": "ids",
+          "type": "[ProjectID!]"
+        },
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": true
+    },
+    {
+      "name": "securityPolicyPipelineMustSucceed",
+      "type": "Boolean",
+      "args": [],
+      "deprecated": true
+    },
+    {
+      "name": "securityPolicyProject",
+      "type": "Project",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "securityPolicyProjectLinkedGroups",
+      "type": "GroupConnection",
+      "args": [
+        {
+          "name": "ids",
+          "type": "[ID!]"
+        },
+        {
+          "name": "topLevelOnly",
+          "type": "Boolean"
+        },
+        {
+          "name": "search",
+          "type": "String"
+        },
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "securityPolicyProjectLinkedNamespaces",
+      "type": "NamespaceConnection",
+      "args": [
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": true
+    },
+    {
+      "name": "securityPolicyProjectLinkedProjects",
+      "type": "ProjectConnection",
+      "args": [
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "securityPolicyProjectSuggestions",
+      "type": "ProjectConnection",
+      "args": [
+        {
+          "name": "search",
+          "type": "String!"
+        },
+        {
+          "name": "onlyLinked",
+          "type": "Boolean"
+        },
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "securityScanProfiles",
+      "type": "[ScanProfileType!]",
+      "args": [],
+      "deprecated": true
+    },
+    {
+      "name": "securityScanners",
+      "type": "SecurityScanners",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "securityTrackedRefs",
+      "type": "SecurityTrackedRefConnection",
+      "args": [
+        {
+          "name": "state",
+          "type": "SecurityTrackedRefState"
+        },
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": true
+    },
+    {
+      "name": "securityTrainingProviders",
+      "type": "[ProjectSecurityTraining!]",
+      "args": [
+        {
+          "name": "onlyEnabled",
+          "type": "Boolean"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "securityTrainingUrls",
+      "type": "[SecurityTrainingUrl!]",
+      "args": [
+        {
+          "name": "identifierExternalIds",
+          "type": "[String!]!"
+        },
+        {
+          "name": "filename",
+          "type": "String"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "sentryDetailedError",
+      "type": "SentryDetailedError",
+      "args": [
+        {
+          "name": "id",
+          "type": "GitlabErrorTrackingDetailedErrorID!"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "sentryErrors",
+      "type": "SentryErrorCollection",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "serviceDeskAddress",
+      "type": "String",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "serviceDeskEnabled",
+      "type": "Boolean",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "services",
+      "type": "ServiceConnection",
+      "args": [
+        {
+          "name": "active",
+          "type": "Boolean"
+        },
+        {
+          "name": "type",
+          "type": "ServiceType"
+        },
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "sharedRunnersEnabled",
+      "type": "Boolean",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "snippets",
+      "type": "SnippetConnection",
+      "args": [
+        {
+          "name": "ids",
+          "type": "[SnippetID!]"
+        },
+        {
+          "name": "visibility",
+          "type": "VisibilityScopesEnum"
+        },
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "snippetsEnabled",
+      "type": "Boolean",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "sourcedMergeRequests",
+      "type": "MergeRequestConnection",
+      "args": [
+        {
+          "name": "sourceBranches",
+          "type": "[String!]!"
+        },
+        {
+          "name": "state",
+          "type": "MergeRequestState"
+        },
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "squashCommitTemplate",
+      "type": "String",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "squashReadOnly",
+      "type": "Boolean!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "sshUrlToRepo",
+      "type": "String",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "starCount",
+      "type": "Int!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "statistics",
+      "type": "ProjectStatistics",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "statisticsDetailsPaths",
+      "type": "ProjectStatisticsRedirect",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "suggestionCommitMessage",
+      "type": "String",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "tagList",
+      "type": "String",
+      "args": [],
+      "deprecated": true
+    },
+    {
+      "name": "targetBranchRules",
+      "type": "ProjectTargetBranchRuleConnection",
+      "args": [
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "terraformState",
+      "type": "TerraformState",
+      "args": [
+        {
+          "name": "name",
+          "type": "String!"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "terraformStateProtectionRules",
+      "type": "TerraformStateProtectionRuleConnection",
+      "args": [
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": true
+    },
+    {
+      "name": "terraformStates",
+      "type": "TerraformStateConnection",
+      "args": [
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "timelogCategories",
+      "type": "TimeTrackingTimelogCategoryConnection",
+      "args": [
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": true
+    },
+    {
+      "name": "timelogs",
+      "type": "TimelogConnection",
+      "args": [
+        {
+          "name": "startDate",
+          "type": "Time"
+        },
+        {
+          "name": "endDate",
+          "type": "Time"
+        },
+        {
+          "name": "startTime",
+          "type": "Time"
+        },
+        {
+          "name": "endTime",
+          "type": "Time"
+        },
+        {
+          "name": "projectId",
+          "type": "ProjectID"
+        },
+        {
+          "name": "groupId",
+          "type": "GroupID"
+        },
+        {
+          "name": "username",
+          "type": "String"
+        },
+        {
+          "name": "sort",
+          "type": "TimelogSort"
+        },
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "topics",
+      "type": "[String!]",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "trackingKey",
+      "type": "String",
+      "args": [],
+      "deprecated": true
+    },
+    {
+      "name": "transferInProgress",
+      "type": "Boolean!",
+      "args": [],
+      "deprecated": true
+    },
+    {
+      "name": "triageAndRemediationCoverage",
+      "type": "TriageAndRemediationCoverage",
+      "args": [],
+      "deprecated": true
+    },
+    {
+      "name": "unprotectedBranches",
+      "type": "StringConnection",
+      "args": [
+        {
+          "name": "search",
+          "type": "String"
+        },
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        }
+      ],
+      "deprecated": true
+    },
+    {
+      "name": "updatedAt",
+      "type": "Time",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "userAccessAuthorizedAgents",
+      "type": "ClusterAgentAuthorizationUserAccessConnection",
+      "args": [
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "userPermissions",
+      "type": "ProjectPermissions!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "valueStreamAnalytics",
+      "type": "ValueStreamAnalytics",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "valueStreamDashboardUsageOverview",
+      "type": "ValueStreamDashboardCount",
+      "args": [
+        {
+          "name": "timeframe",
+          "type": "Timeframe!"
+        },
+        {
+          "name": "identifier",
+          "type": "ValueStreamDashboardProjectLevelMetric!"
+        }
+      ],
+      "deprecated": true
+    },
+    {
+      "name": "valueStreams",
+      "type": "ValueStreamConnection",
+      "args": [
+        {
+          "name": "id",
+          "type": "ID"
+        },
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "visibility",
+      "type": "String",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "visibleForks",
+      "type": "ProjectConnection",
+      "args": [
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        },
+        {
+          "name": "minimumAccessLevel",
+          "type": "AccessLevelEnum"
+        }
+      ],
+      "deprecated": true
+    },
+    {
+      "name": "vulnerabilities",
+      "type": "VulnerabilityConnection",
+      "args": [
+        {
+          "name": "projectId",
+          "type": "[ID!]"
+        },
+        {
+          "name": "reportType",
+          "type": "[VulnerabilityReportType!]"
+        },
+        {
+          "name": "severity",
+          "type": "[VulnerabilitySeverity!]"
+        },
+        {
+          "name": "state",
+          "type": "[VulnerabilityState!]"
+        },
+        {
+          "name": "owaspTopTen",
+          "type": "[VulnerabilityOwaspTop10!]"
+        },
+        {
+          "name": "owaspTopTen2021",
+          "type": "[VulnerabilityOwasp2021Top10!]"
+        },
+        {
+          "name": "owaspTopTen2025",
+          "type": "[VulnerabilityOwasp2025Top10!]"
+        },
+        {
+          "name": "identifierName",
+          "type": "String"
+        },
+        {
+          "name": "scanner",
+          "type": "[String!]"
+        },
+        {
+          "name": "scannerId",
+          "type": "[VulnerabilitiesScannerID!]"
+        },
+        {
+          "name": "sort",
+          "type": "VulnerabilitySort"
+        },
+        {
+          "name": "hasResolution",
+          "type": "Boolean"
+        },
+        {
+          "name": "hasAiResolution",
+          "type": "Boolean"
+        },
+        {
+          "name": "hasIssues",
+          "type": "Boolean"
+        },
+        {
+          "name": "hasMergeRequest",
+          "type": "Boolean"
+        },
+        {
+          "name": "image",
+          "type": "[String!]"
+        },
+        {
+          "name": "clusterId",
+          "type": "[ClustersClusterID!]"
+        },
+        {
+          "name": "clusterAgentId",
+          "type": "[ClustersAgentID!]"
+        },
+        {
+          "name": "dismissalReason",
+          "type": "[VulnerabilityDismissalReason!]"
+        },
+        {
+          "name": "hasRemediations",
+          "type": "Boolean"
+        },
+        {
+          "name": "reachability",
+          "type": "ReachabilityType"
+        },
+        {
+          "name": "validityCheck",
+          "type": "[VulnerabilityFindingTokenStatusState!]"
+        },
+        {
+          "name": "policyViolations",
+          "type": "[PolicyViolations!]"
+        },
+        {
+          "name": "policyAutoDismissed",
+          "type": "Boolean"
+        },
+        {
+          "name": "falsePositive",
+          "type": "Boolean"
+        },
+        {
+          "name": "malware",
+          "type": "Boolean"
+        },
+        {
+          "name": "trackedRefIds",
+          "type": "[SecurityProjectTrackedContextID!]"
+        },
+        {
+          "name": "trackedRefsScope",
+          "type": "SecurityTrackedRefScope"
+        },
+        {
+          "name": "securityAttributesFilters",
+          "type": "[AttributeFilterInput!]"
+        },
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "vulnerabilitiesCountByDay",
+      "type": "VulnerabilitiesCountByDayConnection",
+      "args": [
+        {
+          "name": "startDate",
+          "type": "ISO8601Date!"
+        },
+        {
+          "name": "endDate",
+          "type": "ISO8601Date!"
+        },
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "vulnerabilityArchives",
+      "type": "[VulnerabilityArchive!]",
+      "args": [],
+      "deprecated": true
+    },
+    {
+      "name": "vulnerabilityIdentifierSearch",
+      "type": "[String!]",
+      "args": [
+        {
+          "name": "name",
+          "type": "String!"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "vulnerabilityImages",
+      "type": "VulnerabilityContainerImageConnection",
+      "args": [
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "vulnerabilityManagementPolicies",
+      "type": "VulnerabilityManagementPolicyConnection",
+      "args": [
+        {
+          "name": "relationship",
+          "type": "SecurityPolicyRelationType"
+        },
+        {
+          "name": "includeUnscoped",
+          "type": "Boolean"
+        },
+        {
+          "name": "deduplicatePolicies",
+          "type": "Boolean"
+        },
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": true
+    },
+    {
+      "name": "vulnerabilityScanners",
+      "type": "VulnerabilityScannerConnection",
+      "args": [
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "vulnerabilitySeveritiesCount",
+      "type": "VulnerabilitySeveritiesCount",
+      "args": [
+        {
+          "name": "projectId",
+          "type": "[ID!]"
+        },
+        {
+          "name": "reportType",
+          "type": "[VulnerabilityReportType!]"
+        },
+        {
+          "name": "severity",
+          "type": "[VulnerabilitySeverity!]"
+        },
+        {
+          "name": "state",
+          "type": "[VulnerabilityState!]"
+        },
+        {
+          "name": "owaspTopTen",
+          "type": "[VulnerabilityOwaspTop10!]"
+        },
+        {
+          "name": "owaspTopTen2021",
+          "type": "[VulnerabilityOwasp2021Top10!]"
+        },
+        {
+          "name": "owaspTopTen2025",
+          "type": "[VulnerabilityOwasp2025Top10!]"
+        },
+        {
+          "name": "scanner",
+          "type": "[String!]"
+        },
+        {
+          "name": "scannerId",
+          "type": "[VulnerabilitiesScannerID!]"
+        },
+        {
+          "name": "hasIssues",
+          "type": "Boolean"
+        },
+        {
+          "name": "hasResolution",
+          "type": "Boolean"
+        },
+        {
+          "name": "hasAiResolution",
+          "type": "Boolean"
+        },
+        {
+          "name": "image",
+          "type": "[String!]"
+        },
+        {
+          "name": "clusterAgentId",
+          "type": "[ClustersAgentID!]"
+        },
+        {
+          "name": "hasMergeRequest",
+          "type": "Boolean"
+        },
+        {
+          "name": "dismissalReason",
+          "type": "[VulnerabilityDismissalReason!]"
+        },
+        {
+          "name": "hasRemediations",
+          "type": "Boolean"
+        },
+        {
+          "name": "capped",
+          "type": "Boolean"
+        },
+        {
+          "name": "identifierName",
+          "type": "String"
+        },
+        {
+          "name": "reachability",
+          "type": "ReachabilityType"
+        },
+        {
+          "name": "validityCheck",
+          "type": "[VulnerabilityFindingTokenStatusState!]"
+        },
+        {
+          "name": "policyViolations",
+          "type": "[PolicyViolations!]"
+        },
+        {
+          "name": "policyAutoDismissed",
+          "type": "Boolean"
+        },
+        {
+          "name": "falsePositive",
+          "type": "Boolean"
+        },
+        {
+          "name": "trackedRefIds",
+          "type": "[SecurityProjectTrackedContextID!]"
+        },
+        {
+          "name": "trackedRefsScope",
+          "type": "SecurityTrackedRefScope"
+        },
+        {
+          "name": "malware",
+          "type": "Boolean"
+        },
+        {
+          "name": "securityAttributesFilters",
+          "type": "[AttributeFilterInput!]"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "vulnerabilityStatistic",
+      "type": "VulnerabilityStatisticType",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "vulnerabilityWorkflowExecution",
+      "type": "VulnerabilityWorkflowExecution",
+      "args": [
+        {
+          "name": "executionId",
+          "type": "String"
+        },
+        {
+          "name": "workflow",
+          "type": "VulnerabilityDuoWorkflow!"
+        }
+      ],
+      "deprecated": true
+    },
+    {
+      "name": "webBasedCommitSigningEnabled",
+      "type": "Boolean!",
+      "args": [],
+      "deprecated": true
+    },
+    {
+      "name": "webPath",
+      "type": "String!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "webUrl",
+      "type": "String",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "webhook",
+      "type": "ProjectHook",
+      "args": [
+        {
+          "name": "id",
+          "type": "ProjectHookID!"
+        }
+      ],
+      "deprecated": true
+    },
+    {
+      "name": "wikiEnabled",
+      "type": "Boolean",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "wikiPages",
+      "type": "WikiPageConnection",
+      "args": [
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        }
+      ],
+      "deprecated": true
+    },
+    {
+      "name": "workItemStateCounts",
+      "type": "WorkItemStateCountsType",
+      "args": [
+        {
+          "name": "search",
+          "type": "String"
+        },
+        {
+          "name": "in",
+          "type": "[IssuableSearchableField!]"
+        },
+        {
+          "name": "ids",
+          "type": "[WorkItemID!]"
+        },
+        {
+          "name": "authorUsername",
+          "type": "String"
+        },
+        {
+          "name": "confidential",
+          "type": "Boolean"
+        },
+        {
+          "name": "assigneeUsernames",
+          "type": "[String!]"
+        },
+        {
+          "name": "assigneeWildcardId",
+          "type": "AssigneeWildcardId"
+        },
+        {
+          "name": "labelName",
+          "type": "[String!]"
+        },
+        {
+          "name": "milestoneTitle",
+          "type": "[String!]"
+        },
+        {
+          "name": "milestoneWildcardId",
+          "type": "MilestoneWildcardId"
+        },
+        {
+          "name": "myReactionEmoji",
+          "type": "String"
+        },
+        {
+          "name": "iids",
+          "type": "[String!]"
+        },
+        {
+          "name": "state",
+          "type": "IssuableState"
+        },
+        {
+          "name": "types",
+          "type": "[IssueType!]"
+        },
+        {
+          "name": "workItemTypeIds",
+          "type": "[WorkItemsTypeID!]"
+        },
+        {
+          "name": "createdBefore",
+          "type": "Time"
+        },
+        {
+          "name": "createdAfter",
+          "type": "Time"
+        },
+        {
+          "name": "updatedBefore",
+          "type": "Time"
+        },
+        {
+          "name": "updatedAfter",
+          "type": "Time"
+        },
+        {
+          "name": "dueBefore",
+          "type": "Time"
+        },
+        {
+          "name": "dueAfter",
+          "type": "Time"
+        },
+        {
+          "name": "closedBefore",
+          "type": "Time"
+        },
+        {
+          "name": "closedAfter",
+          "type": "Time"
+        },
+        {
+          "name": "subscribed",
+          "type": "SubscriptionStatus"
+        },
+        {
+          "name": "not",
+          "type": "NegatedWorkItemFilterInput"
+        },
+        {
+          "name": "or",
+          "type": "UnionedWorkItemFilterInput"
+        },
+        {
+          "name": "hierarchyFilters",
+          "type": "HierarchyFilterInput"
+        },
+        {
+          "name": "parentIds",
+          "type": "[WorkItemID!]"
+        },
+        {
+          "name": "parentWildcardId",
+          "type": "WorkItemParentWildcardId"
+        },
+        {
+          "name": "includeDescendantWorkItems",
+          "type": "Boolean"
+        },
+        {
+          "name": "releaseTag",
+          "type": "[String!]"
+        },
+        {
+          "name": "releaseTagWildcardId",
+          "type": "ReleaseTagWildcardId"
+        },
+        {
+          "name": "crmContactId",
+          "type": "String"
+        },
+        {
+          "name": "crmOrganizationId",
+          "type": "String"
+        },
+        {
+          "name": "iid",
+          "type": "String"
+        },
+        {
+          "name": "sort",
+          "type": "WorkItemSort"
+        },
+        {
+          "name": "verificationStatusWidget",
+          "type": "VerificationStatusFilterInput"
+        },
+        {
+          "name": "requirementLegacyWidget",
+          "type": "RequirementLegacyFilterInput"
+        },
+        {
+          "name": "healthStatusFilter",
+          "type": "HealthStatusFilter"
+        },
+        {
+          "name": "weight",
+          "type": "String"
+        },
+        {
+          "name": "weightWildcardId",
+          "type": "WeightWildcardId"
+        },
+        {
+          "name": "customField",
+          "type": "[WorkItemWidgetCustomFieldFilterInputType!]"
+        },
+        {
+          "name": "status",
+          "type": "WorkItemWidgetStatusFilterInput"
+        },
+        {
+          "name": "iterationId",
+          "type": "[ID]"
+        },
+        {
+          "name": "iterationWildcardId",
+          "type": "IterationWildcardId"
+        },
+        {
+          "name": "iterationCadenceId",
+          "type": "[IterationsCadenceID!]"
+        }
+      ],
+      "deprecated": true
+    },
+    {
+      "name": "workItemTypes",
+      "type": "WorkItemTypeConnection",
+      "args": [
+        {
+          "name": "name",
+          "type": "IssueType"
+        },
+        {
+          "name": "onlyAvailable",
+          "type": "Boolean"
+        },
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "workItems",
+      "type": "WorkItemConnection",
+      "args": [
+        {
+          "name": "search",
+          "type": "String"
+        },
+        {
+          "name": "in",
+          "type": "[IssuableSearchableField!]"
+        },
+        {
+          "name": "ids",
+          "type": "[WorkItemID!]"
+        },
+        {
+          "name": "authorUsername",
+          "type": "String"
+        },
+        {
+          "name": "confidential",
+          "type": "Boolean"
+        },
+        {
+          "name": "assigneeUsernames",
+          "type": "[String!]"
+        },
+        {
+          "name": "assigneeWildcardId",
+          "type": "AssigneeWildcardId"
+        },
+        {
+          "name": "labelName",
+          "type": "[String!]"
+        },
+        {
+          "name": "milestoneTitle",
+          "type": "[String!]"
+        },
+        {
+          "name": "milestoneWildcardId",
+          "type": "MilestoneWildcardId"
+        },
+        {
+          "name": "myReactionEmoji",
+          "type": "String"
+        },
+        {
+          "name": "iids",
+          "type": "[String!]"
+        },
+        {
+          "name": "state",
+          "type": "IssuableState"
+        },
+        {
+          "name": "types",
+          "type": "[IssueType!]"
+        },
+        {
+          "name": "workItemTypeIds",
+          "type": "[WorkItemsTypeID!]"
+        },
+        {
+          "name": "createdBefore",
+          "type": "Time"
+        },
+        {
+          "name": "createdAfter",
+          "type": "Time"
+        },
+        {
+          "name": "updatedBefore",
+          "type": "Time"
+        },
+        {
+          "name": "updatedAfter",
+          "type": "Time"
+        },
+        {
+          "name": "dueBefore",
+          "type": "Time"
+        },
+        {
+          "name": "dueAfter",
+          "type": "Time"
+        },
+        {
+          "name": "closedBefore",
+          "type": "Time"
+        },
+        {
+          "name": "closedAfter",
+          "type": "Time"
+        },
+        {
+          "name": "subscribed",
+          "type": "SubscriptionStatus"
+        },
+        {
+          "name": "not",
+          "type": "NegatedWorkItemFilterInput"
+        },
+        {
+          "name": "or",
+          "type": "UnionedWorkItemFilterInput"
+        },
+        {
+          "name": "hierarchyFilters",
+          "type": "HierarchyFilterInput"
+        },
+        {
+          "name": "parentIds",
+          "type": "[WorkItemID!]"
+        },
+        {
+          "name": "parentWildcardId",
+          "type": "WorkItemParentWildcardId"
+        },
+        {
+          "name": "includeDescendantWorkItems",
+          "type": "Boolean"
+        },
+        {
+          "name": "releaseTag",
+          "type": "[String!]"
+        },
+        {
+          "name": "releaseTagWildcardId",
+          "type": "ReleaseTagWildcardId"
+        },
+        {
+          "name": "crmContactId",
+          "type": "String"
+        },
+        {
+          "name": "crmOrganizationId",
+          "type": "String"
+        },
+        {
+          "name": "iid",
+          "type": "String"
+        },
+        {
+          "name": "sort",
+          "type": "WorkItemSort"
+        },
+        {
+          "name": "verificationStatusWidget",
+          "type": "VerificationStatusFilterInput"
+        },
+        {
+          "name": "requirementLegacyWidget",
+          "type": "RequirementLegacyFilterInput"
+        },
+        {
+          "name": "healthStatusFilter",
+          "type": "HealthStatusFilter"
+        },
+        {
+          "name": "weight",
+          "type": "String"
+        },
+        {
+          "name": "weightWildcardId",
+          "type": "WeightWildcardId"
+        },
+        {
+          "name": "customField",
+          "type": "[WorkItemWidgetCustomFieldFilterInputType!]"
+        },
+        {
+          "name": "status",
+          "type": "WorkItemWidgetStatusFilterInput"
+        },
+        {
+          "name": "iterationId",
+          "type": "[ID]"
+        },
+        {
+          "name": "iterationWildcardId",
+          "type": "IterationWildcardId"
+        },
+        {
+          "name": "iterationCadenceId",
+          "type": "[IterationsCadenceID!]"
+        },
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": true
+    }
+  ],
+  "interfaces": [
+    "ProjectInterface",
+    "Todoable"
+  ]
+}

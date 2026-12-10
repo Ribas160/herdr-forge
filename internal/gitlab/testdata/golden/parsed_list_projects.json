@@ -1,0 +1,66 @@
+{
+  "Items": [
+    {
+      "Ref": {
+        "Repo": "acme/platform/services/orders",
+        "Number": 119
+      },
+      "Title": "Scrubbed merge request title 18",
+      "URL": "https://gitlab.example.com/acme/platform/services/orders/-/merge_requests/119",
+      "State": "merged",
+      "Author": {
+        "Username": "carol",
+        "Name": ""
+      },
+      "Reviewers": null,
+      "SourceBranch": "feature/change-12",
+      "TargetBranch": "master",
+      "UpdatedAt": "2026-12-09T14:17:27Z",
+      "HasConflicts": false,
+      "Merge": "merged",
+      "PipelineStatus": "none",
+      "ApprovalsGiven": 0,
+      "ApprovalsRequired": 0,
+      "Comments": 0,
+      "ThreadsResolved": 0,
+      "ThreadsResolvable": 0,
+      "Additions": 22,
+      "Deletions": 11,
+      "Files": 3
+    },
+    {
+      "Ref": {
+        "Repo": "acme/group/repo-9",
+        "Number": 120
+      },
+      "Title": "Scrubbed merge request title 19",
+      "URL": "https://gitlab.example.com/acme/group/repo-9/-/merge_requests/120",
+      "State": "open",
+      "Author": {
+        "Username": "dave",
+        "Name": ""
+      },
+      "Reviewers": null,
+      "SourceBranch": "feature/change-13",
+      "TargetBranch": "master",
+      "UpdatedAt": "2026-12-08T16:21:09Z",
+      "HasConflicts": false,
+      "Merge": "checking",
+      "PipelineStatus": "none",
+      "ApprovalsGiven": 0,
+      "ApprovalsRequired": 0,
+      "Comments": 0,
+      "ThreadsResolved": 0,
+      "ThreadsResolvable": 0,
+      "Additions": 17586,
+      "Deletions": 87,
+      "Files": 73
+    }
+  ],
+  "Total": 2,
+  "Capped": false,
+  "TabCounts": null,
+  "MissingRepos": [
+    "herdr-forge-missing/none"
+  ]
+}

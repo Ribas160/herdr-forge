@@ -1,0 +1,125 @@
+{
+  "Detail": {
+    "data": {
+      "repository": {
+        "pullRequest": {
+          "number": 409,
+          "title": "Recalculate order totals after coupon removal",
+          "url": "https://github.com/acme/shop/pull/409",
+          "isDraft": false,
+          "state": "OPEN",
+          "repository": { "nameWithOwner": "acme/shop" },
+          "author": { "login": "carol" },
+          "reviewRequests": { "nodes": [{ "requestedReviewer": { "login": "bob" } }] },
+          "latestReviews": { "nodes": [{ "state": "COMMENTED", "author": { "login": "dave" } }] },
+          "headRefName": "fix/coupon-totals",
+          "baseRefName": "main",
+          "updatedAt": "2026-12-09T10:00:00Z",
+          "mergeable": "MERGEABLE",
+          "mergeStateStatus": "BEHIND",
+          "reviewDecision": "REVIEW_REQUIRED",
+          "statusCheckRollup": {
+            "state": "FAILURE",
+            "contexts": {
+              "pageInfo": { "hasNextPage": false },
+              "nodes": [
+                {
+                  "__typename": "CheckRun",
+                  "name": "build",
+                  "status": "COMPLETED",
+                  "conclusion": "SUCCESS",
+                  "detailsUrl": "https://github.com/acme/shop/actions/runs/7001/job/8001",
+                  "url": "https://github.com/acme/shop/runs/8001",
+                  "startedAt": "2026-12-09T09:00:00Z",
+                  "completedAt": "2026-12-09T09:02:30Z",
+                  "checkSuite": { "app": { "name": "GitHub Actions" }, "workflowRun": { "databaseId": 7001, "workflow": { "name": "CI" } } }
+                },
+                {
+                  "__typename": "CheckRun",
+                  "name": "test",
+                  "status": "COMPLETED",
+                  "conclusion": "FAILURE",
+                  "detailsUrl": "",
+                  "url": "https://github.com/acme/shop/runs/8002",
+                  "startedAt": "2026-12-09T09:02:40Z",
+                  "completedAt": "2026-12-09T09:06:00Z",
+                  "checkSuite": { "app": { "name": "GitHub Actions" }, "workflowRun": { "databaseId": 7001, "workflow": { "name": "CI" } } }
+                },
+                {
+                  "__typename": "CheckRun",
+                  "name": "deploy-preview",
+                  "status": "COMPLETED",
+                  "conclusion": "SKIPPED",
+                  "detailsUrl": "https://github.com/acme/shop/actions/runs/7001/job/8003",
+                  "url": "https://github.com/acme/shop/runs/8003",
+                  "startedAt": "2026-12-09T09:06:00Z",
+                  "completedAt": "2026-12-09T09:06:00Z",
+                  "checkSuite": { "app": { "name": "GitHub Actions" }, "workflowRun": { "databaseId": 7001, "workflow": { "name": "CI" } } }
+                },
+                null
+              ]
+            }
+          },
+          "totalCommentsCount": 6,
+          "reviewThreads": {
+            "totalCount": 3,
+            "pageInfo": { "hasNextPage": false },
+            "nodes": [
+              {
+                "isResolved": false,
+                "path": "app/totals.go",
+                "line": 42,
+                "originalLine": 40,
+                "comments": {
+                  "nodes": [
+                    { "url": "https://github.com/acme/shop/pull/409#discussion_r101", "author": { "login": "bob" }, "body": "Round before summing?", "createdAt": "2026-12-08T10:00:00Z" },
+                    null,
+                    { "url": "https://github.com/acme/shop/pull/409#discussion_r102", "author": { "login": "carol" }, "body": "Done.", "createdAt": "2026-12-08T11:00:00Z" }
+                  ]
+                }
+              },
+              {
+                "isResolved": true,
+                "path": "app/coupon.go",
+                "line": null,
+                "originalLine": 7,
+                "comments": {
+                  "nodes": [
+                    { "url": "https://github.com/acme/shop/pull/409#discussion_r103", "author": null, "body": "Outdated remark.", "createdAt": "2026-12-07T09:00:00Z" }
+                  ]
+                }
+              },
+              { "isResolved": false, "path": "app/empty.go", "line": 1, "originalLine": 1, "comments": { "nodes": [] } },
+              null
+            ]
+          },
+          "additions": 25,
+          "deletions": 4,
+          "changedFiles": 2,
+          "createdAt": "2026-12-01T08:00:00Z",
+          "body": "Fixes SHOP-123.\n\n- recalculates totals",
+          "assignees": { "nodes": [{ "login": "carol" }, null, { "login": "alice" }] },
+          "labels": { "nodes": [{ "name": "bug" }, null, { "name": "backend" }] },
+          "commits": { "totalCount": 3 },
+          "headRefOid": "0a1b2c3d4e5f60718293a4b5c6d7e8f901234567",
+          "comments": {
+            "pageInfo": { "hasNextPage": true },
+            "nodes": [
+              { "url": "https://github.com/acme/shop/pull/409#issuecomment-201", "author": { "login": "dave" }, "body": "Looks close.", "createdAt": "2026-12-08T12:00:00Z" },
+              null
+            ]
+          },
+          "reviews": {
+            "pageInfo": { "hasNextPage": false },
+            "nodes": [
+              { "url": "https://github.com/acme/shop/pull/409#pullrequestreview-301", "author": { "login": "dave" }, "body": "A few nits.", "state": "COMMENTED", "submittedAt": "2026-12-08T09:30:00Z" },
+              { "url": "https://github.com/acme/shop/pull/409#pullrequestreview-302", "author": { "login": "bob" }, "body": "", "state": "COMMENTED", "submittedAt": "2026-12-08T10:00:00Z" },
+              { "url": "https://github.com/acme/shop/pull/409#pullrequestreview-303", "author": { "login": "alice" }, "body": "Draft thoughts", "state": "PENDING", "submittedAt": null },
+              null
+            ]
+          }
+        }
+      }
+    }
+  }
+}

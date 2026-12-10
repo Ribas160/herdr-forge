@@ -1,0 +1,697 @@
+{
+  "name": "Pipeline",
+  "kind": "OBJECT",
+  "fields": [
+    {
+      "name": "active",
+      "type": "Boolean!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "beforeSha",
+      "type": "String",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "cancelable",
+      "type": "Boolean!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "child",
+      "type": "Boolean!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "codeQualityReportSummary",
+      "type": "CodeQualityReportSummary",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "codeQualityReports",
+      "type": "CodeQualityDegradationConnection",
+      "args": [
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "commit",
+      "type": "Commit",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "commitAuthorGravatar",
+      "type": "String",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "commitAuthorName",
+      "type": "String",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "commitPath",
+      "type": "String",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "commitTitle",
+      "type": "String",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "committedAt",
+      "type": "Time",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "complete",
+      "type": "Boolean!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "computeMinutes",
+      "type": "Float",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "configSource",
+      "type": "PipelineConfigSourceEnum",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "coverage",
+      "type": "Float",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "createdAt",
+      "type": "Time!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "dastProfile",
+      "type": "DastProfile",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "detailedStatus",
+      "type": "DetailedStatus!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "downstream",
+      "type": "PipelineConnection",
+      "args": [
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "duoWorkflowLinks",
+      "type": "DuoWorkflowPipelineLinkConnection",
+      "args": [
+        {
+          "name": "linkType",
+          "type": "DuoWorkflowPipelineLinkType"
+        },
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "duoWorkflows",
+      "type": "DuoWorkflowConnection",
+      "args": [
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": true
+    },
+    {
+      "name": "duration",
+      "type": "Int",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "enabledPartialSecurityScans",
+      "type": "EnabledSecurityScans!",
+      "args": [],
+      "deprecated": true
+    },
+    {
+      "name": "enabledSecurityScans",
+      "type": "EnabledSecurityScans!",
+      "args": [],
+      "deprecated": true
+    },
+    {
+      "name": "errorMessages",
+      "type": "PipelineMessageConnection",
+      "args": [
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "failedJobsCount",
+      "type": "Int!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "failureReason",
+      "type": "String",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "finishedAt",
+      "type": "Time",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "hasManualActions",
+      "type": "Boolean!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "hasScheduledActions",
+      "type": "Boolean!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "id",
+      "type": "ID!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "iid",
+      "type": "String!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "job",
+      "type": "CiJob",
+      "args": [
+        {
+          "name": "id",
+          "type": "JobID"
+        },
+        {
+          "name": "name",
+          "type": "String"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "jobArtifacts",
+      "type": "[CiJobArtifact!]",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "jobs",
+      "type": "CiJobConnection",
+      "args": [
+        {
+          "name": "jobKind",
+          "type": "CiJobKind"
+        },
+        {
+          "name": "retried",
+          "type": "Boolean"
+        },
+        {
+          "name": "securityReportTypes",
+          "type": "[SecurityReportTypeEnum!]"
+        },
+        {
+          "name": "statuses",
+          "type": "[CiJobStatus!]"
+        },
+        {
+          "name": "whenExecuted",
+          "type": "[String!]"
+        },
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "latest",
+      "type": "Boolean!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "manualVariables",
+      "type": "PipelineManualVariableConnection",
+      "args": [
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "mergeRequest",
+      "type": "MergeRequest",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "mergeRequestEventType",
+      "type": "PipelineMergeRequestEventType",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "name",
+      "type": "String",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "path",
+      "type": "String",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "pipelineSchedule",
+      "type": "PipelineSchedule",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "project",
+      "type": "Project",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "queuedDuration",
+      "type": "Duration",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "ref",
+      "type": "String",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "refPath",
+      "type": "String",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "refText",
+      "type": "String!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "retryable",
+      "type": "Boolean!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "securityReportFinding",
+      "type": "PipelineSecurityReportFinding",
+      "args": [
+        {
+          "name": "uuid",
+          "type": "String!"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "securityReportFindings",
+      "type": "PipelineSecurityReportFindingConnection",
+      "args": [
+        {
+          "name": "reportType",
+          "type": "[String!]"
+        },
+        {
+          "name": "severity",
+          "type": "[String!]"
+        },
+        {
+          "name": "scanner",
+          "type": "[String!]"
+        },
+        {
+          "name": "state",
+          "type": "[VulnerabilityState!]"
+        },
+        {
+          "name": "sort",
+          "type": "PipelineSecurityReportFindingSort"
+        },
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "securityReportSummary",
+      "type": "SecurityReportSummary",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "sha",
+      "type": "String",
+      "args": [
+        {
+          "name": "format",
+          "type": "ShaFormat"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "source",
+      "type": "String",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "sourceJob",
+      "type": "CiJob",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "stages",
+      "type": "CiStageConnection",
+      "args": [
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "startedAt",
+      "type": "Time",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "status",
+      "type": "PipelineStatusEnum!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "stuck",
+      "type": "Boolean!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "testReportSummary",
+      "type": "TestReportSummary!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "testSuite",
+      "type": "TestSuite",
+      "args": [
+        {
+          "name": "buildIds",
+          "type": "[ID!]!"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "totalJobs",
+      "type": "Int!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "trigger",
+      "type": "Boolean!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "triggeredByPath",
+      "type": "String",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "troubleshootJobWithAi",
+      "type": "Boolean!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "type",
+      "type": "String!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "updatedAt",
+      "type": "Time!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "upstream",
+      "type": "Pipeline",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "user",
+      "type": "UserCore",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "userPermissions",
+      "type": "PipelinePermissions!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "usesNeeds",
+      "type": "Boolean",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "warningMessages",
+      "type": "PipelineMessageConnection",
+      "args": [
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "warnings",
+      "type": "Boolean!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "yamlErrorMessages",
+      "type": "String",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "yamlErrors",
+      "type": "Boolean!",
+      "args": [],
+      "deprecated": false
+    }
+  ],
+  "interfaces": [
+    "PipelineInterface"
+  ]
+}

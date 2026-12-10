@@ -1,0 +1,151 @@
+{
+  "name": "Label",
+  "kind": "OBJECT",
+  "fields": [
+    {
+      "name": "color",
+      "type": "String!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "createdAt",
+      "type": "DateTime",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "description",
+      "type": "String",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "id",
+      "type": "ID!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "isDefault",
+      "type": "Boolean!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "issues",
+      "type": "IssueConnection!",
+      "args": [
+        {
+          "name": "orderBy",
+          "type": "IssueOrder"
+        },
+        {
+          "name": "labels",
+          "type": "[String!]"
+        },
+        {
+          "name": "states",
+          "type": "[IssueState!]"
+        },
+        {
+          "name": "filterBy",
+          "type": "IssueFilters"
+        },
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "name",
+      "type": "String!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "pullRequests",
+      "type": "PullRequestConnection!",
+      "args": [
+        {
+          "name": "states",
+          "type": "[PullRequestState!]"
+        },
+        {
+          "name": "labels",
+          "type": "[String!]"
+        },
+        {
+          "name": "headRefName",
+          "type": "String"
+        },
+        {
+          "name": "baseRefName",
+          "type": "String"
+        },
+        {
+          "name": "orderBy",
+          "type": "IssueOrder"
+        },
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "repository",
+      "type": "Repository!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "resourcePath",
+      "type": "URI!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "updatedAt",
+      "type": "DateTime",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "url",
+      "type": "URI!",
+      "args": [],
+      "deprecated": false
+    }
+  ],
+  "interfaces": [
+    "Node"
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "SearchRepos": {
+    "data": {
+      "viewer": {
+        "repositories": {
+          "nodes": [
+            {
+              "nameWithOwner": "alice/repo-13"
+            },
+            {
+              "nameWithOwner": "alice/repo-14"
+            },
+            {
+              "nameWithOwner": "acme/shop"
+            },
+            {
+              "nameWithOwner": "alice/repo-15"
+            },
+            {
+              "nameWithOwner": "acme/auth"
+            },
+            {
+              "nameWithOwner": "acme/infra"
+            },
+            {
+              "nameWithOwner": "acme/api"
+            },
+            {
+              "nameWithOwner": "acme/repo-16"
+            },
+            {
+              "nameWithOwner": "alice/repo-17"
+            },
+            {
+              "nameWithOwner": "acme/cli"
+            },
+            {
+              "nameWithOwner": "acme/repo-18"
+            },
+            {
+              "nameWithOwner": "acme/docs"
+            },
+            {
+              "nameWithOwner": "acme/repo-19"
+            },
+            {
+              "nameWithOwner": "acme/repo-20"
+            },
+            {
+              "nameWithOwner": "acme/repo-21"
+            },
+            {
+              "nameWithOwner": "alice/repo-22"
+            },
+            {
+              "nameWithOwner": "alice/repo-23"
+            },
+            {
+              "nameWithOwner": "alice/repo-24"
+            },
+            {
+              "nameWithOwner": "alice/repo-25"
+            },
+            {
+              "nameWithOwner": "alice/repo-26"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

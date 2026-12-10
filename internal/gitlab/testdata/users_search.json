@@ -1,0 +1,14 @@
+{
+  "SearchUsers": {
+    "data": {
+      "users": {
+        "nodes": [
+          { "username": "bob", "name": "Bob Stone" },
+          null,
+          { "username": "", "name": "No Username" },
+          { "username": "bobby", "name": "" }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,62 @@
+query Detail($owner: String!, $name: String!, $number: Int!) {
+  repository(owner: $owner, name: $name) {
+    pullRequest(number: $number) {
+      ...PRFields
+      ...MergeFields
+      createdAt
+      body
+      assignees(first: 100) { nodes { login } }
+      labels(first: 100) { nodes { name } }
+      commits { totalCount }
+      headRefOid
+      comments(first: 100) { pageInfo { hasNextPage } nodes { url author { login } body createdAt } }
+      reviews(first: 100) { pageInfo { hasNextPage } nodes { url author { login } body state submittedAt } }
+      reviewThreads(first: 100) {
+        pageInfo { hasNextPage }
+        nodes {
+          isResolved
+          path
+          line
+          originalLine
+          comments(first: 100) { nodes { url author { login } body createdAt } }
+        }
+      }
+      statusCheckRollup {
+        contexts(first: 100) {
+          pageInfo { hasNextPage }
+          nodes {
+            __typename
+            ... on CheckRun { name status conclusion detailsUrl url startedAt completedAt checkSuite { app { name } workflowRun { databaseId workflow { name } } } }
+            ... on StatusContext { context state targetUrl createdAt }
+          }
+        }
+      }
+    }
+  }
+}
+
+fragment PRFields on PullRequest {
+  number
+  title
+  url
+  isDraft
+  state
+  repository { nameWithOwner }
+  author { login }
+  reviewRequests(first: 20) { nodes { requestedReviewer { ... on User { login } ... on Bot { login } ... on Mannequin { login } ... on Team { combinedSlug } } } }
+  latestReviews(first: 20) { nodes { state author { login } } }
+  headRefName
+  baseRefName
+  updatedAt
+  reviewDecision
+  statusCheckRollup { state }
+  totalCommentsCount
+  reviewThreads(first: 100) { totalCount nodes { isResolved } }
+  additions
+  deletions
+  changedFiles
+}
+fragment MergeFields on PullRequest {
+  mergeable
+  mergeStateStatus
+}

@@ -1,0 +1,408 @@
+{
+  "ListClosed": {
+    "data": {
+      "list": {
+        "issueCount": 2,
+        "nodes": [
+          {
+            "number": 121,
+            "title": "Add order totals 20",
+            "url": "https://github.com/initech/orders/pull/121",
+            "isDraft": false,
+            "state": "CLOSED",
+            "repository": {
+              "nameWithOwner": "initech/orders"
+            },
+            "author": {
+              "login": "alice"
+            },
+            "reviewRequests": {
+              "nodes": []
+            },
+            "latestReviews": {
+              "nodes": []
+            },
+            "headRefName": "feature/topic-21",
+            "baseRefName": "master",
+            "updatedAt": "2025-11-27T17:52:20Z",
+            "reviewDecision": null,
+            "statusCheckRollup": null,
+            "totalCommentsCount": 0,
+            "reviewThreads": {
+              "totalCount": 0,
+              "nodes": []
+            },
+            "additions": 1,
+            "deletions": 0,
+            "changedFiles": 1
+          },
+          {
+            "number": 122,
+            "title": "Fix cart rounding 21",
+            "url": "https://github.com/acme/shop/pull/122",
+            "isDraft": false,
+            "state": "CLOSED",
+            "repository": {
+              "nameWithOwner": "acme/shop"
+            },
+            "author": {
+              "login": "alice"
+            },
+            "reviewRequests": {
+              "nodes": []
+            },
+            "latestReviews": {
+              "nodes": []
+            },
+            "headRefName": "feature/topic-22",
+            "baseRefName": "master",
+            "updatedAt": "2025-01-06T20:21:55Z",
+            "reviewDecision": "REVIEW_REQUIRED",
+            "statusCheckRollup": null,
+            "totalCommentsCount": 1,
+            "reviewThreads": {
+              "totalCount": 0,
+              "nodes": []
+            },
+            "additions": 658,
+            "deletions": 636,
+            "changedFiles": 4
+          }
+        ]
+      }
+    }
+  },
+  "ListMerged": {
+    "data": {
+      "list": {
+        "issueCount": 39,
+        "nodes": [
+          {
+            "number": 123,
+            "title": "Rework pricing rules 22",
+            "url": "https://github.com/acme/shop/pull/123",
+            "isDraft": false,
+            "state": "MERGED",
+            "repository": {
+              "nameWithOwner": "acme/shop"
+            },
+            "author": {
+              "login": "alice"
+            },
+            "reviewRequests": {
+              "nodes": []
+            },
+            "latestReviews": {
+              "nodes": [
+                {
+                  "state": "COMMENTED",
+                  "author": {
+                    "login": "carol"
+                  }
+                },
+                {
+                  "state": "APPROVED",
+                  "author": {
+                    "login": "dave"
+                  }
+                }
+              ]
+            },
+            "headRefName": "feature/topic-23",
+            "baseRefName": "master",
+            "updatedAt": "2026-06-21T09:48:45Z",
+            "reviewDecision": "APPROVED",
+            "statusCheckRollup": {
+              "state": "SUCCESS"
+            },
+            "totalCommentsCount": 13,
+            "reviewThreads": {
+              "totalCount": 2,
+              "nodes": [
+                {
+                  "isResolved": true
+                },
+                {
+                  "isResolved": true
+                }
+              ]
+            },
+            "additions": 270,
+            "deletions": 120,
+            "changedFiles": 47
+          },
+          {
+            "number": 124,
+            "title": "Bump build tooling 23",
+            "url": "https://github.com/acme/shop/pull/124",
+            "isDraft": false,
+            "state": "MERGED",
+            "repository": {
+              "nameWithOwner": "acme/shop"
+            },
+            "author": {
+              "login": "alice"
+            },
+            "reviewRequests": {
+              "nodes": []
+            },
+            "latestReviews": {
+              "nodes": [
+                {
+                  "state": "APPROVED",
+                  "author": {
+                    "login": "dave"
+                  }
+                }
+              ]
+            },
+            "headRefName": "feature/topic-24",
+            "baseRefName": "master",
+            "updatedAt": "2026-05-30T08:53:24Z",
+            "reviewDecision": "APPROVED",
+            "statusCheckRollup": {
+              "state": "SUCCESS"
+            },
+            "totalCommentsCount": 3,
+            "reviewThreads": {
+              "totalCount": 0,
+              "nodes": []
+            },
+            "additions": 11,
+            "deletions": 1,
+            "changedFiles": 2
+          },
+          {
+            "number": 125,
+            "title": "Speed up search index 24",
+            "url": "https://github.com/acme/shop/pull/125",
+            "isDraft": false,
+            "state": "MERGED",
+            "repository": {
+              "nameWithOwner": "acme/shop"
+            },
+            "author": {
+              "login": "alice"
+            },
+            "reviewRequests": {
+              "nodes": [
+                {
+                  "requestedReviewer": {
+                    "login": "carol"
+                  }
+                }
+              ]
+            },
+            "latestReviews": {
+              "nodes": [
+                {
+                  "state": "APPROVED",
+                  "author": {
+                    "login": "dave"
+                  }
+                }
+              ]
+            },
+            "headRefName": "feature/topic-25",
+            "baseRefName": "master",
+            "updatedAt": "2026-05-22T20:04:51Z",
+            "reviewDecision": "APPROVED",
+            "statusCheckRollup": {
+              "state": "SUCCESS"
+            },
+            "totalCommentsCount": 6,
+            "reviewThreads": {
+              "totalCount": 1,
+              "nodes": [
+                {
+                  "isResolved": true
+                }
+              ]
+            },
+            "additions": 126,
+            "deletions": 152,
+            "changedFiles": 46
+          },
+          {
+            "number": 126,
+            "title": "Tidy checkout copy 25",
+            "url": "https://github.com/acme/shop/pull/126",
+            "isDraft": false,
+            "state": "MERGED",
+            "repository": {
+              "nameWithOwner": "acme/shop"
+            },
+            "author": {
+              "login": "alice"
+            },
+            "reviewRequests": {
+              "nodes": []
+            },
+            "latestReviews": {
+              "nodes": [
+                {
+                  "state": "APPROVED",
+                  "author": {
+                    "login": "dave"
+                  }
+                }
+              ]
+            },
+            "headRefName": "feature/topic-26",
+            "baseRefName": "master",
+            "updatedAt": "2026-05-17T07:33:33Z",
+            "reviewDecision": "APPROVED",
+            "statusCheckRollup": {
+              "state": "SUCCESS"
+            },
+            "totalCommentsCount": 2,
+            "reviewThreads": {
+              "totalCount": 0,
+              "nodes": []
+            },
+            "additions": 12,
+            "deletions": 11,
+            "changedFiles": 2
+          },
+          {
+            "number": 127,
+            "title": "Handle empty baskets 26",
+            "url": "https://github.com/globex/billing/pull/127",
+            "isDraft": false,
+            "state": "MERGED",
+            "repository": {
+              "nameWithOwner": "globex/billing"
+            },
+            "author": {
+              "login": "alice"
+            },
+            "reviewRequests": {
+              "nodes": []
+            },
+            "latestReviews": {
+              "nodes": [
+                {
+                  "state": "APPROVED",
+                  "author": {
+                    "login": "victor"
+                  }
+                }
+              ]
+            },
+            "headRefName": "feature/topic-27",
+            "baseRefName": "main",
+            "updatedAt": "2026-03-21T01:01:55Z",
+            "reviewDecision": "APPROVED",
+            "statusCheckRollup": null,
+            "totalCommentsCount": 2,
+            "reviewThreads": {
+              "totalCount": 0,
+              "nodes": []
+            },
+            "additions": 280,
+            "deletions": 84,
+            "changedFiles": 4
+          },
+          {
+            "number": 128,
+            "title": "Add refund webhook 27",
+            "url": "https://github.com/acme/shop/pull/128",
+            "isDraft": false,
+            "state": "MERGED",
+            "repository": {
+              "nameWithOwner": "acme/shop"
+            },
+            "author": {
+              "login": "alice"
+            },
+            "reviewRequests": {
+              "nodes": []
+            },
+            "latestReviews": {
+              "nodes": [
+                {
+                  "state": "APPROVED",
+                  "author": {
+                    "login": "dave"
+                  }
+                }
+              ]
+            },
+            "headRefName": "feature/topic-28",
+            "baseRefName": "master",
+            "updatedAt": "2025-12-17T18:37:21Z",
+            "reviewDecision": "APPROVED",
+            "statusCheckRollup": null,
+            "totalCommentsCount": 5,
+            "reviewThreads": {
+              "totalCount": 0,
+              "nodes": []
+            },
+            "additions": 11,
+            "deletions": 2,
+            "changedFiles": 3
+          }
+        ]
+      }
+    }
+  },
+  "ListOpen": {
+    "data": {
+      "list": {
+        "issueCount": 1,
+        "nodes": [
+          {
+            "number": 129,
+            "title": "Cache product images 28",
+            "url": "https://github.com/umbrella/web/pull/129",
+            "isDraft": false,
+            "state": "OPEN",
+            "repository": {
+              "nameWithOwner": "umbrella/web"
+            },
+            "author": {
+              "login": "alice"
+            },
+            "reviewRequests": {
+              "nodes": []
+            },
+            "latestReviews": {
+              "nodes": []
+            },
+            "headRefName": "feature/topic-29",
+            "baseRefName": "master",
+            "updatedAt": "2026-05-05T12:42:31Z",
+            "reviewDecision": null,
+            "statusCheckRollup": null,
+            "totalCommentsCount": 1,
+            "reviewThreads": {
+              "totalCount": 0,
+              "nodes": []
+            },
+            "additions": 35,
+            "deletions": 22,
+            "changedFiles": 3,
+            "mergeable": "MERGEABLE",
+            "mergeStateStatus": "CLEAN"
+          }
+        ]
+      }
+    }
+  },
+  "TabCounts": {
+    "data": {
+      "c0_g0": {
+        "issueCount": 0
+      },
+      "c0_g1": {
+        "issueCount": 0
+      },
+      "c1_g0": {
+        "issueCount": 5
+      },
+      "c2_g0": {
+        "issueCount": 87
+      }
+    }
+  }
+}

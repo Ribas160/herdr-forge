@@ -1,0 +1,31 @@
+query ListOpened($search: String!) {
+  list: currentUser {
+    g0: reviewRequestedMergeRequests(state: opened, search: $search, sort: UPDATED_DESC, first: 50) {
+      count
+      nodes { ...MRFields }
+    }
+  }
+}
+
+fragment MRFields on MergeRequest {
+  iid
+  title
+  webUrl
+  draft
+  state
+  project { fullPath }
+  author { username }
+  reviewers { nodes { username mergeRequestInteraction { reviewState approved } } }
+  sourceBranch
+  targetBranch
+  updatedAt
+  conflicts
+  detailedMergeStatus
+  headPipeline { status }
+  approvalsLeft
+  approvalsRequired
+  userNotesCount
+  resolvedDiscussionsCount
+  resolvableDiscussionsCount
+  diffStatsSummary { additions deletions fileCount }
+}

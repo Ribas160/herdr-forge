@@ -1,0 +1,46 @@
+{
+  "name": "MergeStateStatus",
+  "kind": "ENUM",
+  "enumValues": [
+    {
+      "name": "DIRTY",
+      "description": "The merge commit cannot be cleanly created.",
+      "deprecated": false
+    },
+    {
+      "name": "UNKNOWN",
+      "description": "The state cannot currently be determined.",
+      "deprecated": false
+    },
+    {
+      "name": "BLOCKED",
+      "description": "The merge is blocked.",
+      "deprecated": false
+    },
+    {
+      "name": "BEHIND",
+      "description": "The head ref is out of date.",
+      "deprecated": false
+    },
+    {
+      "name": "DRAFT",
+      "description": "The merge is blocked due to the pull request being a draft.",
+      "deprecated": true
+    },
+    {
+      "name": "UNSTABLE",
+      "description": "Mergeable with non-passing commit status.",
+      "deprecated": false
+    },
+    {
+      "name": "HAS_HOOKS",
+      "description": "Mergeable with passing commit status and pre-receive hooks.",
+      "deprecated": false
+    },
+    {
+      "name": "CLEAN",
+      "description": "Mergeable and passing commit status.",
+      "deprecated": false
+    }
+  ]
+}

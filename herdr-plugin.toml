@@ -1,0 +1,90 @@
+id = "herdr-forge"
+name = "herdr-forge"
+version = "0.1.0"
+min_herdr_version = "0.9.3"
+platforms = ["linux", "macos", "windows"]
+
+# herdr rejects duplicate pane, action and link handler ids even across platforms,
+# so Windows (bin/herdr-forge.exe) has its own entries with a "-windows" suffix.
+# The pane title is replaced at start by the driver's name (GitHub or GitLab).
+
+# The build step downloads the release binary of this version and verifies its SHA-256 (Go only as a fallback).
+# Bump version together with CHANGELOG.md and tag the release v<version> (see CLAUDE.md).
+
+[[build]]
+platforms = ["linux", "macos"]
+command = ["sh", "scripts/install.sh"]
+
+[[build]]
+platforms = ["windows"]
+command = ["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "scripts/install.ps1"]
+
+[[panes]]
+id = "browser"
+title = "herdr-forge"
+platforms = ["linux", "macos"]
+placement = "tab"
+command = ["bin/herdr-forge"]
+
+[[panes]]
+id = "browser-windows"
+title = "herdr-forge"
+platforms = ["windows"]
+placement = "tab"
+command = ["bin/herdr-forge.exe"]
+
+[[actions]]
+id = "toggle"
+title = "Toggle herdr-forge tab"
+platforms = ["linux", "macos"]
+contexts = ["global"]
+command = ["bin/herdr-forge", "toggle"]
+
+[[actions]]
+id = "open-url"
+title = "Open link in herdr-forge"
+platforms = ["linux", "macos"]
+contexts = ["global"]
+command = ["bin/herdr-forge", "open-url"]
+
+[[actions]]
+id = "toggle-windows"
+title = "Toggle herdr-forge tab"
+platforms = ["windows"]
+contexts = ["global"]
+command = ["bin/herdr-forge.exe", "toggle"]
+
+[[actions]]
+id = "open-url-windows"
+title = "Open link in herdr-forge"
+platforms = ["windows"]
+contexts = ["global"]
+command = ["bin/herdr-forge.exe", "open-url"]
+
+[[link_handlers]]
+id = "gitlab-mr"
+title = "Open MR in herdr-forge"
+platforms = ["linux", "macos"]
+pattern = "^https://[^/\\s]+/\\S+/-/merge_requests/\\d+"
+action = "open-url"
+
+[[link_handlers]]
+id = "gitlab-mr-windows"
+title = "Open MR in herdr-forge"
+platforms = ["windows"]
+pattern = "^https://[^/\\s]+/\\S+/-/merge_requests/\\d+"
+action = "open-url-windows"
+
+[[link_handlers]]
+id = "github-pr"
+title = "Open PR in herdr-forge"
+platforms = ["linux", "macos"]
+pattern = "^https://[^/\\s]+/[^/\\s]+/[^/\\s]+/pull/\\d+"
+action = "open-url"
+
+[[link_handlers]]
+id = "github-pr-windows"
+title = "Open PR in herdr-forge"
+platforms = ["windows"]
+pattern = "^https://[^/\\s]+/[^/\\s]+/[^/\\s]+/pull/\\d+"
+action = "open-url-windows"

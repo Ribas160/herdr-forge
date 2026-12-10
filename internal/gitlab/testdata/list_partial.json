@@ -1,0 +1,151 @@
+{
+  "ListOpened": {
+    "data": {
+      "list": {
+        "g0": {
+          "count": 3,
+          "nodes": [
+            {
+              "iid": "409",
+              "title": "Add order totals",
+              "webUrl": "https://gitlab.example.com/acme/shop/-/merge_requests/409",
+              "draft": false,
+              "state": "opened",
+              "project": {
+                "fullPath": "acme/shop"
+              },
+              "author": {
+                "username": "carol"
+              },
+              "reviewers": {
+                "nodes": [
+                  null,
+                  {
+                    "username": "bob",
+                    "mergeRequestInteraction": null
+                  }
+                ]
+              },
+              "sourceBranch": "feature/totals",
+              "targetBranch": "master",
+              "updatedAt": "2026-12-09T10:00:00Z",
+              "conflicts": false,
+              "detailedMergeStatus": "MERGEABLE",
+              "headPipeline": {
+                "status": "SUCCESS"
+              },
+              "approvalsLeft": 0,
+              "approvalsRequired": 1,
+              "userNotesCount": 4,
+              "resolvedDiscussionsCount": 2,
+              "resolvableDiscussionsCount": 2,
+              "diffStatsSummary": {
+                "additions": 120,
+                "deletions": 8,
+                "fileCount": 5
+              }
+            },
+            null,
+            {
+              "iid": "408",
+              "title": "Add order totals",
+              "webUrl": "https://gitlab.example.com/acme/shop/-/merge_requests/408",
+              "draft": false,
+              "state": "opened",
+              "project": {
+                "fullPath": "acme/shop"
+              },
+              "author": {
+                "username": "carol"
+              },
+              "reviewers": {
+                "nodes": [
+                  {
+                    "username": "bob",
+                    "mergeRequestInteraction": {
+                      "reviewState": "APPROVED",
+                      "approved": true
+                    }
+                  },
+                  {
+                    "username": "dave",
+                    "mergeRequestInteraction": null
+                  }
+                ]
+              },
+              "sourceBranch": "feature/totals",
+              "targetBranch": "master",
+              "updatedAt": "2026-12-07T10:00:00Z",
+              "conflicts": false,
+              "detailedMergeStatus": "MERGEABLE",
+              "headPipeline": {
+                "status": "SUCCESS"
+              },
+              "approvalsLeft": 0,
+              "approvalsRequired": 1,
+              "userNotesCount": 4,
+              "resolvedDiscussionsCount": 2,
+              "resolvableDiscussionsCount": 2,
+              "diffStatsSummary": {
+                "additions": 120,
+                "deletions": 8,
+                "fileCount": 5
+              }
+            }
+          ]
+        }
+      }
+    },
+    "errors": [
+      "Timeout on MergeRequest.reviewers"
+    ]
+  },
+  "ListMerged": {
+    "data": {
+      "list": {
+        "g0": {
+          "count": 1,
+          "nodes": [
+            {
+              "iid": "401",
+              "title": "Fix rounding",
+              "webUrl": "https://gitlab.example.com/acme/shop/-/merge_requests/401",
+              "draft": false,
+              "state": "merged",
+              "project": {
+                "fullPath": "acme/shop"
+              },
+              "author": {
+                "username": "carol"
+              },
+              "reviewers": {
+                "nodes": []
+              },
+              "sourceBranch": "fix/rounding",
+              "targetBranch": "master",
+              "updatedAt": "2026-12-08T09:00:00Z",
+              "conflicts": false,
+              "detailedMergeStatus": "NOT_OPEN",
+              "headPipeline": {
+                "status": "SUCCESS"
+              },
+              "approvalsLeft": 0,
+              "approvalsRequired": 1,
+              "userNotesCount": 1,
+              "resolvedDiscussionsCount": 0,
+              "resolvableDiscussionsCount": 0,
+              "diffStatsSummary": {
+                "additions": 2,
+                "deletions": 2,
+                "fileCount": 1
+              }
+            }
+          ]
+        }
+      }
+    },
+    "errors": [
+      "Timeout on MergeRequest.headPipeline"
+    ]
+  }
+}

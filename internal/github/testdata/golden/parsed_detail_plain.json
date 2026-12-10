@@ -1,0 +1,124 @@
+{
+  "Ref": {
+    "Repo": "acme/shop",
+    "Number": 102
+  },
+  "Title": "Fix cart rounding",
+  "URL": "https://github.com/acme/shop/pull/102",
+  "State": "draft",
+  "Author": {
+    "Username": "erin",
+    "Name": ""
+  },
+  "Reviewers": [
+    {
+      "Username": "carol",
+      "Name": "",
+      "State": "reviewed",
+      "Approved": false
+    },
+    {
+      "Username": "alice",
+      "Name": "",
+      "State": "pending",
+      "Approved": false
+    }
+  ],
+  "SourceBranch": "feature/topic-2",
+  "TargetBranch": "master",
+  "UpdatedAt": "2026-11-28T13:23:36Z",
+  "HasConflicts": true,
+  "Merge": "draft",
+  "PipelineStatus": "none",
+  "ApprovalsGiven": 0,
+  "ApprovalsRequired": 0,
+  "Comments": 4,
+  "ThreadsResolved": 0,
+  "ThreadsResolvable": 2,
+  "Additions": 143,
+  "Deletions": 44,
+  "Files": 4,
+  "Assignees": null,
+  "CreatedAt": "2026-07-27T05:19:21Z",
+  "Description": "Made-up text 15: please check the `totals` helper.\n\n- item one\n- item two",
+  "Labels": null,
+  "Diverged": false,
+  "NeedsRebase": false,
+  "Commits": 1,
+  "Threads": [
+    {
+      "Resolved": false,
+      "Resolvable": false,
+      "File": "",
+      "Line": 0,
+      "URL": "https://github.com/acme/shop/pull/102#issuecomment-9038",
+      "Notes": [
+        {
+          "Author": {
+            "Username": "dave",
+            "Name": ""
+          },
+          "Body": "Made-up text 16: please check the `totals` helper.\n\n- item one\n- item two",
+          "CreatedAt": "2026-08-21T05:51:52Z",
+          "System": false
+        }
+      ]
+    },
+    {
+      "Resolved": false,
+      "Resolvable": true,
+      "File": "src/module_2/file_3.go",
+      "Line": 5377,
+      "URL": "https://github.com/acme/shop/pull/102#discussion_r9036",
+      "Notes": [
+        {
+          "Author": {
+            "Username": "carol",
+            "Name": ""
+          },
+          "Body": "Made-up text 13: please check the `totals` helper.\n\n- item one\n- item two",
+          "CreatedAt": "2026-09-25T14:05:11Z",
+          "System": false
+        }
+      ]
+    },
+    {
+      "Resolved": false,
+      "Resolvable": true,
+      "File": "src/module_0/file_4.go",
+      "Line": 12,
+      "URL": "https://github.com/acme/shop/pull/102#discussion_r9037",
+      "Notes": [
+        {
+          "Author": {
+            "Username": "carol",
+            "Name": ""
+          },
+          "Body": "Made-up text 14: please check the `totals` helper.\n\n- item one\n- item two",
+          "CreatedAt": "2026-09-25T14:27:55Z",
+          "System": false
+        }
+      ]
+    },
+    {
+      "Resolved": false,
+      "Resolvable": false,
+      "File": "",
+      "Line": 0,
+      "URL": "https://github.com/acme/shop/pull/102#pullrequestreview-9039",
+      "Notes": [
+        {
+          "Author": {
+            "Username": "carol",
+            "Name": ""
+          },
+          "Body": "Made-up text 17: please check the `totals` helper.\n\n- item one\n- item two",
+          "CreatedAt": "2026-09-25T14:29:40Z",
+          "System": false
+        }
+      ]
+    }
+  ],
+  "ThreadsTruncated": false,
+  "Pipeline": null
+}

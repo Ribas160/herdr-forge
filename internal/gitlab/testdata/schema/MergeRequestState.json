@@ -1,0 +1,31 @@
+{
+  "name": "MergeRequestState",
+  "kind": "ENUM",
+  "enumValues": [
+    {
+      "name": "merged",
+      "description": "Merge request has been merged.",
+      "deprecated": false
+    },
+    {
+      "name": "opened",
+      "description": "Opened merge request.",
+      "deprecated": false
+    },
+    {
+      "name": "closed",
+      "description": "In closed state.",
+      "deprecated": false
+    },
+    {
+      "name": "locked",
+      "description": "Discussion has been locked.",
+      "deprecated": false
+    },
+    {
+      "name": "all",
+      "description": "All available.",
+      "deprecated": false
+    }
+  ]
+}

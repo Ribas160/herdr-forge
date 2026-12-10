@@ -1,0 +1,98 @@
+{
+  "Ref": {
+    "Repo": "acme/tools/cli",
+    "Number": 109
+  },
+  "Title": "Scrubbed merge request title 8",
+  "URL": "https://gitlab.example.com/acme/tools/cli/-/merge_requests/109",
+  "State": "merged",
+  "Author": {
+    "Username": "alice",
+    "Name": ""
+  },
+  "Reviewers": null,
+  "SourceBranch": "feature/change-6",
+  "TargetBranch": "master",
+  "UpdatedAt": "2026-12-09T13:48:13Z",
+  "HasConflicts": false,
+  "Merge": "merged",
+  "PipelineStatus": "none",
+  "ApprovalsGiven": 0,
+  "ApprovalsRequired": 0,
+  "Comments": 0,
+  "ThreadsResolved": 0,
+  "ThreadsResolvable": 0,
+  "Additions": 155,
+  "Deletions": 0,
+  "Files": 3,
+  "Assignees": [
+    {
+      "Username": "alice",
+      "Name": ""
+    }
+  ],
+  "CreatedAt": "2026-12-09T13:44:46Z",
+  "Description": "## Summary\n\nScrubbed description 2.\n\n- first change\n- second change\n",
+  "Labels": null,
+  "Diverged": true,
+  "NeedsRebase": false,
+  "Commits": 7,
+  "Threads": [
+    {
+      "Resolved": false,
+      "Resolvable": false,
+      "File": "",
+      "Line": 0,
+      "URL": "https://gitlab.example.com/acme/tools/cli/-/merge_requests/109#note_1014",
+      "Notes": [
+        {
+          "Author": {
+            "Username": "alice",
+            "Name": ""
+          },
+          "Body": "system note 1",
+          "CreatedAt": "2026-12-09T13:44:46Z",
+          "System": true
+        }
+      ]
+    },
+    {
+      "Resolved": false,
+      "Resolvable": false,
+      "File": "",
+      "Line": 0,
+      "URL": "https://gitlab.example.com/acme/tools/cli/-/merge_requests/109#note_1015",
+      "Notes": [
+        {
+          "Author": {
+            "Username": "alice",
+            "Name": ""
+          },
+          "Body": "system note 8",
+          "CreatedAt": "2026-12-09T13:47:45Z",
+          "System": true
+        }
+      ]
+    },
+    {
+      "Resolved": false,
+      "Resolvable": false,
+      "File": "",
+      "Line": 0,
+      "URL": "https://gitlab.example.com/acme/tools/cli/-/merge_requests/109#note_1016",
+      "Notes": [
+        {
+          "Author": {
+            "Username": "alice",
+            "Name": ""
+          },
+          "Body": "system note 9",
+          "CreatedAt": "2026-12-09T13:48:16Z",
+          "System": true
+        }
+      ]
+    }
+  ],
+  "ThreadsTruncated": false,
+  "Pipeline": null
+}

@@ -1,0 +1,55 @@
+{
+  "name": "UserMergeRequestInteraction",
+  "kind": "OBJECT",
+  "fields": [
+    {
+      "name": "applicableApprovalRules",
+      "type": "[ApprovalRule!]",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "approved",
+      "type": "Boolean!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "approvedAt",
+      "type": "Time",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "canMerge",
+      "type": "Boolean!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "canUpdate",
+      "type": "Boolean!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "reviewState",
+      "type": "MergeRequestReviewState",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "reviewed",
+      "type": "Boolean!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "updatedAt",
+      "type": "Time",
+      "args": [],
+      "deprecated": false
+    }
+  ],
+  "interfaces": []
+}

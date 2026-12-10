@@ -1,0 +1,326 @@
+{
+  "name": "PullRequestReview",
+  "kind": "OBJECT",
+  "fields": [
+    {
+      "name": "author",
+      "type": "Actor",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "authorAssociation",
+      "type": "CommentAuthorAssociation!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "authorCanPushToRepository",
+      "type": "Boolean!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "body",
+      "type": "String!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "bodyHTML",
+      "type": "HTML!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "bodyText",
+      "type": "String!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "comments",
+      "type": "PullRequestReviewCommentConnection!",
+      "args": [
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "commit",
+      "type": "Commit",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "copilotCodeReviewEffort",
+      "type": "CopilotCodeReviewEffort",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "createdAt",
+      "type": "DateTime!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "createdViaEmail",
+      "type": "Boolean!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "databaseId",
+      "type": "Int",
+      "args": [],
+      "deprecated": true
+    },
+    {
+      "name": "editor",
+      "type": "Actor",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "fullDatabaseId",
+      "type": "BigInt",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "id",
+      "type": "ID!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "includesCreatedEdit",
+      "type": "Boolean!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "isCopilotCodeReview",
+      "type": "Boolean!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "isMinimized",
+      "type": "Boolean!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "lastEditedAt",
+      "type": "DateTime",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "minimizedReason",
+      "type": "String",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "onBehalfOf",
+      "type": "TeamConnection!",
+      "args": [
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "publishedAt",
+      "type": "DateTime",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "pullRequest",
+      "type": "PullRequest!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "reactionGroups",
+      "type": "[ReactionGroup!]",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "reactions",
+      "type": "ReactionConnection!",
+      "args": [
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        },
+        {
+          "name": "content",
+          "type": "ReactionContent"
+        },
+        {
+          "name": "orderBy",
+          "type": "ReactionOrder"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "repository",
+      "type": "Repository!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "resourcePath",
+      "type": "URI!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "state",
+      "type": "PullRequestReviewState!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "submittedAt",
+      "type": "DateTime",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "updatedAt",
+      "type": "DateTime!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "url",
+      "type": "URI!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "userContentEdits",
+      "type": "UserContentEditConnection",
+      "args": [
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "viewerCanDelete",
+      "type": "Boolean!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "viewerCanMinimize",
+      "type": "Boolean!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "viewerCanReact",
+      "type": "Boolean!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "viewerCanUnminimize",
+      "type": "Boolean!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "viewerCanUpdate",
+      "type": "Boolean!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "viewerCannotUpdateReasons",
+      "type": "[CommentCannotUpdateReason!]!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "viewerDidAuthor",
+      "type": "Boolean!",
+      "args": [],
+      "deprecated": false
+    }
+  ],
+  "interfaces": [
+    "Comment",
+    "Deletable",
+    "Minimizable",
+    "Node",
+    "Reactable",
+    "RepositoryNode",
+    "Updatable",
+    "UpdatableComment"
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "name": "StatusContext",
+  "kind": "OBJECT",
+  "fields": [
+    {
+      "name": "avatarUrl",
+      "type": "URI",
+      "args": [
+        {
+          "name": "size",
+          "type": "Int"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "commit",
+      "type": "Commit",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "context",
+      "type": "String!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "createdAt",
+      "type": "DateTime!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "creator",
+      "type": "Actor",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "description",
+      "type": "String",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "id",
+      "type": "ID!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "isRequired",
+      "type": "Boolean!",
+      "args": [
+        {
+          "name": "pullRequestId",
+          "type": "ID"
+        },
+        {
+          "name": "pullRequestNumber",
+          "type": "Int"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "state",
+      "type": "StatusState!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "targetUrl",
+      "type": "URI",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "updatedAt",
+      "type": "DateTime!",
+      "args": [],
+      "deprecated": false
+    }
+  ],
+  "interfaces": [
+    "Node",
+    "RequirableByPullRequest"
+  ]
+}

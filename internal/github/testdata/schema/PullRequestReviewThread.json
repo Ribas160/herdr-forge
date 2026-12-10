@@ -1,0 +1,150 @@
+{
+  "name": "PullRequestReviewThread",
+  "kind": "OBJECT",
+  "fields": [
+    {
+      "name": "comments",
+      "type": "PullRequestReviewCommentConnection!",
+      "args": [
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        },
+        {
+          "name": "skip",
+          "type": "Int"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "diffSide",
+      "type": "DiffSide!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "id",
+      "type": "ID!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "isCollapsed",
+      "type": "Boolean!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "isOutdated",
+      "type": "Boolean!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "isResolved",
+      "type": "Boolean!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "line",
+      "type": "Int",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "originalLine",
+      "type": "Int",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "originalStartLine",
+      "type": "Int",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "path",
+      "type": "String!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "pullRequest",
+      "type": "PullRequest!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "repository",
+      "type": "Repository!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "resolutionReason",
+      "type": "PullRequestReviewThreadResolutionReason",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "resolvedBy",
+      "type": "User",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "startDiffSide",
+      "type": "DiffSide",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "startLine",
+      "type": "Int",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "subjectType",
+      "type": "PullRequestReviewThreadSubjectType!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "viewerCanReply",
+      "type": "Boolean!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "viewerCanResolve",
+      "type": "Boolean!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "viewerCanUnresolve",
+      "type": "Boolean!",
+      "args": [],
+      "deprecated": false
+    }
+  ],
+  "interfaces": [
+    "Node"
+  ]
+}

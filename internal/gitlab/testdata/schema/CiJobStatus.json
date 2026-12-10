@@ -1,0 +1,71 @@
+{
+  "name": "CiJobStatus",
+  "kind": "ENUM",
+  "enumValues": [
+    {
+      "name": "CREATED",
+      "description": "A job that is created.",
+      "deprecated": false
+    },
+    {
+      "name": "WAITING_FOR_RESOURCE",
+      "description": "A job that is waiting for resource.",
+      "deprecated": false
+    },
+    {
+      "name": "PREPARING",
+      "description": "A job that is preparing.",
+      "deprecated": false
+    },
+    {
+      "name": "WAITING_FOR_CALLBACK",
+      "description": "A job that is waiting for callback.",
+      "deprecated": false
+    },
+    {
+      "name": "PENDING",
+      "description": "A job that is pending.",
+      "deprecated": false
+    },
+    {
+      "name": "RUNNING",
+      "description": "A job that is running.",
+      "deprecated": false
+    },
+    {
+      "name": "SUCCESS",
+      "description": "A job that is success.",
+      "deprecated": false
+    },
+    {
+      "name": "FAILED",
+      "description": "A job that is failed.",
+      "deprecated": false
+    },
+    {
+      "name": "CANCELING",
+      "description": "A job that is canceling.",
+      "deprecated": false
+    },
+    {
+      "name": "CANCELED",
+      "description": "A job that is canceled.",
+      "deprecated": false
+    },
+    {
+      "name": "SKIPPED",
+      "description": "A job that is skipped.",
+      "deprecated": false
+    },
+    {
+      "name": "MANUAL",
+      "description": "A job that is manual.",
+      "deprecated": false
+    },
+    {
+      "name": "SCHEDULED",
+      "description": "A job that is scheduled.",
+      "deprecated": false
+    }
+  ]
+}

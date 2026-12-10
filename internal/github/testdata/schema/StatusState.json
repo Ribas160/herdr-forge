@@ -1,0 +1,31 @@
+{
+  "name": "StatusState",
+  "kind": "ENUM",
+  "enumValues": [
+    {
+      "name": "EXPECTED",
+      "description": "Status is expected.",
+      "deprecated": false
+    },
+    {
+      "name": "ERROR",
+      "description": "Status is errored.",
+      "deprecated": false
+    },
+    {
+      "name": "FAILURE",
+      "description": "Status is failing.",
+      "deprecated": false
+    },
+    {
+      "name": "PENDING",
+      "description": "Status is pending.",
+      "deprecated": false
+    },
+    {
+      "name": "SUCCESS",
+      "description": "Status is successful.",
+      "deprecated": false
+    }
+  ]
+}

@@ -1,0 +1,347 @@
+{
+  "Detail": {
+    "data": {
+      "project": {
+        "mergeRequest": {
+          "iid": "121",
+          "title": "Scrubbed merge request title 20",
+          "webUrl": "https://gitlab.example.com/acme/platform/auth/-/merge_requests/121",
+          "draft": false,
+          "state": "merged",
+          "project": {
+            "fullPath": "acme/platform/auth"
+          },
+          "author": {
+            "username": "alice"
+          },
+          "reviewers": {
+            "nodes": []
+          },
+          "sourceBranch": "feature/change-14",
+          "targetBranch": "staging",
+          "updatedAt": "2026-12-01T09:33:17Z",
+          "conflicts": false,
+          "detailedMergeStatus": "NOT_OPEN",
+          "headPipeline": {
+            "status": "SUCCESS",
+            "id": "gid://gitlab/Ci::Pipeline/3001",
+            "duration": 111,
+            "sha": "8b986b4e84b54fbd26893808562fd5aadcb73458",
+            "createdAt": "2026-12-01T09:28:58Z",
+            "user": {
+              "username": "erin"
+            },
+            "stages": {
+              "nodes": [
+                {
+                  "name": "build",
+                  "status": "success",
+                  "jobs": {
+                    "nodes": [
+                      {
+                        "name": "compile",
+                        "status": "SUCCESS",
+                        "duration": 5,
+                        "webPath": "/acme/platform/auth/-/jobs/5001"
+                      },
+                      {
+                        "name": "unit-tests",
+                        "status": "SUCCESS",
+                        "duration": 110,
+                        "webPath": "/acme/platform/auth/-/jobs/5002"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "name": "test",
+                  "status": "skipped",
+                  "jobs": {
+                    "nodes": [
+                      {
+                        "name": "lint",
+                        "status": "SKIPPED",
+                        "duration": null,
+                        "webPath": "/acme/platform/auth/-/jobs/5003"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          "approvalsLeft": 0,
+          "approvalsRequired": 0,
+          "userNotesCount": 6,
+          "resolvedDiscussionsCount": 5,
+          "resolvableDiscussionsCount": 5,
+          "diffStatsSummary": {
+            "additions": 30561,
+            "deletions": 8680,
+            "fileCount": 436
+          },
+          "createdAt": "2026-08-18T11:58:23Z",
+          "assignees": {
+            "nodes": [
+              {
+                "username": "alice"
+              }
+            ]
+          },
+          "description": "## Summary\n\nScrubbed description 1.\n\n- first change\n- second change\n",
+          "labels": {
+            "nodes": []
+          },
+          "divergedFromTargetBranch": true,
+          "shouldBeRebased": false,
+          "commitCount": 48,
+          "discussions": {
+            "pageInfo": {
+              "hasNextPage": false
+            },
+            "nodes": [
+              {
+                "resolved": false,
+                "resolvable": false,
+                "notes": {
+                  "nodes": [
+                    {
+                      "url": "https://gitlab.example.com/acme/platform/auth/-/merge_requests/121#note_1001",
+                      "author": {
+                        "username": "alice"
+                      },
+                      "body": "system note 1",
+                      "createdAt": "2026-08-18T11:58:24Z",
+                      "system": true,
+                      "position": null
+                    }
+                  ]
+                }
+              },
+              {
+                "resolved": true,
+                "resolvable": true,
+                "notes": {
+                  "nodes": [
+                    {
+                      "url": "https://gitlab.example.com/acme/platform/auth/-/merge_requests/121#note_1002",
+                      "author": {
+                        "username": "alice"
+                      },
+                      "body": "Scrubbed comment 1.",
+                      "createdAt": "2026-08-23T06:08:08Z",
+                      "system": false,
+                      "position": {
+                        "filePath": "src/module_1/file_1.go",
+                        "newLine": 1200,
+                        "oldLine": null
+                      }
+                    },
+                    {
+                      "url": "https://gitlab.example.com/acme/platform/auth/-/merge_requests/121#note_1003",
+                      "author": {
+                        "username": "alice"
+                      },
+                      "body": "system note 2",
+                      "createdAt": "2026-09-03T11:29:25Z",
+                      "system": true,
+                      "position": {
+                        "filePath": "src/module_1/file_1.go",
+                        "newLine": 1200,
+                        "oldLine": null
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "resolved": true,
+                "resolvable": true,
+                "notes": {
+                  "nodes": [
+                    {
+                      "url": "https://gitlab.example.com/acme/platform/auth/-/merge_requests/121#note_1004",
+                      "author": {
+                        "username": "alice"
+                      },
+                      "body": "Scrubbed comment 2.",
+                      "createdAt": "2026-08-23T06:08:08Z",
+                      "system": false,
+                      "position": {
+                        "filePath": "src/module_2/file_2.go",
+                        "newLine": 937,
+                        "oldLine": null
+                      }
+                    },
+                    {
+                      "url": "https://gitlab.example.com/acme/platform/auth/-/merge_requests/121#note_1005",
+                      "author": {
+                        "username": "alice"
+                      },
+                      "body": "system note 3",
+                      "createdAt": "2026-09-03T11:29:26Z",
+                      "system": true,
+                      "position": {
+                        "filePath": "src/module_2/file_2.go",
+                        "newLine": 937,
+                        "oldLine": null
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "resolved": true,
+                "resolvable": true,
+                "notes": {
+                  "nodes": [
+                    {
+                      "url": "https://gitlab.example.com/acme/platform/auth/-/merge_requests/121#note_1006",
+                      "author": {
+                        "username": "alice"
+                      },
+                      "body": "Scrubbed comment 3.",
+                      "createdAt": "2026-08-23T06:08:08Z",
+                      "system": false,
+                      "position": {
+                        "filePath": "src/module_3/file_3.go",
+                        "newLine": null,
+                        "oldLine": null
+                      }
+                    },
+                    {
+                      "url": "https://gitlab.example.com/acme/platform/auth/-/merge_requests/121#note_1007",
+                      "author": {
+                        "username": "alice"
+                      },
+                      "body": "system note 4",
+                      "createdAt": "2026-08-24T12:47:39Z",
+                      "system": true,
+                      "position": {
+                        "filePath": "src/module_3/file_3.go",
+                        "newLine": null,
+                        "oldLine": null
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "resolved": true,
+                "resolvable": true,
+                "notes": {
+                  "nodes": [
+                    {
+                      "url": "https://gitlab.example.com/acme/platform/auth/-/merge_requests/121#note_1008",
+                      "author": {
+                        "username": "alice"
+                      },
+                      "body": "Scrubbed comment 4.",
+                      "createdAt": "2026-08-23T06:08:09Z",
+                      "system": false,
+                      "position": {
+                        "filePath": "src/module_4/file_4.go",
+                        "newLine": null,
+                        "oldLine": null
+                      }
+                    },
+                    {
+                      "url": "https://gitlab.example.com/acme/platform/auth/-/merge_requests/121#note_1009",
+                      "author": {
+                        "username": "alice"
+                      },
+                      "body": "system note 5",
+                      "createdAt": "2026-08-24T12:47:40Z",
+                      "system": true,
+                      "position": {
+                        "filePath": "src/module_4/file_4.go",
+                        "newLine": null,
+                        "oldLine": null
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "resolved": true,
+                "resolvable": true,
+                "notes": {
+                  "nodes": [
+                    {
+                      "url": "https://gitlab.example.com/acme/platform/auth/-/merge_requests/121#note_1010",
+                      "author": {
+                        "username": "alice"
+                      },
+                      "body": "Scrubbed comment 5.",
+                      "createdAt": "2026-08-23T06:08:09Z",
+                      "system": false,
+                      "position": {
+                        "filePath": "src/module_5/file_5.go",
+                        "newLine": 93,
+                        "oldLine": null
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "resolved": false,
+                "resolvable": false,
+                "notes": {
+                  "nodes": [
+                    {
+                      "url": "https://gitlab.example.com/acme/platform/auth/-/merge_requests/121#note_1011",
+                      "author": {
+                        "username": "alice"
+                      },
+                      "body": "system note 6",
+                      "createdAt": "2026-08-23T06:08:09Z",
+                      "system": true,
+                      "position": null
+                    }
+                  ]
+                }
+              },
+              {
+                "resolved": false,
+                "resolvable": false,
+                "notes": {
+                  "nodes": [
+                    {
+                      "url": "https://gitlab.example.com/acme/platform/auth/-/merge_requests/121#note_1012",
+                      "author": {
+                        "username": "alice"
+                      },
+                      "body": "system note 7",
+                      "createdAt": "2026-08-23T07:17:25Z",
+                      "system": true,
+                      "position": null
+                    }
+                  ]
+                }
+              },
+              {
+                "resolved": false,
+                "resolvable": false,
+                "notes": {
+                  "nodes": [
+                    {
+                      "url": "https://gitlab.example.com/acme/platform/auth/-/merge_requests/121#note_1013",
+                      "author": {
+                        "username": "frank"
+                      },
+                      "body": "Scrubbed comment 6.",
+                      "createdAt": "2026-11-19T07:34:30Z",
+                      "system": false,
+                      "position": null
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

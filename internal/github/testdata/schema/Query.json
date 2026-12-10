@@ -1,0 +1,547 @@
+{
+  "name": "Query",
+  "kind": "OBJECT",
+  "fields": [
+    {
+      "name": "_entities",
+      "type": "[_Entity]!",
+      "args": [
+        {
+          "name": "representations",
+          "type": "[_Any!]!"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "codeOfConduct",
+      "type": "CodeOfConduct",
+      "args": [
+        {
+          "name": "key",
+          "type": "String!"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "codesOfConduct",
+      "type": "[CodeOfConduct]",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "enterprise",
+      "type": "Enterprise",
+      "args": [
+        {
+          "name": "slug",
+          "type": "String!"
+        },
+        {
+          "name": "invitationToken",
+          "type": "String"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "enterpriseAdministratorInvitation",
+      "type": "EnterpriseAdministratorInvitation",
+      "args": [
+        {
+          "name": "userLogin",
+          "type": "String!"
+        },
+        {
+          "name": "enterpriseSlug",
+          "type": "String!"
+        },
+        {
+          "name": "role",
+          "type": "EnterpriseAdministratorRole!"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "enterpriseAdministratorInvitationByToken",
+      "type": "EnterpriseAdministratorInvitation",
+      "args": [
+        {
+          "name": "invitationToken",
+          "type": "String!"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "enterpriseMemberInvitation",
+      "type": "EnterpriseMemberInvitation",
+      "args": [
+        {
+          "name": "userLogin",
+          "type": "String!"
+        },
+        {
+          "name": "enterpriseSlug",
+          "type": "String!"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "enterpriseMemberInvitationByToken",
+      "type": "EnterpriseMemberInvitation",
+      "args": [
+        {
+          "name": "invitationToken",
+          "type": "String!"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "id",
+      "type": "ID!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "license",
+      "type": "License",
+      "args": [
+        {
+          "name": "key",
+          "type": "String!"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "licenses",
+      "type": "[License]!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "marketplaceCategories",
+      "type": "[MarketplaceCategory!]!",
+      "args": [
+        {
+          "name": "includeCategories",
+          "type": "[String!]"
+        },
+        {
+          "name": "excludeEmpty",
+          "type": "Boolean"
+        },
+        {
+          "name": "excludeSubcategories",
+          "type": "Boolean"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "marketplaceCategory",
+      "type": "MarketplaceCategory",
+      "args": [
+        {
+          "name": "slug",
+          "type": "String!"
+        },
+        {
+          "name": "useTopicAliases",
+          "type": "Boolean"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "marketplaceListing",
+      "type": "MarketplaceListing",
+      "args": [
+        {
+          "name": "slug",
+          "type": "String!"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "marketplaceListings",
+      "type": "MarketplaceListingConnection!",
+      "args": [
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        },
+        {
+          "name": "categorySlug",
+          "type": "String"
+        },
+        {
+          "name": "useTopicAliases",
+          "type": "Boolean"
+        },
+        {
+          "name": "viewerCanAdmin",
+          "type": "Boolean"
+        },
+        {
+          "name": "adminId",
+          "type": "ID"
+        },
+        {
+          "name": "organizationId",
+          "type": "ID"
+        },
+        {
+          "name": "allStates",
+          "type": "Boolean"
+        },
+        {
+          "name": "slugs",
+          "type": "[String]"
+        },
+        {
+          "name": "primaryCategoryOnly",
+          "type": "Boolean"
+        },
+        {
+          "name": "withFreeTrialsOnly",
+          "type": "Boolean"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "meta",
+      "type": "GitHubMetadata!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "node",
+      "type": "Node",
+      "args": [
+        {
+          "name": "id",
+          "type": "ID!"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "nodes",
+      "type": "[Node]!",
+      "args": [
+        {
+          "name": "ids",
+          "type": "[ID!]!"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "organization",
+      "type": "Organization",
+      "args": [
+        {
+          "name": "login",
+          "type": "String!"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "rateLimit",
+      "type": "RateLimit",
+      "args": [
+        {
+          "name": "dryRun",
+          "type": "Boolean"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "relay",
+      "type": "Query!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "repository",
+      "type": "Repository",
+      "args": [
+        {
+          "name": "owner",
+          "type": "String!"
+        },
+        {
+          "name": "name",
+          "type": "String!"
+        },
+        {
+          "name": "followRenames",
+          "type": "Boolean"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "repositoryOwner",
+      "type": "RepositoryOwner",
+      "args": [
+        {
+          "name": "login",
+          "type": "String!"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "resource",
+      "type": "UniformResourceLocatable",
+      "args": [
+        {
+          "name": "url",
+          "type": "URI!"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "search",
+      "type": "SearchResultItemConnection!",
+      "args": [
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        },
+        {
+          "name": "query",
+          "type": "String!"
+        },
+        {
+          "name": "type",
+          "type": "SearchType!"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "securityAdvisories",
+      "type": "SecurityAdvisoryConnection!",
+      "args": [
+        {
+          "name": "orderBy",
+          "type": "SecurityAdvisoryOrder"
+        },
+        {
+          "name": "identifier",
+          "type": "SecurityAdvisoryIdentifierFilter"
+        },
+        {
+          "name": "publishedSince",
+          "type": "DateTime"
+        },
+        {
+          "name": "updatedSince",
+          "type": "DateTime"
+        },
+        {
+          "name": "classifications",
+          "type": "[SecurityAdvisoryClassification!]"
+        },
+        {
+          "name": "epssPercentage",
+          "type": "Float"
+        },
+        {
+          "name": "epssPercentile",
+          "type": "Float"
+        },
+        {
+          "name": "severities",
+          "type": "[SecurityAdvisorySeverity!]"
+        },
+        {
+          "name": "isWithdrawn",
+          "type": "Boolean"
+        },
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "securityAdvisory",
+      "type": "SecurityAdvisory",
+      "args": [
+        {
+          "name": "ghsaId",
+          "type": "String!"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "securityVulnerabilities",
+      "type": "SecurityVulnerabilityConnection!",
+      "args": [
+        {
+          "name": "orderBy",
+          "type": "SecurityVulnerabilityOrder"
+        },
+        {
+          "name": "ecosystem",
+          "type": "SecurityAdvisoryEcosystem"
+        },
+        {
+          "name": "package",
+          "type": "String"
+        },
+        {
+          "name": "severities",
+          "type": "[SecurityAdvisorySeverity!]"
+        },
+        {
+          "name": "classifications",
+          "type": "[SecurityAdvisoryClassification!]"
+        },
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "sponsorables",
+      "type": "SponsorableItemConnection!",
+      "args": [
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        },
+        {
+          "name": "orderBy",
+          "type": "SponsorableOrder"
+        },
+        {
+          "name": "onlyDependencies",
+          "type": "Boolean"
+        },
+        {
+          "name": "orgLoginForDependencies",
+          "type": "String"
+        },
+        {
+          "name": "dependencyEcosystem",
+          "type": "SecurityAdvisoryEcosystem"
+        },
+        {
+          "name": "ecosystem",
+          "type": "DependencyGraphEcosystem"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "topic",
+      "type": "Topic",
+      "args": [
+        {
+          "name": "name",
+          "type": "String!"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "user",
+      "type": "User",
+      "args": [
+        {
+          "name": "login",
+          "type": "String!"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "viewer",
+      "type": "User!",
+      "args": [],
+      "deprecated": false
+    }
+  ],
+  "interfaces": [
+    "Node"
+  ]
+}

@@ -1,0 +1,168 @@
+{
+  "ListOpen": {
+    "data": {
+      "list": {
+        "issueCount": 4,
+        "nodes": [
+          {
+            "number": 409,
+            "title": "Add order totals",
+            "url": "https://github.com/acme/shop/pull/409",
+            "isDraft": false,
+            "state": "OPEN",
+            "repository": { "nameWithOwner": "acme/shop" },
+            "author": { "login": "carol" },
+            "reviewRequests": {
+              "nodes": [
+                { "requestedReviewer": { "login": "dave" } },
+                { "requestedReviewer": { "combinedSlug": "acme/core" } },
+                { "requestedReviewer": {} },
+                { "requestedReviewer": null },
+                null
+              ]
+            },
+            "latestReviews": {
+              "nodes": [
+                { "state": "APPROVED", "author": { "login": "bob" } },
+                { "state": "COMMENTED", "author": { "login": "erin" } },
+                { "state": "APPROVED", "author": null },
+                null
+              ]
+            },
+            "headRefName": "feature/totals",
+            "baseRefName": "main",
+            "updatedAt": "2026-12-09T10:00:00Z",
+            "mergeable": "MERGEABLE",
+            "mergeStateStatus": "CLEAN",
+            "reviewDecision": "APPROVED",
+            "statusCheckRollup": { "state": "SUCCESS" },
+            "totalCommentsCount": 4,
+            "reviewThreads": { "totalCount": 3, "nodes": [{ "isResolved": true }, { "isResolved": false }, { "isResolved": true }, null] },
+            "additions": 120,
+            "deletions": 8,
+            "changedFiles": 5
+          },
+          {
+            "number": 17,
+            "title": "Try new index",
+            "url": "https://github.com/acme/billing/pull/17",
+            "isDraft": true,
+            "state": "OPEN",
+            "repository": { "nameWithOwner": "acme/billing" },
+            "author": null,
+            "reviewRequests": null,
+            "latestReviews": null,
+            "headRefName": "spike/index",
+            "baseRefName": "main",
+            "updatedAt": "2026-12-07T08:30:00Z",
+            "mergeable": "UNKNOWN",
+            "mergeStateStatus": "UNKNOWN",
+            "reviewDecision": null,
+            "statusCheckRollup": null,
+            "totalCommentsCount": null,
+            "reviewThreads": { "totalCount": 0, "nodes": [] },
+            "additions": 0,
+            "deletions": 0,
+            "changedFiles": 0
+          },
+          {
+            "number": 52,
+            "title": "Rework pricing rules",
+            "url": "https://github.com/acme/shop/pull/52",
+            "isDraft": false,
+            "state": "OPEN",
+            "repository": { "nameWithOwner": "acme/shop" },
+            "author": { "login": "dave" },
+            "reviewRequests": { "nodes": [{ "requestedReviewer": { "login": "carol" } }] },
+            "latestReviews": { "nodes": [{ "state": "CHANGES_REQUESTED", "author": { "login": "carol" } }] },
+            "headRefName": "feature/pricing",
+            "baseRefName": "main",
+            "updatedAt": "2026-12-05T12:00:00Z",
+            "mergeable": "CONFLICTING",
+            "mergeStateStatus": "DIRTY",
+            "reviewDecision": "CHANGES_REQUESTED",
+            "statusCheckRollup": { "state": "FAILURE" },
+            "totalCommentsCount": 11,
+            "reviewThreads": { "totalCount": 7, "nodes": [{ "isResolved": true }, { "isResolved": true }, { "isResolved": true }, { "isResolved": false }] },
+            "additions": 40,
+            "deletions": 60,
+            "changedFiles": 9
+          },
+          {},
+          null
+        ]
+      }
+    }
+  },
+  "ListMerged": {
+    "data": {
+      "list": {
+        "issueCount": 1,
+        "nodes": [
+          {
+            "number": 401,
+            "title": "Cache product images",
+            "url": "https://github.com/acme/shop/pull/401",
+            "isDraft": false,
+            "state": "MERGED",
+            "repository": { "nameWithOwner": "acme/shop" },
+            "author": { "login": "alice" },
+            "reviewRequests": { "nodes": [] },
+            "latestReviews": { "nodes": [{ "state": "APPROVED", "author": { "login": "bob" } }] },
+            "headRefName": "feature/images",
+            "baseRefName": "main",
+            "updatedAt": "2026-12-08T09:00:00Z",
+            "reviewDecision": "APPROVED",
+            "statusCheckRollup": { "state": "SUCCESS" },
+            "totalCommentsCount": 2,
+            "reviewThreads": { "totalCount": 0, "nodes": [] },
+            "additions": 30,
+            "deletions": 2,
+            "changedFiles": 3
+          }
+        ]
+      }
+    }
+  },
+  "ListClosed": {
+    "data": {
+      "list": {
+        "issueCount": 1,
+        "nodes": [
+          {
+            "number": 12,
+            "title": "Split invoice job",
+            "url": "https://github.com/acme/billing/pull/12",
+            "isDraft": true,
+            "state": "CLOSED",
+            "repository": { "nameWithOwner": "acme/billing" },
+            "author": { "login": "bob" },
+            "reviewRequests": { "nodes": [] },
+            "latestReviews": { "nodes": [] },
+            "headRefName": "feature/invoices",
+            "baseRefName": "main",
+            "updatedAt": "2026-12-06T09:00:00Z",
+            "reviewDecision": "REVIEW_REQUIRED",
+            "statusCheckRollup": { "state": "ERROR" },
+            "totalCommentsCount": 0,
+            "reviewThreads": { "totalCount": 0, "nodes": [] },
+            "additions": 1,
+            "deletions": 1,
+            "changedFiles": 1
+          }
+        ]
+      }
+    }
+  },
+  "TabCounts": {
+    "data": {
+      "c0_g0": { "issueCount": 10 },
+      "c0_g1": { "issueCount": 3 },
+      "c0_g2": { "issueCount": 1 },
+      "c1_g0": { "issueCount": 7 },
+      "c1_g1": { "issueCount": 4 },
+      "c1_g2": { "issueCount": 0 },
+      "c2_g0": null
+    }
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "name": "CiStage",
+  "kind": "OBJECT",
+  "fields": [
+    {
+      "name": "detailedStatus",
+      "type": "DetailedStatus",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "groups",
+      "type": "CiGroupConnection",
+      "args": [
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "id",
+      "type": "ID!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "jobs",
+      "type": "CiJobConnection",
+      "args": [
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "name",
+      "type": "String",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "status",
+      "type": "String",
+      "args": [],
+      "deprecated": false
+    }
+  ],
+  "interfaces": []
+}

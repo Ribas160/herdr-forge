@@ -1,0 +1,5 @@
+query SearchRepos {
+  viewer {
+    repositories(first: 20, isArchived: false, affiliations: [OWNER, COLLABORATOR, ORGANIZATION_MEMBER], ownerAffiliations: [OWNER, COLLABORATOR, ORGANIZATION_MEMBER], orderBy: {field: PUSHED_AT, direction: DESC}) { nodes { nameWithOwner } }
+  }
+}

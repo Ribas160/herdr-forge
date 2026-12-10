@@ -1,0 +1,93 @@
+{
+  "name": "Discussion",
+  "kind": "OBJECT",
+  "fields": [
+    {
+      "name": "createdAt",
+      "type": "Time!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "id",
+      "type": "DiscussionID!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "noteable",
+      "type": "NoteableType",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "notes",
+      "type": "NoteConnection!",
+      "args": [
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "replyId",
+      "type": "DiscussionID!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "resolvable",
+      "type": "Boolean!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "resolved",
+      "type": "Boolean!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "resolvedAt",
+      "type": "Time",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "resolvedBy",
+      "type": "UserCore",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "truncatedDiffLines",
+      "type": "[DiffLine!]",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "userPermissions",
+      "type": "DiscussionPermissions!",
+      "args": [],
+      "deprecated": false
+    }
+  ],
+  "interfaces": [
+    "BaseDiscussionInterface",
+    "ResolvableInterface"
+  ]
+}

@@ -1,0 +1,437 @@
+{
+  "name": "Team",
+  "kind": "OBJECT",
+  "fields": [
+    {
+      "name": "ancestors",
+      "type": "TeamConnection!",
+      "args": [
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "avatarUrl",
+      "type": "URI",
+      "args": [
+        {
+          "name": "size",
+          "type": "Int"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "childTeams",
+      "type": "TeamConnection!",
+      "args": [
+        {
+          "name": "orderBy",
+          "type": "TeamOrder"
+        },
+        {
+          "name": "userLogins",
+          "type": "[String!]"
+        },
+        {
+          "name": "immediateOnly",
+          "type": "Boolean"
+        },
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "combinedSlug",
+      "type": "String!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "createdAt",
+      "type": "DateTime!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "databaseId",
+      "type": "Int",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "description",
+      "type": "String",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "editTeamResourcePath",
+      "type": "URI!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "editTeamUrl",
+      "type": "URI!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "id",
+      "type": "ID!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "invitations",
+      "type": "OrganizationInvitationConnection",
+      "args": [
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "memberStatuses",
+      "type": "UserStatusConnection!",
+      "args": [
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        },
+        {
+          "name": "orderBy",
+          "type": "UserStatusOrder"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "members",
+      "type": "TeamMemberConnection!",
+      "args": [
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        },
+        {
+          "name": "query",
+          "type": "String"
+        },
+        {
+          "name": "membership",
+          "type": "TeamMembershipType"
+        },
+        {
+          "name": "role",
+          "type": "TeamMemberRole"
+        },
+        {
+          "name": "orderBy",
+          "type": "TeamMemberOrder"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "membersResourcePath",
+      "type": "URI!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "membersUrl",
+      "type": "URI!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "name",
+      "type": "String!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "newTeamResourcePath",
+      "type": "URI!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "newTeamUrl",
+      "type": "URI!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "notificationSetting",
+      "type": "TeamNotificationSetting!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "organization",
+      "type": "Organization!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "parentTeam",
+      "type": "Team",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "privacy",
+      "type": "TeamPrivacy!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "projectV2",
+      "type": "ProjectV2",
+      "args": [
+        {
+          "name": "number",
+          "type": "Int!"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "projectsV2",
+      "type": "ProjectV2Connection!",
+      "args": [
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        },
+        {
+          "name": "orderBy",
+          "type": "ProjectV2Order"
+        },
+        {
+          "name": "filterBy",
+          "type": "ProjectV2Filters"
+        },
+        {
+          "name": "query",
+          "type": "String"
+        },
+        {
+          "name": "minPermissionLevel",
+          "type": "ProjectV2PermissionLevel"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "repositories",
+      "type": "TeamRepositoryConnection!",
+      "args": [
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        },
+        {
+          "name": "query",
+          "type": "String"
+        },
+        {
+          "name": "orderBy",
+          "type": "TeamRepositoryOrder"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "repositoriesResourcePath",
+      "type": "URI!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "repositoriesUrl",
+      "type": "URI!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "resourcePath",
+      "type": "URI!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "reviewRequestDelegationAlgorithm",
+      "type": "TeamReviewAssignmentAlgorithm",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "reviewRequestDelegationEnabled",
+      "type": "Boolean!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "reviewRequestDelegationMemberCount",
+      "type": "Int",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "reviewRequestDelegationNotifyTeam",
+      "type": "Boolean!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "slug",
+      "type": "String!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "teamsResourcePath",
+      "type": "URI!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "teamsUrl",
+      "type": "URI!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "updatedAt",
+      "type": "DateTime!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "url",
+      "type": "URI!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "viewerCanAdminister",
+      "type": "Boolean!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "viewerCanSubscribe",
+      "type": "Boolean!",
+      "args": [],
+      "deprecated": true
+    },
+    {
+      "name": "viewerSubscription",
+      "type": "SubscriptionState",
+      "args": [],
+      "deprecated": true
+    }
+  ],
+  "interfaces": [
+    "MemberStatusable",
+    "Node",
+    "Subscribable",
+    "TeamReviewRequestable"
+  ]
+}

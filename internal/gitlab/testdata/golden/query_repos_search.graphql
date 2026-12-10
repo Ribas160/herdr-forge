@@ -1,0 +1,3 @@
+query SearchRepos($search: String!) {
+  projects(membership: true, search: $search, searchNamespaces: true, first: 20) { nodes { fullPath } }
+}

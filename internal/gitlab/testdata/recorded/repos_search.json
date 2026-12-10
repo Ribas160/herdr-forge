@@ -1,0 +1,70 @@
+{
+  "SearchRepos": {
+    "data": {
+      "projects": {
+        "nodes": [
+          {
+            "fullPath": "acme/group/repo-21"
+          },
+          {
+            "fullPath": "acme/platform/services/orders"
+          },
+          {
+            "fullPath": "acme/group/repo-12"
+          },
+          {
+            "fullPath": "acme/group/subgroup/repo-5"
+          },
+          {
+            "fullPath": "acme/group/repo-22"
+          },
+          {
+            "fullPath": "acme/group/subgroup/repo-6"
+          },
+          {
+            "fullPath": "acme/group/repo-23"
+          },
+          {
+            "fullPath": "acme/group/repo-24"
+          },
+          {
+            "fullPath": "acme/group/repo-25"
+          },
+          {
+            "fullPath": "acme/group/repo-26"
+          },
+          {
+            "fullPath": "acme/group/repo-27"
+          },
+          {
+            "fullPath": "acme/group/repo-28"
+          },
+          {
+            "fullPath": "acme/group/repo-29"
+          },
+          {
+            "fullPath": "acme/group/repo-30"
+          },
+          {
+            "fullPath": "acme/group/repo-31"
+          },
+          {
+            "fullPath": "acme/group/repo-6"
+          },
+          {
+            "fullPath": "acme/group/repo-32"
+          },
+          {
+            "fullPath": "acme/inventory"
+          },
+          {
+            "fullPath": "acme/group/repo-33"
+          },
+          {
+            "fullPath": "acme/group/repo-34"
+          }
+        ]
+      }
+    }
+  }
+}

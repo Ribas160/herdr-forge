@@ -1,0 +1,424 @@
+{
+  "name": "CiJob",
+  "kind": "OBJECT",
+  "fields": [
+    {
+      "name": "active",
+      "type": "Boolean!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "allowFailure",
+      "type": "Boolean!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "artifacts",
+      "type": "CiJobArtifactConnection",
+      "args": [
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "browseArtifactsPath",
+      "type": "String",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "canPlayJob",
+      "type": "Boolean!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "cancelable",
+      "type": "Boolean!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "commitPath",
+      "type": "String",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "coverage",
+      "type": "Float",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "createdAt",
+      "type": "Time!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "createdByTag",
+      "type": "Boolean!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "detailedStatus",
+      "type": "DetailedStatus",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "downstreamPipeline",
+      "type": "Pipeline",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "duration",
+      "type": "Int",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "erasedAt",
+      "type": "Time",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "exitCode",
+      "type": "Int",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "expandedEnvironmentName",
+      "type": "String",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "failureMessage",
+      "type": "String",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "finishedAt",
+      "type": "Time",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "id",
+      "type": "JobID",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "inputs",
+      "type": "[CiInputsField!]",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "inputsSpec",
+      "type": "[CiInputsSpec!]",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "kind",
+      "type": "CiJobKind!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "manualJob",
+      "type": "Boolean",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "manualVariables",
+      "type": "CiManualVariableConnection",
+      "args": [
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "name",
+      "type": "String",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "needs",
+      "type": "CiBuildNeedConnection",
+      "args": [
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "pipeline",
+      "type": "PipelineInterface",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "playPath",
+      "type": "String",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "playable",
+      "type": "Boolean!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "previousStageJobs",
+      "type": "CiJobConnection",
+      "args": [
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": true
+    },
+    {
+      "name": "previousStageJobsOrNeeds",
+      "type": "JobNeedUnionConnection",
+      "args": [
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": true
+    },
+    {
+      "name": "project",
+      "type": "Project",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "queuedAt",
+      "type": "Time",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "queuedDuration",
+      "type": "Duration",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "refName",
+      "type": "String",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "refPath",
+      "type": "String",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "retried",
+      "type": "Boolean",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "retryPath",
+      "type": "String",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "retryable",
+      "type": "Boolean!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "runner",
+      "type": "CiRunner",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "runnerManager",
+      "type": "CiRunnerManager",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "scheduled",
+      "type": "Boolean!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "scheduledAt",
+      "type": "Time",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "schedulingType",
+      "type": "String",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "shortSha",
+      "type": "String!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "source",
+      "type": "String",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "stage",
+      "type": "CiStage",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "startedAt",
+      "type": "Time",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "status",
+      "type": "CiJobStatus",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "stuck",
+      "type": "Boolean!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "tags",
+      "type": "[String!]",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "trace",
+      "type": "CiJobTrace",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "triggered",
+      "type": "Boolean",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "userPermissions",
+      "type": "JobPermissions!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "webPath",
+      "type": "String",
+      "args": [],
+      "deprecated": false
+    }
+  ],
+  "interfaces": [
+    "CiJobInterface"
+  ]
+}

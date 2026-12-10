@@ -1,0 +1,41 @@
+{
+  "name": "SearchType",
+  "kind": "ENUM",
+  "enumValues": [
+    {
+      "name": "ISSUE",
+      "description": "Returns results matching issues in repositories.",
+      "deprecated": false
+    },
+    {
+      "name": "ISSUE_ADVANCED",
+      "description": "Returns results matching issues in repositories.",
+      "deprecated": false
+    },
+    {
+      "name": "ISSUE_SEMANTIC",
+      "description": "Returns results matching issues using semantic search.",
+      "deprecated": false
+    },
+    {
+      "name": "ISSUE_HYBRID",
+      "description": "Returns results matching issues using hybrid (lexical + semantic) search.",
+      "deprecated": false
+    },
+    {
+      "name": "REPOSITORY",
+      "description": "Returns results matching repositories.",
+      "deprecated": false
+    },
+    {
+      "name": "USER",
+      "description": "Returns results matching users and organizations on GitHub.",
+      "deprecated": false
+    },
+    {
+      "name": "DISCUSSION",
+      "description": "Returns matching discussions in repositories.",
+      "deprecated": false
+    }
+  ]
+}

@@ -1,0 +1,161 @@
+{
+  "Detail": {
+    "data": {
+      "project": {
+        "mergeRequest": {
+          "iid": "409",
+          "title": "fix: recalculate order totals after coupon removal",
+          "webUrl": "https://gitlab.example.com/acme/shop/-/merge_requests/409",
+          "draft": false,
+          "state": "opened",
+          "project": { "fullPath": "acme/shop" },
+          "author": { "username": "carol" },
+          "reviewers": {
+            "nodes": [
+              { "username": "bob", "mergeRequestInteraction": { "reviewState": "UNREVIEWED", "approved": false } }
+            ]
+          },
+          "sourceBranch": "fix/coupon-totals",
+          "targetBranch": "master",
+          "updatedAt": "2026-12-09T10:00:00Z",
+          "conflicts": true,
+          "detailedMergeStatus": "CONFLICT",
+          "headPipeline": {
+            "id": "gid://gitlab/Ci::Pipeline/18342",
+            "status": "FAILED",
+            "duration": 401,
+            "sha": "3f2a1c9e0b7d4a6f8c1e2d3b4a5f6e7d8c9b0a1f",
+            "createdAt": "2026-12-09T09:00:00Z",
+            "user": { "username": "carol" },
+            "stages": {
+              "nodes": [
+                {
+                  "name": "build",
+                  "status": "success",
+                  "jobs": {
+                    "nodes": [
+                      { "name": "composer-install", "status": "SUCCESS", "duration": 48, "webPath": "/acme/shop/-/jobs/1001" },
+                      null
+                    ]
+                  }
+                },
+                {
+                  "name": "test",
+                  "status": "failed",
+                  "jobs": {
+                    "nodes": [
+                      { "name": "phpunit", "status": "FAILED", "duration": 190, "webPath": "/acme/shop/-/jobs/1002" },
+                      { "name": "phpstan", "status": "SUCCESS", "duration": 65, "webPath": "/acme/shop/-/jobs/1003" }
+                    ]
+                  }
+                },
+                {
+                  "name": "deploy",
+                  "status": "skipped",
+                  "jobs": {
+                    "nodes": [
+                      { "name": "deploy-staging", "status": "SKIPPED", "duration": null, "webPath": null }
+                    ]
+                  }
+                },
+                null
+              ]
+            }
+          },
+          "approvalsLeft": 1,
+          "approvalsRequired": 1,
+          "userNotesCount": 3,
+          "resolvedDiscussionsCount": 1,
+          "resolvableDiscussionsCount": 3,
+          "diffStatsSummary": { "additions": 92, "deletions": 18, "fileCount": 4 },
+          "createdAt": "2026-12-08T10:00:00Z",
+          "assignees": { "nodes": [ { "username": "carol" }, null, { "username": "dave" } ] },
+          "description": "## Why\n\nTotals were stale.",
+          "labels": { "nodes": [ { "title": "bug" }, { "title": "orders" } ] },
+          "divergedFromTargetBranch": true,
+          "shouldBeRebased": true,
+          "commitCount": 5,
+          "discussions": {
+            "pageInfo": { "hasNextPage": false },
+            "nodes": [
+              {
+                "resolved": false,
+                "resolvable": true,
+                "notes": {
+                  "nodes": [
+                    {
+                      "url": "https://gitlab.example.com/acme/shop/-/merge_requests/409#note_501",
+                      "author": { "username": "bob" },
+                      "body": "This runs inside the transaction.",
+                      "createdAt": "2026-12-09T08:00:00Z",
+                      "system": false,
+                      "position": { "filePath": "src/Service/CouponService.php", "newLine": 88, "oldLine": 85 }
+                    },
+                    {
+                      "url": "https://gitlab.example.com/acme/shop/-/merge_requests/409#note_502",
+                      "author": { "username": "carol" },
+                      "body": "Good catch, moving it after commit.",
+                      "createdAt": "2026-12-09T08:30:00Z",
+                      "system": false,
+                      "position": { "filePath": "src/Service/CouponService.php", "newLine": 88, "oldLine": 85 }
+                    }
+                  ]
+                }
+              },
+              {
+                "resolved": true,
+                "resolvable": true,
+                "notes": {
+                  "nodes": [
+                    {
+                      "url": "https://gitlab.example.com/acme/shop/-/merge_requests/409#note_503",
+                      "author": null,
+                      "body": "Please add a changelog entry.",
+                      "createdAt": "2026-12-09T08:40:00Z",
+                      "system": false,
+                      "position": null
+                    }
+                  ]
+                }
+              },
+              {
+                "resolved": false,
+                "resolvable": true,
+                "notes": {
+                  "nodes": [
+                    {
+                      "url": "https://gitlab.example.com/acme/shop/-/merge_requests/409#note_504",
+                      "author": { "username": "dave" },
+                      "body": "Why was this removed?",
+                      "createdAt": "2026-12-09T08:50:00Z",
+                      "system": false,
+                      "position": { "filePath": "src/Order.php", "newLine": null, "oldLine": 12 }
+                    }
+                  ]
+                }
+              },
+              {
+                "resolved": false,
+                "resolvable": false,
+                "notes": {
+                  "nodes": [
+                    {
+                      "url": "https://gitlab.example.com/acme/shop/-/merge_requests/409#note_505",
+                      "author": { "username": "carol" },
+                      "body": "added 1 commit",
+                      "createdAt": "2026-12-09T09:00:00Z",
+                      "system": true,
+                      "position": null
+                    }
+                  ]
+                }
+              },
+              { "resolved": false, "resolvable": false, "notes": { "nodes": [] } },
+              null
+            ]
+          }
+        }
+      }
+    }
+  }
+}

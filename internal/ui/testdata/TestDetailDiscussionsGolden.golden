@@ -1,0 +1,40 @@
+[38;2;166;227;161m● open[m  [1;38;2;205;214;244m!409[m  [1;38;2;205;214;244mfix: refresh cart totals after promo code removal (SHOP-877)[m                                                    [38;2;147;153;178mupdated 1d ago[m
+[38;2;166;173;200macme/cart[m[38;2;147;153;178m · fix/SHOP-877-promo-totals → master[m[38;2;147;153;178m · by @alice[m[38;2;147;153;178m · opened 2d ago[m                                                                  
+[38;2;147;153;178massignee [m[38;2;205;214;244m@alice[m[38;2;147;153;178m · [m[38;2;147;153;178mreviewer [m[38;2;205;214;244m@bob pending[m[38;2;147;153;178m · [m[38;2;147;153;178mlabels [m[38;2;148;226;213mbug cart[m                                                                                   
+[38;2;166;173;200m 1 Overview[m[38;2;166;173;200m [m [1;38;2;137;180;250;48;2;49;50;68m 2 Discussions[m[38;2;249;226;175;48;2;49;50;68m 4 open[m[1;38;2;137;180;250;48;2;49;50;68m [m [38;2;166;173;200m 3 Pipeline[m[38;2;243;139;168m ✗ failed[m[38;2;166;173;200m [m
+[38;2;69;71;90m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[m
+[38;2;147;153;178m7 threads[m[38;2;147;153;178m · [m[38;2;249;226;175m4 open[m[38;2;147;153;178m · [m[38;2;147;153;178m3 resolved[m[38;2;147;153;178m · [m[38;2;147;153;178m4 system notes hidden (S shows them)[m                                                                      
+                                                                                                                                            
+[48;2;49;50;68m [m[38;2;249;226;175;48;2;49;50;68m○ open[m[38;2;205;214;244;48;2;49;50;68m · [m[38;2;137;180;250;48;2;49;50;68msrc/Cart/PromoCodeService.php:88[m[48;2;49;50;68m                                                                                                  [m
+[48;2;49;50;68m [m[38;2;147;153;178;48;2;49;50;68m@bob · 1d ago[m[48;2;49;50;68m                                                                                                                              [m
+[48;2;49;50;68m [m[38;2;205;214;244;48;2;49;50;68mThis runs inside the transaction. If recalculate() throws, the promo code is removed but the totals are not. Can we move it after commit?[m[48;2;49;50;68m  [m
+[48;2;49;50;68m     [m[38;2;147;153;178;48;2;49;50;68m↳ @alice · 1d ago[m[48;2;49;50;68m                                                                                                                      [m
+[48;2;49;50;68m     [m[38;2;205;214;244;48;2;49;50;68mGood catch, moving it after commit.[m[48;2;49;50;68m                                                                                                    [m
+                                                                                                                                            
+ [38;2;249;226;175m○ open[m[38;2;205;214;244m · [m[38;2;137;180;250msrc/Http/CartController.php:142[m                                                                                                   
+ [38;2;147;153;178m@bob · 1d ago[m                                                                                                                              
+ [38;2;205;214;244mShould this return 409 instead of 400 when the promo code is already gone?[m                                                                 
+                                                                                                                                            
+ [38;2;166;227;161m✓ resolved[m[38;2;205;214;244m · [m[38;2;205;214;244mgeneral[m                                                                                                                       
+ [38;2;147;153;178m@bob · 2d ago[m                                                                                                                              
+ [38;2;205;214;244mCan we add a test for removing one of several promo codes?[m                                                                                 
+     [38;2;147;153;178m↳ @alice · 2d ago[m                                                                                                                      
+     [38;2;205;214;244mAdded in [m[38;2;250;179;135m3f2a1c9[m[38;2;205;214;244m.[m                                                                                                                      
+                                                                                                                                            
+ [38;2;249;226;175m○ open[m[38;2;205;214;244m · [m[38;2;137;180;250mtests/Cart/PromoCodeServiceTest.php[m                                                                                               
+ [38;2;147;153;178m@bob · 1d ago[m                                                                                                                              
+ [38;2;205;214;244mA data provider would keep these cases short.[m                                                                                              
+                                                                                                                                            
+ [38;2;166;227;161m✓ resolved[m[38;2;205;214;244m · [m[38;2;137;180;250msrc/Cart/Totals.php:31[m                                                                                                        
+ [38;2;147;153;178m@bob · 2d ago[m                                                                                                                              
+ [38;2;205;214;244mRounding should happen once, at the end.[m                                                                                                   
+     [38;2;147;153;178m↳ @alice · 2d ago[m                                                                                                                      
+     [38;2;205;214;244mDone.[m                                                                                                                                  
+                                                                                                                                            
+ [38;2;249;226;175m○ open[m[38;2;205;214;244m · [m[38;2;205;214;244mgeneral[m                                                                                                                           
+ [38;2;147;153;178m@bob · 1d ago[m                                                                                                                              
+ [38;2;205;214;244mPlease add the ticket to the changelog.[m                                                                                                    
+                                                                                                                                            
+ [38;2;147;153;178m↓ 1 more thread[m                                                                                                                            
+                                                                                                                                            
+[38;2;137;180;250m1-3[m [38;2;147;153;178msection[m[38;2;147;153;178m · [m[38;2;137;180;250m↑↓[m [38;2;147;153;178mthread[m[38;2;147;153;178m · [m[38;2;137;180;250menter[m [38;2;147;153;178mthread in browser[m[38;2;147;153;178m · [m[38;2;137;180;250mS[m [38;2;147;153;178msystem notes[m[38;2;147;153;178m · [m[38;2;137;180;250mo[m [38;2;147;153;178mbrowser[m[38;2;147;153;178m · [m[38;2;137;180;250mesc[m [38;2;147;153;178mback[m

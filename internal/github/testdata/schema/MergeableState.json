@@ -1,0 +1,21 @@
+{
+  "name": "MergeableState",
+  "kind": "ENUM",
+  "enumValues": [
+    {
+      "name": "MERGEABLE",
+      "description": "The pull request can be merged.",
+      "deprecated": false
+    },
+    {
+      "name": "CONFLICTING",
+      "description": "The pull request cannot be merged due to merge conflicts.",
+      "deprecated": false
+    },
+    {
+      "name": "UNKNOWN",
+      "description": "The mergeability of the pull request is still being calculated.",
+      "deprecated": false
+    }
+  ]
+}

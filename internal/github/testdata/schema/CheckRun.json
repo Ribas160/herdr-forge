@@ -1,0 +1,190 @@
+{
+  "name": "CheckRun",
+  "kind": "OBJECT",
+  "fields": [
+    {
+      "name": "annotations",
+      "type": "CheckAnnotationConnection",
+      "args": [
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "checkSuite",
+      "type": "CheckSuite!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "completedAt",
+      "type": "DateTime",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "conclusion",
+      "type": "CheckConclusionState",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "databaseId",
+      "type": "Int",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "deployment",
+      "type": "Deployment",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "detailsUrl",
+      "type": "URI",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "externalId",
+      "type": "String",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "id",
+      "type": "ID!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "isRequired",
+      "type": "Boolean!",
+      "args": [
+        {
+          "name": "pullRequestId",
+          "type": "ID"
+        },
+        {
+          "name": "pullRequestNumber",
+          "type": "Int"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "name",
+      "type": "String!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "pendingDeploymentRequest",
+      "type": "DeploymentRequest",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "permalink",
+      "type": "URI!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "repository",
+      "type": "Repository!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "resourcePath",
+      "type": "URI!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "startedAt",
+      "type": "DateTime",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "status",
+      "type": "CheckStatusState!",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "steps",
+      "type": "CheckStepConnection",
+      "args": [
+        {
+          "name": "after",
+          "type": "String"
+        },
+        {
+          "name": "before",
+          "type": "String"
+        },
+        {
+          "name": "first",
+          "type": "Int"
+        },
+        {
+          "name": "last",
+          "type": "Int"
+        },
+        {
+          "name": "number",
+          "type": "Int"
+        }
+      ],
+      "deprecated": false
+    },
+    {
+      "name": "summary",
+      "type": "String",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "text",
+      "type": "String",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "title",
+      "type": "String",
+      "args": [],
+      "deprecated": false
+    },
+    {
+      "name": "url",
+      "type": "URI!",
+      "args": [],
+      "deprecated": false
+    }
+  ],
+  "interfaces": [
+    "Node",
+    "RequirableByPullRequest",
+    "UniformResourceLocatable"
+  ]
+}
