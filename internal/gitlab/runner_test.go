@@ -32,6 +32,8 @@ type helperResponse struct {
 
 var helperScenarios = map[string]helperResponse{
 	"image":          {stdout: "\x89PNG\r\n\x1a\nimage-bytes"},
+	"rest":           {stdout: `[{"new_path":"a.php"}]`},
+	"rest-404":       {stdout: `{"message":"404 Not found"}`, stderr: "glab: 404 Not found (HTTP 404)\n", exit: 1},
 	"not-found":      {stderr: "HTTP 404 Not Found\n", exit: 1},
 	"success":        {stdout: `{"data":{"currentUser":{"username":"alice"}}}`},
 	"partial":        {stdout: `{"data":{"projects":{"nodes":[]}},"errors":[{"message":"first problem"},{"message":"second problem"}]}`},
@@ -123,7 +125,7 @@ func fakeRunner(t *testing.T, scenario string) (*glabRunner, *commandRecord) {
 		return cmd
 	}
 
-	runner := &glabRunner{host: "gitlab.example.com", binary: glabBinary, timeout: 5 * time.Second, command: command}
+	runner := &glabRunner{host: "gitlab.example.com", binary: glabBinary, timeout: 5 * time.Second, restLimit: restLimit, command: command}
 
 	return runner, record
 }
@@ -384,5 +386,52 @@ func TestParseResponseIgnoresEmptyEnvelope(t *testing.T) {
 
 	if resp, ok := parseResponse([]byte(`{"data":{"a":1}}`)); !ok || string(resp.Data) != `{"a":1}` {
 		t.Errorf("parseResponse() = %s, %v", resp.Data, ok)
+	}
+}
+
+func TestGetSendsArgvAndReturnsTheBody(t *testing.T) {
+	runner, record := fakeRunner(t, "rest")
+	endpoint := "projects/acme%2Fshop/merge_requests/409/diffs?page=1&per_page=100"
+
+	data, err := runner.Get(context.Background(), endpoint)
+
+	if err != nil || string(data) != `[{"new_path":"a.php"}]` {
+		t.Fatalf("Get() = %s, %v", data, err)
+	}
+
+	want := []string{"api", "--hostname", "gitlab.example.com", "--method", "GET", endpoint}
+
+	if record.name != "glab" || !reflect.DeepEqual(record.args, want) {
+		t.Errorf("command = %s %q, want glab %q", record.name, record.args, want)
+	}
+}
+
+func TestGetFailures(t *testing.T) {
+	runner, _ := fakeRunner(t, "rest-404")
+
+	if _, err := runner.Get(context.Background(), "projects/1/merge_requests/9/diffs"); err == nil || err.Error() != "glab: 404 Not found (HTTP 404)" {
+		t.Errorf("not found: error = %v, want glab's message once", err)
+	}
+
+	runner, _ = fakeRunner(t, "rest")
+	runner.restLimit = 4
+
+	if _, err := runner.Get(context.Background(), "projects/1/merge_requests/9/diffs"); err == nil || !strings.Contains(err.Error(), "answered more than") {
+		t.Errorf("over the limit: error = %v", err)
+	}
+
+	runner, _ = fakeRunner(t, "slow")
+	runner.timeout = 100 * time.Millisecond
+
+	if _, err := runner.Get(context.Background(), "projects/1/merge_requests/9/diffs"); !errors.Is(err, forge.ErrTimeout) || err.Error() != "glab api timed out after 100ms" {
+		t.Errorf("slow: error = %v, want the glab api timeout", err)
+	}
+
+	runner, _ = fakeRunner(t, "slow")
+	ctx, cancel := context.WithCancel(context.Background())
+	cancel()
+
+	if _, err := runner.Get(ctx, "projects/1/merge_requests/9/diffs"); !errors.Is(err, context.Canceled) {
+		t.Errorf("cancelled: error = %v", err)
 	}
 }

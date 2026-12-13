@@ -1,0 +1,89 @@
+{
+  "Files": [
+    {
+      "OldPath": "src/Service/File1.json",
+      "NewPath": "src/Service/File1.json",
+      "Status": "modified",
+      "Additions": 2649,
+      "Deletions": 5785,
+      "Binary": false,
+      "TooLarge": true,
+      "Hunks": null,
+      "URL": "https://github.com/acme/shop/pull/103/files#diff-30e652c2fe0dabea7592119b91c80d0012e660e2ffc32d767b0c94974577d80e",
+      "ImageURL": ""
+    },
+    {
+      "OldPath": "tests/Cart/File2.json",
+      "NewPath": "tests/Cart/File2.json",
+      "Status": "modified",
+      "Additions": 1,
+      "Deletions": 1,
+      "Binary": false,
+      "TooLarge": false,
+      "Hunks": [
+        {
+          "OldStart": 78,
+          "OldLines": 7,
+          "NewStart": 78,
+          "NewLines": 7,
+          "Header": "@@ -78,7 +78,7 @@",
+          "Lines": [
+            {
+              "Kind": "context",
+              "OldNo": 78,
+              "NewNo": 78,
+              "Text": "    made-up line 2"
+            },
+            {
+              "Kind": "context",
+              "OldNo": 79,
+              "NewNo": 79,
+              "Text": "    made-up line 3"
+            },
+            {
+              "Kind": "context",
+              "OldNo": 80,
+              "NewNo": 80,
+              "Text": "    made-up line 4"
+            },
+            {
+              "Kind": "removed",
+              "OldNo": 81,
+              "NewNo": 0,
+              "Text": "    made-up line 5"
+            },
+            {
+              "Kind": "added",
+              "OldNo": 0,
+              "NewNo": 81,
+              "Text": "    made-up line 6"
+            },
+            {
+              "Kind": "context",
+              "OldNo": 82,
+              "NewNo": 82,
+              "Text": "    made-up line 7"
+            },
+            {
+              "Kind": "context",
+              "OldNo": 83,
+              "NewNo": 83,
+              "Text": "    made-up line 8"
+            },
+            {
+              "Kind": "context",
+              "OldNo": 84,
+              "NewNo": 84,
+              "Text": "    made-up line 9"
+            }
+          ]
+        }
+      ],
+      "URL": "https://github.com/acme/shop/pull/103/files#diff-36a3f7867890eff91087c51eda902578b9cf938668d970ab243c087e21ca0d73",
+      "ImageURL": ""
+    }
+  ],
+  "Total": 0,
+  "Truncated": false,
+  "URL": "https://github.com/acme/shop/pull/103/files"
+}

@@ -34,6 +34,14 @@ func (p hostileProvider) Detail(context.Context, Ref) (Detail, error) {
 	return hostile[Detail](), p.err
 }
 
+func (p hostileProvider) Changes(context.Context, Ref) (Changes, error) {
+	return hostile[Changes](), p.err
+}
+
+func (p hostileProvider) LineURL(ChangedFile, int, int) string {
+	return hostileText
+}
+
 func (p hostileProvider) SearchRepos(context.Context, string) ([]string, error) {
 	return hostile[[]string](), p.err
 }
@@ -177,6 +185,10 @@ func TestCleanProviderCleansEveryString(t *testing.T) {
 
 	detail, _ := provider.Detail(ctx, Ref{})
 	requireClean(t, "Detail", detail, 20)
+
+	changes, _ := provider.Changes(ctx, Ref{})
+	requireClean(t, "Changes", changes, 7)
+	requireClean(t, "LineURL", provider.LineURL(ChangedFile{}, 0, 0), 1)
 
 	repos, _ := provider.SearchRepos(ctx, "")
 	requireClean(t, "SearchRepos", repos, 1)

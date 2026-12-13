@@ -1,0 +1,10 @@
+query Changes($repo: ID!, $iid: String!) {
+  project(fullPath: $repo) {
+    mergeRequest(iid: $iid) {
+      webUrl
+      diffHeadSha
+      diffStatsSummary { fileCount }
+      diffStats { path additions deletions }
+    }
+  }
+}

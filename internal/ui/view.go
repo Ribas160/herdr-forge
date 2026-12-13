@@ -141,20 +141,19 @@ func (m *Model) renderTab(keyText string, tab filter.Tab) string {
 		mark.text = modifiedGlyph
 	}
 
-	return m.renderTabItem(keyText, tab.Label(), mark, count, active)
+	return m.renderTabItem(keyText, tab.Label(), mark, active, count)
 }
 
 func (m *Model) tabModified(tab filter.Tab) bool {
 	return m.me.Username != "" && m.state.Filter(tab, m.me.Username).DiffersFromPreset(m.me.Username)
 }
 
-func (m *Model) renderTabItem(keyText, name string, mark, badge label, active bool) string {
+func (m *Model) renderTabItem(keyText, name string, mark label, active bool, badges ...label) string {
 	labelStyle := m.styles.subtext
 
 	if active {
 		labelStyle = m.styles.title.Background(m.styles.palette.Selection)
 		mark.style = mark.style.Background(m.styles.palette.Selection)
-		badge.style = badge.style.Background(m.styles.palette.Selection)
 	}
 
 	text := labelStyle.Render(" " + keyText + " " + name)
@@ -163,8 +162,14 @@ func (m *Model) renderTabItem(keyText, name string, mark, badge label, active bo
 		text += mark.style.Render(mark.text)
 	}
 
-	if badge.text != "" {
-		text += badge.style.Render(" " + badge.text)
+	for _, badge := range badges {
+		if active {
+			badge.style = badge.style.Background(m.styles.palette.Selection)
+		}
+
+		if badge.text != "" {
+			text += badge.style.Render(" " + badge.text)
+		}
 	}
 
 	return text + labelStyle.Render(" ")

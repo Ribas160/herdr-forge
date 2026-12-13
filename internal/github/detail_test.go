@@ -98,6 +98,8 @@ func TestFetchDetailFull(t *testing.T) {
 				Resolvable: true,
 				File:       "app/coupon.go",
 				Line:       7,
+				OldSide:    true,
+				Outdated:   true,
 				URL:        shopURL("pull/409#discussion_r103"),
 				Notes:      []forge.Note{{Body: "Outdated remark.", CreatedAt: mustTime(t, "2026-12-07T09:00:00Z")}},
 			},

@@ -14,6 +14,7 @@ import (
 const (
 	mergeStateBehind = "BEHIND"
 	reviewPending    = "PENDING"
+	diffSideLeft     = "LEFT"
 )
 
 var errInvalidRef = errors.New("pull request reference needs an owner/name repo and a positive number")
@@ -88,6 +89,7 @@ type threadNode struct {
 	Path         string       `json:"path"`
 	Line         int          `json:"line"`
 	OriginalLine int          `json:"originalLine"`
+	DiffSide     string       `json:"diffSide"`
 	Comments     commentNodes `json:"comments"`
 }
 
@@ -237,13 +239,15 @@ func (t threadNode) thread() (forge.Thread, bool) {
 		return forge.Thread{}, false
 	}
 
-	line := t.Line
+	thread := forge.Thread{Resolved: t.IsResolved, Resolvable: true, File: t.Path, Line: t.Line, OldSide: t.DiffSide == diffSideLeft, URL: url, Notes: notes}
 
-	if line <= 0 {
-		line = t.OriginalLine
+	// GitHub sends no line for a thread on code that changed since; originalLine is where it was then.
+	if thread.Line <= 0 && t.OriginalLine > 0 {
+		thread.Line = t.OriginalLine
+		thread.Outdated = true
 	}
 
-	return forge.Thread{Resolved: t.IsResolved, Resolvable: true, File: t.Path, Line: line, URL: url, Notes: notes}, true
+	return thread, true
 }
 
 func commentThread(url string, note forge.Note) forge.Thread {

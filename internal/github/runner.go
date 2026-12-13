@@ -21,6 +21,7 @@ const (
 	ghBinary       = "gh"
 	requestTimeout = 15 * time.Second
 	waitDelay      = time.Second
+	restLimit      = 64 << 20
 )
 
 var (
@@ -35,6 +36,8 @@ type Runner interface {
 	GraphQL(ctx context.Context, query string, vars map[string]any) (json.RawMessage, error)
 	// Download GETs an image endpoint the provider has allow-listed and returns at most limit bytes.
 	Download(ctx context.Context, endpoint string, limit int64) ([]byte, error)
+	// Get GETs a REST endpoint the provider built and returns its JSON body.
+	Get(ctx context.Context, endpoint string) (json.RawMessage, error)
 }
 
 type graphQLError struct {
@@ -50,11 +53,12 @@ func (e graphQLError) Error() string {
 }
 
 type timeoutError struct {
-	after time.Duration
+	command string
+	after   time.Duration
 }
 
 func (e timeoutError) Error() string {
-	return fmt.Sprintf("gh api graphql timed out after %s", e.after)
+	return fmt.Sprintf("%s timed out after %s", e.command, e.after)
 }
 
 func (e timeoutError) Unwrap() error {
@@ -64,14 +68,15 @@ func (e timeoutError) Unwrap() error {
 type commandFunc func(ctx context.Context, name string, args ...string) *exec.Cmd
 
 type ghRunner struct {
-	host    string
-	binary  string
-	timeout time.Duration
-	command commandFunc
+	host      string
+	binary    string
+	timeout   time.Duration
+	restLimit int64
+	command   commandFunc
 }
 
 func NewRunner(host string) Runner {
-	return &ghRunner{host: host, binary: ghBinary, timeout: requestTimeout, command: exec.CommandContext}
+	return &ghRunner{host: host, binary: ghBinary, timeout: requestTimeout, restLimit: restLimit, command: exec.CommandContext}
 }
 
 type graphQLRequest struct {
@@ -105,7 +110,7 @@ func (r *ghRunner) GraphQL(ctx context.Context, query string, vars map[string]an
 	}
 
 	if errors.Is(runCtx.Err(), context.DeadlineExceeded) {
-		return nil, timeoutError{after: r.timeout}
+		return nil, timeoutError{command: "gh api graphql", after: r.timeout}
 	}
 
 	if resp, ok := parseResponse(stdout); ok {
@@ -126,6 +131,27 @@ func (r *ghRunner) Download(ctx context.Context, endpoint string, limit int64) (
 	}
 
 	if runErr != nil {
+		return nil, classifyFailure(runErr, stderr)
+	}
+
+	return stdout, nil
+}
+
+// Get runs a REST GET with the GraphQL timeout and at most restLimit bytes of output; the caller decodes it.
+func (r *ghRunner) Get(ctx context.Context, endpoint string) (json.RawMessage, error) {
+	start := func(runCtx context.Context) *exec.Cmd {
+		return r.command(runCtx, r.binary, "api", "--hostname", r.host, "--method", "GET", endpoint)
+	}
+	stdout, stderr, runErr, err := images.Run(ctx, start, r.restLimit, r.timeout)
+
+	switch {
+	case errors.Is(err, images.ErrTooLarge):
+		return nil, fmt.Errorf("%s answered more than %d MiB", endpoint, r.restLimit>>20)
+	case errors.Is(err, forge.ErrTimeout):
+		return nil, timeoutError{command: "gh api", after: r.timeout}
+	case err != nil:
+		return nil, err
+	case runErr != nil:
 		return nil, classifyFailure(runErr, stderr)
 	}
 

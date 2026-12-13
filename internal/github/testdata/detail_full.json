@@ -70,6 +70,7 @@
                 "path": "app/totals.go",
                 "line": 42,
                 "originalLine": 40,
+                "diffSide": "RIGHT",
                 "comments": {
                   "nodes": [
                     { "url": "https://github.com/acme/shop/pull/409#discussion_r101", "author": { "login": "bob" }, "body": "Round before summing?", "createdAt": "2026-12-08T10:00:00Z" },
@@ -83,6 +84,7 @@
                 "path": "app/coupon.go",
                 "line": null,
                 "originalLine": 7,
+                "diffSide": "LEFT",
                 "comments": {
                   "nodes": [
                     { "url": "https://github.com/acme/shop/pull/409#discussion_r103", "author": null, "body": "Outdated remark.", "createdAt": "2026-12-07T09:00:00Z" }

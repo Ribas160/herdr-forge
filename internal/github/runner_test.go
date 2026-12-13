@@ -32,6 +32,8 @@ type helperResponse struct {
 
 var helperScenarios = map[string]helperResponse{
 	"image":             {stdout: "\x89PNG\r\n\x1a\nimage-bytes"},
+	"rest":              {stdout: `[{"filename":"a.go"}]`},
+	"rest-404":          {stdout: `{"message":"Not Found","status":"404"}`, stderr: "gh: Not Found (HTTP 404)\n", exit: 1},
 	"not-found":         {stderr: "HTTP 404 Not Found\n", exit: 1},
 	"success":           {stdout: `{"data":{"viewer":{"login":"alice"}}}`},
 	"partial":           {stdoutFile: "partial.stdout", stderrFile: "partial.stderr", exit: 1},
@@ -124,7 +126,7 @@ func fakeRunner(t *testing.T, scenario string) (*ghRunner, *commandRecord) {
 		return cmd
 	}
 
-	runner := &ghRunner{host: "github.example.com", binary: ghBinary, timeout: 5 * time.Second, command: command}
+	runner := &ghRunner{host: "github.example.com", binary: ghBinary, timeout: 5 * time.Second, restLimit: restLimit, command: command}
 
 	return runner, record
 }
@@ -386,5 +388,44 @@ func TestParseResponseIgnoresEmptyEnvelope(t *testing.T) {
 
 	if resp, ok := parseResponse([]byte(`{"data":{"a":1}}`)); !ok || string(resp.Data) != `{"a":1}` {
 		t.Errorf("parseResponse() = %s, %v", resp.Data, ok)
+	}
+}
+
+func TestGetSendsArgvAndReturnsTheBody(t *testing.T) {
+	runner, record := fakeRunner(t, "rest")
+	endpoint := "repos/acme/shop/pulls/409/files?per_page=100&page=1"
+
+	data, err := runner.Get(context.Background(), endpoint)
+
+	if err != nil || string(data) != `[{"filename":"a.go"}]` {
+		t.Fatalf("Get() = %s, %v", data, err)
+	}
+
+	want := []string{"api", "--hostname", "github.example.com", "--method", "GET", endpoint}
+
+	if record.name != "gh" || !reflect.DeepEqual(record.args, want) {
+		t.Errorf("command = %s %q, want gh %q", record.name, record.args, want)
+	}
+}
+
+func TestGetFailures(t *testing.T) {
+	runner, _ := fakeRunner(t, "rest-404")
+
+	if _, err := runner.Get(context.Background(), "repos/acme/shop/pulls/1/files"); err == nil || err.Error() != "gh: Not Found (HTTP 404)" {
+		t.Errorf("not found: error = %v, want gh's message", err)
+	}
+
+	runner, _ = fakeRunner(t, "rest")
+	runner.restLimit = 4
+
+	if _, err := runner.Get(context.Background(), "repos/acme/shop/pulls/1/files"); err == nil || !strings.Contains(err.Error(), "answered more than") {
+		t.Errorf("over the limit: error = %v", err)
+	}
+
+	runner, _ = fakeRunner(t, "slow")
+	runner.timeout = 100 * time.Millisecond
+
+	if _, err := runner.Get(context.Background(), "repos/acme/shop/pulls/1/files"); !errors.Is(err, forge.ErrTimeout) || err.Error() != "gh api timed out after 100ms" {
+		t.Errorf("slow: error = %v, want the gh api timeout", err)
 	}
 }

@@ -174,7 +174,7 @@ func TestDetailOverviewShowsDesignTexts(t *testing.T) {
 		"DESCRIPTION",
 		"## What",
 		"[x] unit tests for the cart totals",
-		"1-3 section · ↑↓ scroll · o browser · y copy url · r refresh · esc back",
+		"1-4 section · ↑↓ scroll · o browser · y copy url · r refresh · esc back",
 	}
 
 	for _, text := range want {
@@ -274,7 +274,7 @@ func TestDetailLoadingShowsSeedHeader(t *testing.T) {
 
 	view := viewText(h.model)
 
-	for _, text := range []string{"!409  fix: refresh cart totals", "Loading !409 · acme/cart", "1-3 section · o browser"} {
+	for _, text := range []string{"!409  fix: refresh cart totals", "Loading !409 · acme/cart", "1-4 section · o browser"} {
 		if !strings.Contains(view, text) {
 			t.Errorf("loading view misses %q:\n%s", text, view)
 		}
@@ -430,8 +430,8 @@ func TestDetailSectionKeys(t *testing.T) {
 
 	h.press("4")
 
-	if h.model.detail.section != sectionPipeline || h.model.state.ActiveTab != "assigned" {
-		t.Fatal("4 acted in the detail view")
+	if h.model.detail.section != sectionChanges || h.model.state.ActiveTab != "assigned" {
+		t.Fatalf("4 did not switch to changes, or switched the list tab: %d", h.model.detail.section)
 	}
 
 	h.press("1")

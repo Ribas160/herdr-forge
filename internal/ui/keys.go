@@ -12,7 +12,7 @@ import (
 
 var (
 	tabKeys     = []string{"1", "2", "3", "4"}
-	sectionKeys = tabKeys[:3]
+	sectionKeys = tabKeys
 )
 
 type keyMap struct {
@@ -73,6 +73,21 @@ type keyMap struct {
 	jobUp      key.Binding
 	jobDown    key.Binding
 	jobOpen    key.Binding
+
+	diffUp        key.Binding
+	diffDown      key.Binding
+	nextFile      key.Binding
+	prevFile      key.Binding
+	nextHunk      key.Binding
+	prevHunk      key.Binding
+	fileList      key.Binding
+	showFiles     key.Binding
+	splitView     key.Binding
+	unifiedView   key.Binding
+	diffThread    key.Binding
+	loadDiff      key.Binding
+	copyLine      key.Binding
+	openFileImage key.Binding
 }
 
 func defaultKeys() keyMap {
@@ -118,7 +133,7 @@ func defaultKeys() keyMap {
 		pickerDone:   key.NewBinding(key.WithKeys("enter"), key.WithHelp("enter", "done")),
 		pickerCancel: key.NewBinding(key.WithKeys("esc"), key.WithHelp("esc", "cancel")),
 
-		sections:   key.NewBinding(key.WithKeys(sectionKeys...), key.WithHelp("1-3", "section")),
+		sections:   key.NewBinding(key.WithKeys(sectionKeys...), key.WithHelp("1-4", "section")),
 		scrollUp:   key.NewBinding(key.WithKeys("up", "k"), key.WithHelp("↑↓", "scroll")),
 		scrollDown: key.NewBinding(key.WithKeys("down", "j")),
 		back:       key.NewBinding(key.WithKeys("esc"), key.WithHelp("esc", "back")),
@@ -134,6 +149,21 @@ func defaultKeys() keyMap {
 		jobUp:      key.NewBinding(key.WithKeys("up", "k"), key.WithHelp("↑↓", "job")),
 		jobDown:    key.NewBinding(key.WithKeys("down", "j")),
 		jobOpen:    key.NewBinding(key.WithKeys("enter"), key.WithHelp("enter", "job log in browser")),
+
+		diffUp:        key.NewBinding(key.WithKeys("up", "k"), key.WithHelp("↑↓", "line")),
+		diffDown:      key.NewBinding(key.WithKeys("down", "j")),
+		nextFile:      key.NewBinding(key.WithKeys("]"), key.WithHelp("]/[", "file")),
+		prevFile:      key.NewBinding(key.WithKeys("[")),
+		nextHunk:      key.NewBinding(key.WithKeys("n"), key.WithHelp("n/p", "hunk")),
+		prevHunk:      key.NewBinding(key.WithKeys("p")),
+		fileList:      key.NewBinding(key.WithKeys("tab"), key.WithHelp("tab", "file list")),
+		showFiles:     key.NewBinding(key.WithKeys("tab"), key.WithHelp("tab", "show files")),
+		splitView:     key.NewBinding(key.WithKeys("s"), key.WithHelp("s", "split view")),
+		unifiedView:   key.NewBinding(key.WithKeys("s"), key.WithHelp("s", "unified view")),
+		diffThread:    key.NewBinding(key.WithKeys("enter"), key.WithHelp("enter", "thread")),
+		loadDiff:      key.NewBinding(key.WithKeys("enter"), key.WithHelp("enter", "load diff")),
+		copyLine:      key.NewBinding(key.WithKeys("y"), key.WithHelp("y", "copy line link")),
+		openFileImage: key.NewBinding(key.WithKeys("i"), key.WithHelp("i", "open image")),
 	}
 }
 
@@ -189,6 +219,22 @@ func (k keyMap) discussionsHints(withImages bool) []key.Binding {
 
 func (k keyMap) pipelineHints() []key.Binding {
 	return []key.Binding{k.sections, k.stageLeft, k.jobUp, k.jobOpen, k.refresh, k.back}
+}
+
+func (k keyMap) binaryHints(image bool) []key.Binding {
+	if image {
+		return []key.Binding{k.nextFile, k.openFileImage, k.browser, k.back}
+	}
+
+	return []key.Binding{k.nextFile, k.browser, k.back}
+}
+
+func (k keyMap) largeHints(loadable bool) []key.Binding {
+	if loadable {
+		return []key.Binding{k.nextFile, k.loadDiff, k.browser, k.back}
+	}
+
+	return []key.Binding{k.nextFile, k.browser, k.back}
 }
 
 func (k keyMap) detailHints() []key.Binding {

@@ -43,6 +43,8 @@
       "Resolvable": false,
       "File": "",
       "Line": 0,
+      "OldSide": false,
+      "Outdated": false,
       "URL": "https://gitlab.example.com/acme/tools/cli/-/merge_requests/109#note_1014",
       "Notes": [
         {
@@ -61,6 +63,8 @@
       "Resolvable": false,
       "File": "",
       "Line": 0,
+      "OldSide": false,
+      "Outdated": false,
       "URL": "https://gitlab.example.com/acme/tools/cli/-/merge_requests/109#note_1015",
       "Notes": [
         {
@@ -79,6 +83,8 @@
       "Resolvable": false,
       "File": "",
       "Line": 0,
+      "OldSide": false,
+      "Outdated": false,
       "URL": "https://gitlab.example.com/acme/tools/cli/-/merge_requests/109#note_1016",
       "Notes": [
         {

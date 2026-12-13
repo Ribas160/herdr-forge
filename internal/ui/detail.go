@@ -10,6 +10,7 @@ import (
 	"charm.land/bubbles/v2/viewport"
 	tea "charm.land/bubbletea/v2"
 	"charm.land/lipgloss/v2"
+	"github.com/charmbracelet/x/ansi"
 
 	"github.com/Ribas160/herdr-forge/internal/forge"
 )
@@ -22,6 +23,7 @@ const (
 	sectionOverview detailSection = iota
 	sectionDiscussions
 	sectionPipeline
+	sectionChanges
 )
 
 type detailView struct {
@@ -38,6 +40,9 @@ type detailView struct {
 	fetchable        []string
 	threads          discussionsState
 	pipeline         pipelineState
+	changes          *forge.Changes
+	changesErr       error
+	diff             changesState
 }
 
 type discussionsState struct {
@@ -79,6 +84,7 @@ func (m *Model) openSelectedDetail() tea.Cmd {
 
 func (m *Model) openDetail(item forge.ChangeRequest, link *LinkRequest) tea.Cmd {
 	m.requests.cancel(slotDetail)
+	m.requests.cancel(slotChanges)
 	m.detail = &detailView{ref: item.Ref, seed: item, link: link, description: viewport.New(), parts: map[string][]docPart{}}
 	m.screen = screenDetail
 
@@ -104,11 +110,13 @@ func (m *Model) dropStaleDetails(items []forge.ChangeRequest) {
 
 		if ok && (!cached.UpdatedAt.Equal(item.UpdatedAt) || cached.PipelineStatus != item.PipelineStatus) {
 			delete(m.details, item.Ref)
+			delete(m.changes, item.Ref)
 		}
 	}
 }
 
 func (m *Model) closeDetail() {
+	m.requests.cancel(slotChanges)
 	m.screen = screenList
 	m.detail = nil
 }
@@ -170,6 +178,7 @@ func (m *Model) showDetail(detail forge.Detail) {
 	m.detail.err = nil
 	m.detail.descriptionWidth = 0
 	m.detail.fetchable = m.fetchableImages(detail)
+	m.detail.diff.anchors = nil
 	m.clampThreads()
 	m.placeJobCursor(first)
 	m.layoutDetail()
@@ -177,9 +186,13 @@ func (m *Model) showDetail(detail forge.Detail) {
 
 func (m *Model) handleDetailKey(msg tea.KeyPressMsg) tea.Cmd {
 	if section, ok := sectionForKey(msg); ok {
-		m.detail.section = section
+		return m.showSection(section)
+	}
 
-		return nil
+	if m.detail.section == sectionChanges {
+		if cmd, handled := m.handleChangesKey(msg); handled {
+			return cmd
+		}
 	}
 
 	switch {
@@ -189,7 +202,7 @@ func (m *Model) handleDetailKey(msg tea.KeyPressMsg) tea.Cmd {
 		m.detail.err = nil
 		m.retryFailedImages()
 
-		return m.fetchDetail(m.detail.ref)
+		return tea.Batch(m.fetchDetail(m.detail.ref), m.refreshChanges())
 	case key.Matches(msg, m.keys.help):
 		m.openHelp()
 	case key.Matches(msg, m.keys.browser):
@@ -198,6 +211,20 @@ func (m *Model) handleDetailKey(msg tea.KeyPressMsg) tea.Cmd {
 		return m.copyToClipboard(m.detail.change().URL)
 	default:
 		return m.handleSectionKey(msg)
+	}
+
+	return nil
+}
+
+func (m *Model) showSection(section detailSection) tea.Cmd {
+	if section == sectionDiscussions && m.detail.section == sectionChanges && m.detail.data != nil {
+		m.selectDiscussion()
+	}
+
+	m.detail.section = section
+
+	if section == sectionChanges {
+		return m.enterChanges()
 	}
 
 	return nil
@@ -243,6 +270,10 @@ func (m *Model) detailHeaderHeight() int {
 }
 
 func (m *Model) detailHints() []key.Binding {
+	if m.detail.section == sectionChanges {
+		return m.changesHints()
+	}
+
 	if m.detail.data == nil {
 		return m.keys.detailHints()
 	}
@@ -286,7 +317,7 @@ func (m *Model) renderDetailHeader() string {
 		m.spreadFit(m.detailTitle(change), m.detailStatus(change)),
 		fitText(m.detailBranchLine(change), m.width),
 		fitText(m.detailPeopleLine(), m.width),
-		m.renderSectionTabs(change),
+		ansi.Truncate(m.renderSectionTabs(change), m.width, ellipsis),
 		m.styles.divider.Render(strings.Repeat("─", m.width)),
 	)
 
@@ -393,16 +424,16 @@ func reviewerNames(reviewers []forge.Reviewer) []string {
 }
 
 func (m *Model) sectionNames() []string {
-	return []string{"Overview", "Discussions", m.terms.PipelineNoun}
+	return []string{"Overview", "Discussions", m.terms.PipelineNoun, "Changes"}
 }
 
 func (m *Model) renderSectionTabs(change forge.ChangeRequest) string {
-	badges := []label{{}, m.discussionsBadge(change), m.styles.pipelineLabel(change.PipelineStatus)}
+	badges := [][]label{nil, {m.discussionsBadge(change)}, {m.styles.pipelineLabel(change.PipelineStatus)}, m.changesBadges(change)}
 	names := m.sectionNames()
 	tabs := make([]string, 0, len(names))
 
 	for i, name := range names {
-		tabs = append(tabs, m.renderTabItem(sectionKeys[i], name, label{}, badges[i], detailSection(i) == m.detail.section))
+		tabs = append(tabs, m.renderTabItem(sectionKeys[i], name, label{}, detailSection(i) == m.detail.section, badges[i]...))
 	}
 
 	return strings.Join(tabs, " ")
@@ -422,6 +453,8 @@ func (m *Model) renderDetailBody(height int) string {
 	detail := m.detail
 
 	switch {
+	case detail.section == sectionChanges:
+		return m.renderChanges(height)
 	case detail.data == nil && detail.err != nil:
 		return m.renderDetailError()
 	case detail.data == nil:

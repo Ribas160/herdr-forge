@@ -197,6 +197,10 @@ func exerciseProvider(t *testing.T, provider forge.Provider) {
 
 			provider.ListURL(q)
 			provider.ImageSource(detail.Ref, "/uploads/0123456789abcdef/a.png")
+
+			if changes, err := provider.Changes(ctx, item.Ref); err == nil && len(changes.Files) > 0 {
+				provider.LineURL(changes.Files[0], 0, 0)
+			}
 		}
 	}
 
@@ -222,6 +226,8 @@ func TestDemoRunsTheRealUIWithoutCommands(t *testing.T) {
 	waitFor("refresh cart totals")
 	tm.Send(tea.KeyPressMsg{Code: tea.KeyEnter})
 	waitFor("Can't merge")
+	tm.Send(tea.KeyPressMsg{Code: '4', Text: "4"})
+	waitFor("FILES 5")
 	tm.Send(tea.KeyPressMsg{Code: tea.KeyEscape})
 	tm.Send(tea.KeyPressMsg{Code: 'd', Text: "d"})
 	waitFor("share wishlists by link")

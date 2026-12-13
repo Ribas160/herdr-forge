@@ -229,3 +229,49 @@ func TestRecordedSearchRepos(t *testing.T) {
 		})
 	}
 }
+
+func TestRecordedChangesRenamedBinary(t *testing.T) {
+	ref := forge.Ref{Repo: "acme/shop", Number: 501}
+
+	changes, err := recordedProvider(t, "changes_binary").Changes(context.Background(), ref)
+
+	if err != nil {
+		t.Fatalf("Changes() error = %v", err)
+	}
+
+	if changes.Truncated || len(changes.Files) != 2 {
+		t.Fatalf("Changes() = %d files, truncated %v, want 2 whole", len(changes.Files), changes.Truncated)
+	}
+
+	binary := changes.Files[1]
+
+	if !binary.Binary || binary.Status != forge.FileRenamed || binary.OldPath == binary.NewPath || len(binary.Hunks) != 0 {
+		t.Errorf("renamed binary = %+v", binary)
+	}
+
+	goldenParsed(t, "changes_binary", changes)
+}
+
+func TestRecordedChangesFiles(t *testing.T) {
+	ref := forge.Ref{Repo: "acme/shop", Number: 502}
+
+	changes, err := recordedProvider(t, "changes_files").Changes(context.Background(), ref)
+
+	if err != nil {
+		t.Fatalf("Changes() error = %v", err)
+	}
+
+	if changes.Total != 6 || len(changes.Files) != 6 {
+		t.Fatalf("Changes() = %d of %d files, want 6", len(changes.Files), changes.Total)
+	}
+
+	for _, file := range changes.Files {
+		added, removed := forge.CountLines(file.Hunks)
+
+		if !file.TooLarge && (added != file.Additions || removed != file.Deletions) {
+			t.Errorf("%s: hunks count +%d −%d, GitLab says +%d −%d", file.NewPath, added, removed, file.Additions, file.Deletions)
+		}
+	}
+
+	goldenParsed(t, "changes_files", changes)
+}

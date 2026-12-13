@@ -1,0 +1,129 @@
+{
+  "Files": [
+    {
+      "OldPath": "src/Service/File1.md",
+      "NewPath": "src/Service/File1.md",
+      "Status": "modified",
+      "Additions": 1,
+      "Deletions": 1,
+      "Binary": false,
+      "TooLarge": false,
+      "Hunks": [
+        {
+          "OldStart": 109,
+          "OldLines": 7,
+          "NewStart": 109,
+          "NewLines": 7,
+          "Header": "@@ -109,7 +109,7 @@ section",
+          "Lines": [
+            {
+              "Kind": "context",
+              "OldNo": 109,
+              "NewNo": 109,
+              "Text": ""
+            },
+            {
+              "Kind": "context",
+              "OldNo": 110,
+              "NewNo": 110,
+              "Text": "made-up line 3"
+            },
+            {
+              "Kind": "context",
+              "OldNo": 111,
+              "NewNo": 111,
+              "Text": ""
+            },
+            {
+              "Kind": "removed",
+              "OldNo": 112,
+              "NewNo": 0,
+              "Text": "made-up line 5"
+            },
+            {
+              "Kind": "added",
+              "OldNo": 0,
+              "NewNo": 112,
+              "Text": "made-up line 6"
+            },
+            {
+              "Kind": "context",
+              "OldNo": 113,
+              "NewNo": 113,
+              "Text": ""
+            },
+            {
+              "Kind": "context",
+              "OldNo": 114,
+              "NewNo": 114,
+              "Text": "made-up line 8"
+            },
+            {
+              "Kind": "context",
+              "OldNo": 115,
+              "NewNo": 115,
+              "Text": "made-up line 9"
+            }
+          ]
+        }
+      ],
+      "URL": "https://github.com/acme/shop/pull/101/files#diff-88d413c48bae2eee083afe3d85ad40d7c781cee466a799072a0804c1cee6e3b2",
+      "ImageURL": ""
+    },
+    {
+      "OldPath": "tests/Cart/File2.md",
+      "NewPath": "tests/Cart/File2.md",
+      "Status": "added",
+      "Additions": 1,
+      "Deletions": 0,
+      "Binary": false,
+      "TooLarge": false,
+      "Hunks": [
+        {
+          "OldStart": 0,
+          "OldLines": 0,
+          "NewStart": 1,
+          "NewLines": 1,
+          "Header": "@@ -0,0 +1 @@",
+          "Lines": [
+            {
+              "Kind": "added",
+              "OldNo": 0,
+              "NewNo": 1,
+              "Text": "made-up line 2"
+            }
+          ]
+        }
+      ],
+      "URL": "https://github.com/acme/shop/pull/101/files#diff-d367b8e04674b8a121bbaefeb6f24f78f521886ae284cb634e473dfccf189a81",
+      "ImageURL": ""
+    },
+    {
+      "OldPath": "public/img/File4.md",
+      "NewPath": "config/File3.md",
+      "Status": "renamed",
+      "Additions": 0,
+      "Deletions": 0,
+      "Binary": false,
+      "TooLarge": false,
+      "Hunks": null,
+      "URL": "https://github.com/acme/shop/pull/101/files#diff-f5a8fcbf25596115cdbf731317cc3283a308954b710a5a6cf9d03da277f67131",
+      "ImageURL": ""
+    },
+    {
+      "OldPath": "docs/File6.md",
+      "NewPath": "src/Http/File5.md",
+      "Status": "renamed",
+      "Additions": 0,
+      "Deletions": 0,
+      "Binary": false,
+      "TooLarge": false,
+      "Hunks": null,
+      "URL": "https://github.com/acme/shop/pull/101/files#diff-23f6355354dccd27225077766f07f49fd59e84d182b4c19b3b7dfffeb02e8bcc",
+      "ImageURL": ""
+    }
+  ],
+  "Total": 0,
+  "Truncated": false,
+  "URL": "https://github.com/acme/shop/pull/101/files"
+}

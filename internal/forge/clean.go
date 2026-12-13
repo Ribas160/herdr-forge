@@ -75,6 +75,16 @@ func (p cleanProvider) Detail(ctx context.Context, ref Ref) (Detail, error) {
 	return detail.clean(), cleanErr(err)
 }
 
+func (p cleanProvider) Changes(ctx context.Context, ref Ref) (Changes, error) {
+	changes, err := p.Provider.Changes(ctx, ref)
+
+	return changes.clean(), cleanErr(err)
+}
+
+func (p cleanProvider) LineURL(file ChangedFile, hunk, line int) string {
+	return CleanText(p.Provider.LineURL(file, hunk, line))
+}
+
 func (p cleanProvider) SearchRepos(ctx context.Context, text string) ([]string, error) {
 	repos, err := p.Provider.SearchRepos(ctx, text)
 
@@ -226,4 +236,34 @@ func (p Page) clean() Page {
 	p.MissingRepos = cleanSlice(p.MissingRepos, CleanText)
 
 	return p
+}
+
+func (l DiffLine) clean() DiffLine {
+	l.Text = CleanText(l.Text)
+
+	return l
+}
+
+func (h Hunk) clean() Hunk {
+	h.Header = CleanText(h.Header)
+	h.Lines = cleanSlice(h.Lines, DiffLine.clean)
+
+	return h
+}
+
+func (f ChangedFile) clean() ChangedFile {
+	f.OldPath = CleanText(f.OldPath)
+	f.NewPath = CleanText(f.NewPath)
+	f.Hunks = cleanSlice(f.Hunks, Hunk.clean)
+	f.URL = CleanText(f.URL)
+	f.ImageURL = CleanText(f.ImageURL)
+
+	return f
+}
+
+func (c Changes) clean() Changes {
+	c.Files = cleanSlice(c.Files, ChangedFile.clean)
+	c.URL = CleanText(c.URL)
+
+	return c
 }

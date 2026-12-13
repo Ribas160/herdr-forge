@@ -8,7 +8,7 @@ Browse GitHub pull requests and GitLab merge requests in a [herdr](https://herdr
 in herdr it fills a tab below herdr's tab bar.</sub>
 
 herdr-forge is a herdr plugin. It opens a tab where you pick a list of pull requests (PRs) or merge requests (MRs),
-open one, and read its description, discussions, merge status and checks or pipeline without leaving the
+open one, and read its description, discussions, merge status, checks or pipeline and its diff without leaving the
 terminal. It only reads: nothing is ever written to GitHub or GitLab.
 
 - **Two forges, one tab.** GitHub through [`gh`](https://cli.github.com), GitLab through
@@ -17,7 +17,8 @@ terminal. It only reads: nothing is ever written to GitHub or GitLab.
 - **Lists that fit how you work.** Assigned to me, review requested, authored by me and a custom list, each with
   editable filters (states, up to 50 repos, assignee, reviewer, author) and a title and description search.
 - **The whole PR or MR.** Merge status, conflicts, rebase need, approvals, the description as markdown, every
-  discussion thread with its file and line, and the pipeline or checks with the first failed job selected.
+  discussion thread with its file and line, the pipeline or checks with the first failed job selected, and the
+  diff with review threads on their lines (unified or side by side).
 - **Inline images** from descriptions and comments: real pictures on terminals with Kitty graphics, coloured
   half blocks elsewhere.
 - **Links open here.** Click a PR or MR URL in any herdr pane (an agent that just pushed a branch, say) and it
@@ -235,7 +236,7 @@ forge has one page for that filter.
 
 ### Detail
 
-`enter` opens the PR or MR in three sections:
+`enter` opens the PR or MR in four sections:
 
 - **Overview** (`1`): merge status, conflicts and rebase need, pipeline or checks, approvals, threads, changes, a
   "Can't merge: …" summary, and the description as markdown.
@@ -243,10 +244,17 @@ forge has one page for that filter.
   notes. Past 100 threads the list says "more in browser".
 - **Pipeline** (`3`, **Checks** on GitHub): the stages as cards with their jobs; the cursor starts on the first
   failed job and `enter` opens its log in the browser.
+- **Changes** (`4`): the diff. The changed files on the left (`M`/`A`/`D`/`R`, `✎` comments, `+`/`−` lines), the
+  selected file's unified diff on the right with old and new line numbers. Lines with review threads show `✎ N ▸`;
+  `enter` opens the thread under the line. `s` switches to a side-by-side view, `tab` hides the file list, `y`
+  copies a link to the line. A binary image added or changed in the PR or MR is drawn like an image in a comment;
+  diffs over 1000 changed lines stay collapsed until `enter`. The diff loads only when you open the section.
 
 ![A merge request's Overview: merge status, a failed pipeline, the "Can't merge" line and the description with an image drawn in half blocks](docs/images/detail.png)
 
-The detail is cached until `r`, or until a list refresh shows the PR or MR changed. Links in a description show
+![The Changes section: the file list, a unified diff with removed and added lines, and a review thread opened under its line](docs/images/changes.png)
+
+The detail and its changes are cached until `r`, or until a list refresh shows the PR or MR changed. Links in a description show
 their text followed by the real target URL.
 
 ### PR and MR links in other panes
@@ -275,12 +283,16 @@ view there; when the link belongs to the other forge, the tab switches to it fir
 - **User picker:** type a name or username · `↑` `↓` move · `enter` pick and return to the form (`any` clears the
   field) · `esc` back to the form unchanged
 - **Help:** `↑` `↓` (`k` `j`) scroll when the pane is too small · `?`, `esc` or `q` close help
-- **Detail:** `1`-`3` section · `o` open the PR or MR in the browser · `y` copy URL · `r` refresh · `esc` back to
+- **Detail:** `1`-`4` section · `o` open the PR or MR in the browser · `y` copy URL · `r` refresh · `esc` back to
   the list · `?` help · `q` close the tab
   - Overview: `↑` `↓` scroll the description · `i` open the marked image
   - Discussions: `↑` `↓` thread (line by line inside a thread taller than the pane) · `enter` thread in the
     browser · `i` open the marked image · `S` system notes
   - Pipeline / Checks: `←` `→` (`h` `l`) stage · `↑` `↓` job · `enter` job log in the browser
+  - Changes: `↑` `↓` (`k` `j`) line · `]` `[` next/previous file · `n` `p` next/previous hunk · `tab` hide or show
+    the file list · `s` side-by-side or unified · `enter` open or close the line's threads (on a collapsed large
+    diff: load it) · `y` copy a link to the line · `o` open the file on the forge's changes page (the thread, when
+    one is open) · `i` open the image of a binary file · `2` jumps to Discussions on the open thread
 
 ## GitHub and GitLab differences
 
@@ -298,6 +310,7 @@ Both forges have the same lists, filters, pickers and search, and each keeps its
 | User search | any user | active human users, at least 3 characters |
 | Discussions | review threads, PR comments and review bodies | MR discussions and system notes |
 | Pipeline section | **Checks**: one card per Actions workflow, check app and the commit statuses; `Checks #<run>` when all checks belong to one workflow run | **Pipeline #<id>** with its stages |
+| Changes | the PR's files, up to 300; a file GitHub sent no patch for is binary (no lines changed) or too large; `y` links `…/files#diff-…R<line>` | the MR's diffs, up to 300; GitLab's own `too_large`/collapsed files are too large; `y` links `…/diffs#<file>_<old>_<new>` |
 | Full list (`o` on the footer) | GitHub's pull request search, for one state, all four, Merged + Closed or Open + Closed | a project's or a person's MR page: one repo, or no repo and at least one person, with one state or all four |
 
 ## Images
@@ -327,7 +340,8 @@ appear, scaled to the column (at most 20 rows in the Overview, 12 in a comment),
   token, and the binary makes no network requests of its own.
 - **Images come only from the forge.** On GitHub: the forge host itself (attachments) and, for github.com,
   `user-images.githubusercontent.com`, `private-user-images.githubusercontent.com` and `raw.githubusercontent.com`.
-  On GitLab: a project's uploads on your GitLab host. An image anywhere else is never fetched (no tracking pixels,
+  On GitLab: a project's uploads on your GitLab host. In Changes, an image file of the PR or MR itself (GitHub: its
+  raw file on the forge host; GitLab: the MR project's file at the MR's head commit, through the repository files API). An image anywhere else is never fetched (no tracking pixels,
   no requests to third parties); it shows `(external image)` and `i` opens it in your browser.
 - **PR and MR text is untrusted.** Control characters and escape sequences are removed before anything reaches
   the terminal, so a description cannot change your terminal, write to your clipboard or draw images; links show
@@ -411,6 +425,9 @@ flags:
 - One host per forge, `https` only.
 - No pagination: the newest 50 MRs (GitLab) or 30 PRs (GitHub) per state group, at most 50 repos in a filter, the
   first 100 threads of a PR or MR (GitHub: the first 100 review threads, comments and reviews) and 100 jobs per stage.
+- Changes: the first 300 changed files (a yellow line says when there are more; `o` opens the full diff), lines
+  longer than 1000 characters are cut, and a file over 1000 changed lines stays collapsed until `enter`. Diffs the
+  forge itself leaves out (too large) only open in the browser.
 - The full list opens only for filters the forge has one page for.
 - GitHub cannot say how many approvals a PR needs, only whether it still needs one.
 - One tab per workspace. A tab moved to another workspace keeps answering for the workspace it started in until it

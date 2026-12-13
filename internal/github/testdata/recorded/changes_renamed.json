@@ -1,0 +1,54 @@
+{
+  "GET repos/acme/shop/pulls/101/files?per_page=100&page=1": {
+    "data": [
+      {
+        "sha": "4a21a0dafe27597b1f812f27e6948af6acb20e2e",
+        "filename": "src/Service/File1.md",
+        "status": "modified",
+        "additions": 1,
+        "deletions": 1,
+        "changes": 2,
+        "blob_url": "https://github.com/acme/shop/blob/e00ebdd37d6b247a368bcdd81fa91d010dfa8f14/src/Service/File1.md",
+        "raw_url": "https://github.com/acme/shop/raw/e00ebdd37d6b247a368bcdd81fa91d010dfa8f14/src/Service/File1.md",
+        "contents_url": "https://api.github.com/repos/acme/shop/contents/src/Service/File1.md?ref=e00ebdd37d6b247a368bcdd81fa91d010dfa8f14",
+        "patch": "@@ -109,7 +109,7 @@ section\n \n made-up line 3\n \n-made-up line 5\n+made-up line 6\n \n made-up line 8\n made-up line 9"
+      },
+      {
+        "sha": "430afcfa446598adbef614c731eebbee92d11bee",
+        "filename": "tests/Cart/File2.md",
+        "status": "added",
+        "additions": 1,
+        "deletions": 0,
+        "changes": 1,
+        "blob_url": "https://github.com/acme/shop/blob/e00ebdd37d6b247a368bcdd81fa91d010dfa8f14/tests/Cart/File2.md",
+        "raw_url": "https://github.com/acme/shop/raw/e00ebdd37d6b247a368bcdd81fa91d010dfa8f14/tests/Cart/File2.md",
+        "contents_url": "https://api.github.com/repos/acme/shop/contents/tests/Cart/File2.md?ref=e00ebdd37d6b247a368bcdd81fa91d010dfa8f14",
+        "patch": "@@ -0,0 +1 @@\n+made-up line 2\n\\ No newline at end of file"
+      },
+      {
+        "sha": "48a723b82d23acff6bacd0c21c3c6b5a0b85de2b",
+        "filename": "config/File3.md",
+        "status": "renamed",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "blob_url": "https://github.com/acme/shop/blob/e00ebdd37d6b247a368bcdd81fa91d010dfa8f14/config/File3.md",
+        "raw_url": "https://github.com/acme/shop/raw/e00ebdd37d6b247a368bcdd81fa91d010dfa8f14/config/File3.md",
+        "contents_url": "https://api.github.com/repos/acme/shop/contents/config/File3.md?ref=e00ebdd37d6b247a368bcdd81fa91d010dfa8f14",
+        "previous_filename": "public/img/File4.md"
+      },
+      {
+        "sha": "9d5ea3997690b1c4df27367de823dae60d96b194",
+        "filename": "src/Http/File5.md",
+        "status": "renamed",
+        "additions": 0,
+        "deletions": 0,
+        "changes": 0,
+        "blob_url": "https://github.com/acme/shop/blob/e00ebdd37d6b247a368bcdd81fa91d010dfa8f14/src/Http/File5.md",
+        "raw_url": "https://github.com/acme/shop/raw/e00ebdd37d6b247a368bcdd81fa91d010dfa8f14/src/Http/File5.md",
+        "contents_url": "https://api.github.com/repos/acme/shop/contents/src/Http/File5.md?ref=e00ebdd37d6b247a368bcdd81fa91d010dfa8f14",
+        "previous_filename": "docs/File6.md"
+      }
+    ]
+  }
+}

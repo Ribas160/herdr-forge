@@ -21,7 +21,7 @@ func gitlabJobURL(repo string, id int) string {
 }
 
 func gitlabPictures() map[string][]byte {
-	return map[string][]byte{checkoutFile: checkoutPicture()}
+	return map[string][]byte{checkoutFile: checkoutPicture(), bannerFile: bannerPicture()}
 }
 
 func gitlabDetails(now time.Time) []forge.Detail {

@@ -40,7 +40,7 @@ var usedFields = map[string][]fieldUse{
 	"Team":                        {{field: "combinedSlug"}},
 	"ReviewRequest":               {{field: "requestedReviewer"}},
 	"PullRequestReview":           {{field: "state"}, {field: "author"}, {field: "url"}, {field: "body"}, {field: "submittedAt"}},
-	"PullRequestReviewThread":     {{field: "isResolved"}, {field: "path"}, {field: "line"}, {field: "originalLine"}, {field: "comments", args: []string{"first"}}},
+	"PullRequestReviewThread":     {{field: "isResolved"}, {field: "path"}, {field: "line"}, {field: "originalLine"}, {field: "diffSide"}, {field: "comments", args: []string{"first"}}},
 	"PullRequestReviewComment":    {{field: "url"}, {field: "author"}, {field: "body"}, {field: "createdAt"}},
 	"IssueComment":                {{field: "url"}, {field: "author"}, {field: "body"}, {field: "createdAt"}},
 	"Label":                       {{field: "name"}},

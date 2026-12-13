@@ -75,6 +75,31 @@ func (r *fixtureRunner) Download(context.Context, string, int64) ([]byte, error)
 	return nil, errors.New("no downloads in this test")
 }
 
+// Get answers REST requests from the fixture entry "GET <endpoint>".
+func (r *fixtureRunner) Get(ctx context.Context, endpoint string) (json.RawMessage, error) {
+	operation := "GET " + endpoint
+
+	r.mu.Lock()
+	r.calls = append(r.calls, recordedCall{operation: operation})
+	r.mu.Unlock()
+
+	if err := ctx.Err(); err != nil {
+		return nil, err
+	}
+
+	if err, ok := r.failures[operation]; ok {
+		return nil, err
+	}
+
+	response, ok := r.responses[operation]
+
+	if !ok {
+		return nil, fmt.Errorf("no fixture for %s", operation)
+	}
+
+	return response.Data, nil
+}
+
 func (r *fixtureRunner) GraphQL(ctx context.Context, query string, vars map[string]any) (json.RawMessage, error) {
 	operation := operationName(query)
 
@@ -785,6 +810,10 @@ type barrierRunner struct {
 
 func (r *barrierRunner) Download(context.Context, string, int64) ([]byte, error) {
 	return nil, errors.New("no downloads in this test")
+}
+
+func (r *barrierRunner) Get(context.Context, string) (json.RawMessage, error) {
+	return nil, errors.New("no REST requests in this test")
 }
 
 func (r *barrierRunner) GraphQL(ctx context.Context, query string, vars map[string]any) (json.RawMessage, error) {

@@ -92,6 +92,7 @@ type Model struct {
 	startLink  LinkRequest
 	links      <-chan LinkRequest
 	details    map[forge.Ref]forge.Detail
+	changes    map[forge.Ref]forge.Changes
 	detail     *detailView
 	images     imageState
 }
@@ -111,6 +112,7 @@ func New(cfg Config) *Model {
 		requests:  newRequestTracker(context.Background()),
 		status:    warningStatus(cfg.Warnings),
 		details:   map[forge.Ref]forge.Detail{},
+		changes:   map[forge.Ref]forge.Changes{},
 		images:    newImageState(cfg.Images),
 	}
 
@@ -184,6 +186,8 @@ func (m *Model) update(msg tea.Msg) (tea.Model, tea.Cmd) {
 		return m, m.handleList(msg)
 	case response[detailResult]:
 		return m, m.handleDetail(msg)
+	case response[changesResult]:
+		return m, m.handleChanges(msg)
 	case response[imageResult]:
 		m.handleImage(msg)
 	case uv.KittyGraphicsEvent:

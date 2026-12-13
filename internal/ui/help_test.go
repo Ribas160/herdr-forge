@@ -132,7 +132,7 @@ func TestHelpOverlayReopensAtTop(t *testing.T) {
 		t.Fatalf("help reopened at line %d", h.model.help.scroll)
 	}
 
-	requireView(t, h.model, "List", "↓ 12 more lines")
+	requireView(t, h.model, "List", "↓ 13 more lines")
 }
 
 func TestHelpOverlayClampsScrollAfterResize(t *testing.T) {

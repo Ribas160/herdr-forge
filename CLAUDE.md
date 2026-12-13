@@ -94,6 +94,47 @@ Review the diff of any rewritten golden file before committing it.
 - `Provider.ListURL` returns `""` when the provider has no single page for the query; the UI then explains that in
   the status line instead of opening something wider.
 
+## Changes (diff)
+
+- `Provider.Changes(ctx, ref)` is separate from `Detail` and lazy: the UI calls it only when section `4` opens
+  (`enterChanges`), through the `slotChanges` request slot, caches it in `Model.changes` per ref (dropped with a stale
+  detail in `dropStaleDetails`, cleared on a driver switch), cancels it when the detail closes or another opens, and
+  `r` reloads it only while section 4 is shown (keeping file and cursor). `Provider.LineURL(file, hunk, line)` builds
+  the `y` link; `""` makes the UI copy `file.URL`.
+- `forge.ParseDiff` reads one file's unified diff (with or without `diff --git`/`---`/`+++`): CRLF, `\ No newline at
+  end of file`, empty context lines, counts that promise more than is there; lines over `forge.MaxLineRunes` (1000)
+  are cut with `…`. Escapes stay in the text: `forge.Clean` cleans every new string (`ChangedFile`, `Hunk`,
+  `DiffLine`, `Changes`, the `LineURL` result; `clean_test.go` checks them).
+- Limits: `forge.MaxChangedFiles` = 300 (three pages of 100); `Changes.Truncated` plus `Total` (GitLab's
+  `fileCount`; GitHub sends none, the UI uses the PR's `Files`) drive the banner. A file over 1000 changed lines
+  (`largeDiffLines`) stays collapsed until `enter`; `ChangedFile.TooLarge` with no hunks (the forge left the diff
+  out) only offers `o`.
+- GitLab: GraphQL `Changes` (`webUrl diffHeadSha diffStatsSummary { fileCount } diffStats { path additions
+  deletions }`, complexity 18) then REST `projects/<escaped path>/merge_requests/<iid>/diffs?page=N&per_page=100`
+  through `Runner.Get` (`glab api --hostname H --method GET <endpoint>`, GitLab 15.7+, verified on 19.5: no
+  `---`/`+++` lines, `Binary files a/x and b/y differ` for binaries, `too_large`/`collapsed`/`generated_file` flags;
+  `diffStats` also lists a renamed file's old path). Binary = that notice; TooLarge = `too_large` or `collapsed` with
+  an empty diff. File anchor `<webUrl>/diffs#<sha1(new path)>`; line link `…_<old>_<new>` (GitLab's line code: an
+  added line carries the old side's next line number, a removed line the new side's).
+- GitHub: REST `repos/<owner>/<repo>/pulls/<n>/files?per_page=100&page=N` through `Runner.Get` (`gh api --hostname H
+  --method GET`, verified with gh 2.106.1; GitHub lists at most 3000 files). No `patch` and `changes` > 0 = too large
+  (seen live on an 8434-line lock file); no `patch` and 0 changes = binary, except `renamed` (a pure rename). Status
+  `removed` = deleted, `copied` = added. File anchor `<pr>/files#diff-<sha256(path)>`, line link `R<new>`/`L<old>`.
+- `Runner.Get` reuses `images.Run`: 64 MiB stdout cap (`restLimit`), the 15 s request timeout (`<tool> api timed out
+  after 15s`), failures through the runner's `classifyFailure` (glab's own `glab: … (HTTP 404)` is not prefixed twice).
+- Threads on lines: `forge.Thread.OldSide` (GitLab `newLine` empty; GitHub `diffSide: LEFT`, asked by the detail
+  query) and `Outdated` (GitHub `line` null; `Line` is then `originalLine`). `ChangedFile.LineThreads` anchors a
+  thread on the first hunk line with its number on its side, by new or old path; outdated threads and threads without
+  user notes anchor nowhere. The UI caches the current file's anchors (`changesState.anchors`).
+- Binary images: providers set `ChangedFile.ImageURL` only for image extensions (`forge.IsImagePath`) and not for
+  deleted files; the UI resolves it with `ImageSource` and fetches it through the normal image pipeline (an
+  `image:<url>` slot, Kitty needs in `appendChangesImage`). GitHub's `raw_url` is on the forge host; GitLab's
+  `/<project>/-/raw/<sha>/<path>` is allowed only for the MR's own project and maps to `projects/<p>/repository/files/
+  <path as one escaped segment>/raw?ref=<sha>`.
+- UI files: `detail_changes.go` (state, loading, keys, scrolling), `changes_view.go` (layout and drawing),
+  `changes_rows.go` (unified rows, side-by-side pairs). Diff backgrounds come from `theme.Palette.Tint` over the
+  `Panel` colour (herdr token `panel_bg`), so custom themes tint too.
+
 ## Demo mode
 
 - `herdr-forge --demo` (only with `run`, not with `--host`; `--driver` picks the start, default GitLab) runs the
@@ -102,8 +143,11 @@ Review the diff of any rewritten golden file before committing it.
   `Saver`, no `OnSwitch` (no tab rename), no socket/links, no config or herdr lookups, and openers that return
   `errDemoOpensNothing`. Images opened with `i` go to a temp dir removed on exit.
 - `demo.Provider` embeds the real `gitlab`/`github` provider built on a `pictureRunner`, so `Terms`, `ParseURL`,
-  `ListURL`, `ImageSource` and `FetchImage` (allow-list included) are the real code; `Download` serves the PNGs
-  drawn in `pictures.go` by file name and `GraphQL` always fails (`ErrNoRequests`). `Me`, `List` (filtered by the
+  `ListURL`, `LineURL`, `ImageSource` and `FetchImage` (allow-list included) are the real code; `Download` serves the
+  PNGs drawn in `pictures.go` by file name (`pictureName` also reads GitLab's repository files endpoint), `GraphQL`
+  and `Get` always fail (`ErrNoRequests`). `Changes` answers the showcase MR `!479` and PR `#214` from `changes.go`
+  (the design's files and hunks, a thread on `PromoCodeService.php:88`, a binary banner image); other items answer
+  with the not-in-the-demo error. `Me`, `List` (filtered by the
   query's groups, repos, people and search words, newest first, with `TabCounts`), `Detail` and the searches answer
   from the fixtures in `gitlab.go`/`github.go`, built relative to the start time.
 - Tests: `demo_test.go` rejects real-looking data (hosts other than `gitlab.example.com`/`github.com`, people other
@@ -111,8 +155,9 @@ Review the diff of any rewritten golden file before committing it.
   local paths) and checks the mix of states the recording relies on; `cmd/herdr-forge/demo_test.go` runs `--demo`
   and the real UI (teatest) with `gh`, `glab`, `herdr`, `git` and the openers stubbed on `PATH` to fail the test.
 - Recording: `docs/demo.tape` (VHS 2.0, Menlo 14, 1400×780 ≈ 145×46 cells, Catppuccin Mocha) builds
-  `/tmp/herdr-forge-demo`, records `docs/demo.gif` (~40 s, ~1.2 MB) and screenshots `docs/images/filters.png`,
-  `detail.png`, `github.png` (shrink them with the ffmpeg line in the tape's header). Look at the result (extract
+  `/tmp/herdr-forge-demo`, records `docs/demo.gif` (~47 s, ~1.5 MB; keep it under 2 MB) and screenshots
+  `docs/images/filters.png`, `detail.png`, `changes.png` (the open thread, after `Down@60ms 13`), `github.png` (shrink
+  them with the ffmpeg line in the tape's header). Look at the result (extract
   frames with ffmpeg) before committing: glyphs, nothing cut off, half-block image, made-up data only. A fixture or
   key change that moves things on screen may need the tape's `Down`/`Sleep` steps adjusted.
 
@@ -129,7 +174,8 @@ Review the diff of any rewritten golden file before committing it.
   only (never camo, a third-party proxy); GitLab = `/<project>/uploads/<hex secret>/<file>` and
   `/-/project/<id>/uploads/…` on the forge host only, project-relative `/uploads/…` resolved against the MR's repo.
   `images.ParseHTTPS` refuses credentials, controls and `{}`/quotes/spaces (gh fills `{owner}`); GitLab escapes every
-  path segment and `:` (glab fills `:id`, `:fullpath`). Other forge URLs open in the browser, other hosts are never
+  path segment and `:` (glab fills `:id`, `:fullpath`). Changes adds the MR project's raw files on GitLab (see
+  Changes); GitHub's `raw_url` needed nothing new. Other forge URLs open in the browser, other hosts are never
   requested.
 - CLI calls: `gh api --hostname H --method GET <absolute url>` (follows the user-attachments redirect, verified with
   gh 2.106.1), `glab api --hostname H --method GET projects/<escaped path|id>/uploads/<secret>/<file>` (uploads API,
@@ -159,9 +205,9 @@ Review the diff of any rewritten golden file before committing it.
 
 ## GitLab provider
 
-- Every request is `glab api graphql --hostname <host> --header "Content-Type: application/json" --input -` with a
-  `{"query","variables"}` body on stdin. Never read or pass a token; never use `glab api --field` (it cannot send
-  arrays and treats `@x` as a file). Without the header GitLab answers "Unexpected end of document".
+- Every GraphQL request is `glab api graphql --hostname <host> --header "Content-Type: application/json" --input -`
+  with a `{"query","variables"}` body on stdin; the only REST call is the diff page (`Runner.Get`, see Changes).
+  Never read or pass a token; never use `glab api --field` (it cannot send arrays and treats `@x` as a file). Without the header GitLab answers "Unexpected end of document".
 - Decode stdout before looking at the exit code: data + errors → `forge.PartialError` (data kept), errors only →
   graphQL error (auth-like messages → `ErrUnauthorized`), no JSON → classify stderr. A parent-context cancel
   returns `context.Canceled`, not `ErrTimeout`.
@@ -182,8 +228,8 @@ Review the diff of any rewritten golden file before committing it.
 - `internal/github` implements `forge.Provider` through `gh` (verified with 2.106.1). `Terms`: GitHub / PR / PRs /
   pull requests / `#` / `gh` / `Checks`, `ExactApprovals` false; a ref is `owner/repo` + number; `DefaultHost` is
   `github.com`, GHE goes through the same `--hostname`.
-- Every request is `gh api graphql --hostname <host> --input -` with a `{"query","variables"}` body on stdin. gh
-  needs no Content-Type header (verified). Decode stdout before the exit code, like the GitLab runner: gh exits 1
+- Every GraphQL request is `gh api graphql --hostname <host> --input -` with a `{"query","variables"}` body on stdin
+  (the files of a PR are the one REST call, see Changes). gh needs no Content-Type header (verified). Decode stdout before the exit code, like the GitLab runner: gh exits 1
   on GraphQL errors but still prints the JSON (data + errors → `forge.PartialError`). Failure classes from real
   gh output in `testdata/gh/`: `gh auth login` / `Bad credentials (HTTP 401)` / `HTTP 403` → `forge.AuthError`
   (not when the text says "rate limit"), `error connecting to <host>` → `ErrNetwork`, `HTTP 502`/`504` →
@@ -221,7 +267,8 @@ Review the diff of any rewritten golden file before committing it.
     `statuses` stage for commit statuses; a job's status comes from its conclusion, else its check status. The
     pipeline ID and duration are set only when every check belongs to one workflow run; with an empty ID the
     UI header is just `Checks` (`PipelineNoun`), else `Checks #<run>`.
-  - threads: review threads (resolvable; `line`, else `originalLine` when outdated), PR comments and non-empty
+  - threads: review threads (resolvable; `line`, else `originalLine` and `Outdated` when outdated; `diffSide` LEFT
+    → `OldSide`), PR comments and non-empty
     submitted review bodies (both non-resolvable), sorted by time. Each list is capped at 100;
     `ThreadsTruncated` reports any cut. Comments count = `totalCommentsCount`.
 - `SearchRepos`: blank → `viewer.repositories` (owner, collaborator, org member; pushed desc); `owner/text` →
@@ -344,7 +391,8 @@ Review the diff of any rewritten golden file before committing it.
 - `theme` finds herdr's config the way herdr 0.9.5 does (`src/config/io.rs`): `HERDR_CONFIG_PATH`, else
   `$XDG_CONFIG_HOME/herdr/config.toml`, else (Windows only) `%APPDATA%\herdr` then `%USERPROFILE%\AppData\Roaming\herdr`,
   else `$HOME/.config/herdr/config.toml`. Only catppuccin mocha is built in;
-  `[theme.custom]` tokens override it, `[theme] name` is ignored.
+  `[theme.custom]` tokens override it (`panel_bg` is the pane colour, used only to derive tints), `[theme] name` is
+  ignored.
 
 ## Platforms
 

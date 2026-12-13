@@ -43,6 +43,8 @@
       "Resolvable": false,
       "File": "",
       "Line": 0,
+      "OldSide": false,
+      "Outdated": false,
       "URL": "https://gitlab.example.com/acme/platform/auth/-/merge_requests/121#note_1001",
       "Notes": [
         {
@@ -61,6 +63,8 @@
       "Resolvable": true,
       "File": "src/module_1/file_1.go",
       "Line": 1200,
+      "OldSide": false,
+      "Outdated": false,
       "URL": "https://gitlab.example.com/acme/platform/auth/-/merge_requests/121#note_1002",
       "Notes": [
         {
@@ -88,6 +92,8 @@
       "Resolvable": true,
       "File": "src/module_2/file_2.go",
       "Line": 937,
+      "OldSide": false,
+      "Outdated": false,
       "URL": "https://gitlab.example.com/acme/platform/auth/-/merge_requests/121#note_1004",
       "Notes": [
         {
@@ -115,6 +121,8 @@
       "Resolvable": true,
       "File": "src/module_3/file_3.go",
       "Line": 0,
+      "OldSide": false,
+      "Outdated": false,
       "URL": "https://gitlab.example.com/acme/platform/auth/-/merge_requests/121#note_1006",
       "Notes": [
         {
@@ -142,6 +150,8 @@
       "Resolvable": true,
       "File": "src/module_4/file_4.go",
       "Line": 0,
+      "OldSide": false,
+      "Outdated": false,
       "URL": "https://gitlab.example.com/acme/platform/auth/-/merge_requests/121#note_1008",
       "Notes": [
         {
@@ -169,6 +179,8 @@
       "Resolvable": true,
       "File": "src/module_5/file_5.go",
       "Line": 93,
+      "OldSide": false,
+      "Outdated": false,
       "URL": "https://gitlab.example.com/acme/platform/auth/-/merge_requests/121#note_1010",
       "Notes": [
         {
@@ -187,6 +199,8 @@
       "Resolvable": false,
       "File": "",
       "Line": 0,
+      "OldSide": false,
+      "Outdated": false,
       "URL": "https://gitlab.example.com/acme/platform/auth/-/merge_requests/121#note_1011",
       "Notes": [
         {
@@ -205,6 +219,8 @@
       "Resolvable": false,
       "File": "",
       "Line": 0,
+      "OldSide": false,
+      "Outdated": false,
       "URL": "https://gitlab.example.com/acme/platform/auth/-/merge_requests/121#note_1012",
       "Notes": [
         {
@@ -223,6 +239,8 @@
       "Resolvable": false,
       "File": "",
       "Line": 0,
+      "OldSide": false,
+      "Outdated": false,
       "URL": "https://gitlab.example.com/acme/platform/auth/-/merge_requests/121#note_1013",
       "Notes": [
         {

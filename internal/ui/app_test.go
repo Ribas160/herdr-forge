@@ -3,6 +3,7 @@ package ui
 import (
 	"context"
 	"errors"
+	"fmt"
 	"net/url"
 	"strings"
 	"testing"
@@ -50,6 +51,12 @@ type fakeProvider struct {
 	imageData  map[string][]byte
 	imageErr   error
 	imageCalls []string
+
+	changes      map[forge.Ref]forge.Changes
+	changesErr   error
+	changesCalls []forge.Ref
+	changesCtx   []context.Context
+	noLineURL    bool
 }
 
 var (
@@ -95,6 +102,21 @@ func (p *fakeProvider) Detail(ctx context.Context, ref forge.Ref) (forge.Detail,
 	return p.details[ref], p.detailErr
 }
 
+func (p *fakeProvider) Changes(ctx context.Context, ref forge.Ref) (forge.Changes, error) {
+	p.changesCalls = append(p.changesCalls, ref)
+	p.changesCtx = append(p.changesCtx, ctx)
+
+	return p.changes[ref], p.changesErr
+}
+
+func (p *fakeProvider) LineURL(file forge.ChangedFile, hunk, line int) string {
+	if p.noLineURL {
+		return ""
+	}
+
+	return fmt.Sprintf("%s-h%d-l%d", file.URL, hunk, line)
+}
+
 func (p *fakeProvider) SearchRepos(ctx context.Context, text string) ([]string, error) {
 	p.searches = append(p.searches, text)
 	p.searchCtx = append(p.searchCtx, ctx)
@@ -131,7 +153,7 @@ func (p *fakeProvider) ImageSource(ref forge.Ref, src string) forge.ImageSource 
 	}
 
 	return images.Classify(src, "gitlab.example.com", func(u *url.URL) bool {
-		return u.Host == "gitlab.example.com" && strings.Contains(u.Path, "/uploads/")
+		return u.Host == "gitlab.example.com" && (strings.Contains(u.Path, "/uploads/") || strings.Contains(u.Path, "/-/raw/"))
 	})
 }
 

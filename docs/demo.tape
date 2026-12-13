@@ -1,6 +1,6 @@
 # The README's demo GIF and screenshots, recorded from `herdr-forge --demo` (made-up data, no forge, no network).
 # Re-record from the repo root with: vhs docs/demo.tape
-# Needs vhs (with ttyd and ffmpeg) and Go; writes docs/demo.gif and docs/images/{filters,detail,github}.png.
+# Needs vhs (with ttyd and ffmpeg) and Go; writes docs/demo.gif and docs/images/{filters,detail,changes,github}.png.
 # The screenshots shrink to about a third as 64-colour PNGs, with no visible change:
 #   for f in docs/images/*.png; do ffmpeg -v error -y -i "$f" -vf "split[a][b];[a]palettegen=max_colors=64[p];[b][p]paletteuse=dither=none" "$f.tmp.png" && mv "$f.tmp.png" "$f"; done
 
@@ -72,7 +72,7 @@ Sleep 1.5s
 Escape
 Sleep 1s
 
-# The MR: overview with its image, discussions with system notes, the pipeline's failed job
+# The MR: overview with its image, discussions with system notes, the pipeline's failed job, the diff
 Enter
 Sleep 2.5s
 Screenshot docs/images/detail.png
@@ -90,6 +90,20 @@ Down
 Sleep 700ms
 Up
 Sleep 1s
+
+# Changes: the line with a thread, the thread inline, side by side, the image added in the MR
+Type "4"
+Sleep 1.2s
+Down@60ms 13
+Sleep 700ms
+Enter
+Sleep 1.8s
+Screenshot docs/images/changes.png
+Type "s"
+Sleep 1.5s
+Type "s"
+Type "["
+Sleep 1.8s
 Escape
 Sleep 1s
 

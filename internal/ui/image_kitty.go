@@ -112,7 +112,33 @@ func (m *Model) kittyNeeds() []kittyNeed {
 		}
 	}
 
-	return needed
+	return m.appendChangesImage(needed)
+}
+
+// appendChangesImage adds the binary image Changes shows, in the box binaryLines draws it in.
+func (m *Model) appendChangesImage(needed []kittyNeed) []kittyNeed {
+	ref, ok := m.currentImage()
+
+	if !ok || m.detail.section != sectionChanges || ref.source.Kind != forge.ImageFetch {
+		return needed
+	}
+
+	picture, loaded := m.images.cache.Get(ref.source.URL)
+
+	if !loaded {
+		return needed
+	}
+
+	layout := m.changesLayout(m.detailBodyHeight())
+	maxCols, maxRows := m.binaryImageArea(layout.diffWidth, layout.content)
+	cols, rows := m.imageBox(picture, maxCols, maxRows)
+	key := kittyKey{url: ref.source.URL, cols: cols, rows: rows}
+
+	if slices.ContainsFunc(needed, func(n kittyNeed) bool { return n.key == key }) {
+		return needed
+	}
+
+	return append(needed, kittyNeed{key: key, picture: picture})
 }
 
 func (m *Model) appendKittyNeeds(needed []kittyNeed, body string, maxCols, maxRows int) []kittyNeed {

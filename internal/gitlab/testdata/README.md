@@ -1,12 +1,14 @@
 # internal/gitlab test data
 
-## list_*.json, detail_*.json, repos_*.json, users_*.json, me.json
+## list_*.json, detail_*.json, changes_*.json, repos_*.json, users_*.json, me.json
 
 Hand-written responses for edge cases the real instance did not produce on demand (partial errors,
 null nodes, removed-line comments, truncated discussions, every enum value). Each file maps a GraphQL
 operation name (`Me`, `ListOpened`, `ListMerged`, `ListClosed`, `TabCounts`, `Detail`,
-`SearchRepos`, `SearchUsers`) to a response envelope `{"data": …, "errors": ["…"]}`; `errors` turns the fake
-runner's answer into a `forge.PartialError`.
+`SearchRepos`, `SearchUsers`, `Changes`) to a response envelope `{"data": …, "errors": ["…"]}`; `errors` turns the
+fake runner's answer into a `forge.PartialError`. REST answers (the MR diffs) sit under `"GET <endpoint>"`, e.g.
+`"GET projects/acme%2Fshop/merge_requests/409/diffs?page=1&per_page=100"`, with the JSON array as `data`.
+`changes_mixed.json` covers modified, new, deleted, renamed, binary, `too_large` and collapsed files.
 
 ## recorded/
 
@@ -22,6 +24,13 @@ renumbered; titles, descriptions, labels, note bodies, branch names (except `mas
 enum values, counts and timestamps are real. Lists keep the first 6 nodes per connection (the real
 `count` stays, so the page is capped) and the detail keeps 9 of its discussions (system, positioned
 and plain ones).
+
+`recorded/changes_binary.json` (a renamed binary and a modified file) and `changes_files.json` (six files, one a
+generated lock file) are the GraphQL `Changes` answer and the first REST diffs page of two MRs from the same
+instance, scrubbed further: every path becomes `<made-up dir>/File<N>.<ext>` (extensions outside a short list
+become `bin`/`txt`), every diff line keeps only its prefix, indentation and `made-up line N`, hunk section text
+becomes `section`, the head SHA is made up and the MRs are `acme/shop!501` and `!502`. Hunk headers, line counts,
+flags, modes and `diffStats` numbers are real.
 
 ## glab/
 

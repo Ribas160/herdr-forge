@@ -1,0 +1,56 @@
+{
+  "GET repos/acme/shop/pulls/409/files?per_page=100&page=1": {
+    "data": [
+      {
+        "sha": "1111111111111111111111111111111111111111", "filename": "app/totals.go", "status": "modified",
+        "additions": 2, "deletions": 1, "changes": 3,
+        "blob_url": "https://github.com/acme/shop/blob/2222222222222222222222222222222222222222/app/totals.go",
+        "raw_url": "https://github.com/acme/shop/raw/2222222222222222222222222222222222222222/app/totals.go",
+        "contents_url": "https://api.github.com/repos/acme/shop/contents/app/totals.go?ref=2222222222222222222222222222222222222222",
+        "patch": "@@ -40,3 +40,4 @@ func Totals() {\n \tsum := 0\n-\treturn sum\n+\tsum = round(sum)\n+\treturn sum\n }"
+      },
+      {
+        "sha": "3333333333333333333333333333333333333333", "filename": "app/coupon_new.go", "previous_filename": "app/coupon.go",
+        "status": "renamed", "additions": 0, "deletions": 0, "changes": 0,
+        "blob_url": "https://github.com/acme/shop/blob/2222222222222222222222222222222222222222/app/coupon_new.go",
+        "raw_url": "https://github.com/acme/shop/raw/2222222222222222222222222222222222222222/app/coupon_new.go",
+        "contents_url": "https://api.github.com/repos/acme/shop/contents/app/coupon_new.go?ref=2222222222222222222222222222222222222222"
+      },
+      {
+        "sha": "4444444444444444444444444444444444444444", "filename": "docs/img/flow.png", "status": "added",
+        "additions": 0, "deletions": 0, "changes": 0,
+        "blob_url": "https://github.com/acme/shop/blob/2222222222222222222222222222222222222222/docs/img/flow.png",
+        "raw_url": "https://github.com/acme/shop/raw/2222222222222222222222222222222222222222/docs/img/flow.png",
+        "contents_url": "https://api.github.com/repos/acme/shop/contents/docs/img/flow.png?ref=2222222222222222222222222222222222222222"
+      },
+      {
+        "sha": "5555555555555555555555555555555555555555", "filename": "package-lock.json", "status": "modified",
+        "additions": 5120, "deletions": 3314, "changes": 8434,
+        "blob_url": "https://github.com/acme/shop/blob/2222222222222222222222222222222222222222/package-lock.json",
+        "raw_url": "https://github.com/acme/shop/raw/2222222222222222222222222222222222222222/package-lock.json",
+        "contents_url": "https://api.github.com/repos/acme/shop/contents/package-lock.json?ref=2222222222222222222222222222222222222222"
+      },
+      {
+        "sha": "6666666666666666666666666666666666666666", "filename": "docs/old.png", "status": "removed",
+        "additions": 0, "deletions": 0, "changes": 0,
+        "blob_url": "https://github.com/acme/shop/blob/7777777777777777777777777777777777777777/docs/old.png",
+        "raw_url": "https://github.com/acme/shop/raw/7777777777777777777777777777777777777777/docs/old.png",
+        "contents_url": "https://api.github.com/repos/acme/shop/contents/docs/old.png?ref=7777777777777777777777777777777777777777"
+      },
+      {
+        "sha": "8888888888888888888888888888888888888888", "filename": "app/extra.go", "status": "added",
+        "additions": 1, "deletions": 0, "changes": 1,
+        "blob_url": "https://github.com/acme/shop/blob/2222222222222222222222222222222222222222/app/extra.go",
+        "raw_url": "https://github.com/acme/shop/raw/2222222222222222222222222222222222222222/app/extra.go",
+        "contents_url": "https://api.github.com/repos/acme/shop/contents/app/extra.go?ref=2222222222222222222222222222222222222222",
+        "patch": "@@ -0,0 +1 @@\n+package app\n\\ No newline at end of file"
+      },
+      {
+        "sha": "9999999999999999999999999999999999999999", "filename": "app/mode.sh", "status": "weird",
+        "additions": 1, "deletions": 1, "changes": 2,
+        "patch": "@@ -1 +1 @@\n-a\n+b"
+      },
+      null
+    ]
+  }
+}

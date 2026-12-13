@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"image/color"
 	"io/fs"
+	"math"
 	"os"
 	"path/filepath"
 	"runtime"
@@ -20,6 +21,7 @@ import (
 const configPathEnv = "HERDR_CONFIG_PATH"
 
 type Palette struct {
+	Panel     color.Color
 	Selection color.Color
 	Border    color.Color
 	Text      color.Color
@@ -62,6 +64,7 @@ var namedColors = map[string]color.Color{
 
 func Mocha() Palette {
 	return Palette{
+		Panel:     rgb(0x1e1e2e),
 		Selection: rgb(0x313244),
 		Border:    rgb(0x45475a),
 		Text:      rgb(0xcdd6f4),
@@ -142,6 +145,7 @@ func (p *Palette) applyOverrides(custom map[string]any) {
 
 func (p *Palette) slot(token string) *color.Color {
 	slots := map[string]*color.Color{
+		"panel_bg":     &p.Panel,
 		"selection_bg": &p.Selection,
 		"surface1":     &p.Border,
 		"text":         &p.Text,
@@ -223,4 +227,38 @@ func parseNamed(name string) (color.Color, bool) {
 
 func rgb(hex uint32) color.Color {
 	return color.RGBA{R: uint8(hex >> 16), G: uint8(hex >> 8), B: uint8(hex), A: 0xff}
+}
+
+// Tint mixes ratio (0–1) of over into the pane background, for backgrounds that only hint at a colour (diff
+// rows). A colour set to reset has no value to mix: the tint is then no colour, and a reset pane background
+// mixes with mocha's.
+func (p Palette) Tint(over color.Color, ratio float64) color.Color {
+	base := p.Panel
+
+	if isReset(base) {
+		base = Mocha().Panel
+	}
+
+	if isReset(over) {
+		return lipgloss.NoColor{}
+	}
+
+	r1, g1, b1, _ := base.RGBA()
+	r2, g2, b2, _ := over.RGBA()
+
+	return color.RGBA{R: mixChannel(r1, r2, ratio), G: mixChannel(g1, g2, ratio), B: mixChannel(b1, b2, ratio), A: 0xff}
+}
+
+func isReset(c color.Color) bool {
+	if c == nil {
+		return true
+	}
+
+	_, isNoColor := c.(lipgloss.NoColor)
+
+	return isNoColor
+}
+
+func mixChannel(base, over uint32, ratio float64) uint8 {
+	return uint8(math.Round((float64(base>>8)*(1-ratio) + float64(over>>8)*ratio)))
 }

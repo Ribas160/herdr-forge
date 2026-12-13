@@ -82,6 +82,7 @@ func (m *Model) clearDriverView() {
 	m.search = nil
 	m.detail = nil
 	m.details = map[forge.Ref]forge.Detail{}
+	m.changes = map[forge.Ref]forge.Changes{}
 	m.images.reset()
 	m.me = forge.User{}
 	m.loadErr = nil

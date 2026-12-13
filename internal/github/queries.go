@@ -79,6 +79,7 @@ var detailQuery = fmt.Sprintf(`query Detail($owner: String!, $name: String!, $nu
           path
           line
           originalLine
+          diffSide
           comments(first: %[1]d) { nodes { url author { login } body createdAt } }
         }
       }

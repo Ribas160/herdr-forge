@@ -8,6 +8,12 @@ All notable changes to herdr-forge are documented here. The format is based on
 
 ### Added
 
+- Detail section `4 Changes` (`+A −D` on its tab): the changed files and a unified or side-by-side diff with old
+  and new line numbers; review threads open inline under their line, `]`/`[` move between files and `n`/`p`
+  between hunks, `tab` hides the file list, `y` copies a link to the line and `o` opens the file, thread or full
+  diff in the browser. Binary images are drawn, diffs over 1000 changed lines load on `enter`, and more than 300
+  changed files show a banner. The diff loads only when the section opens (GitHub `pulls/<n>/files`, GitLab
+  `merge_requests/<iid>/diffs` plus GraphQL `diffStats`).
 - `--demo` runs the tab with built-in sample data (no `gh`, `glab`, herdr or network), used for the README's demo
   GIF and screenshots (`vhs docs/demo.tape`).
 

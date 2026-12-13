@@ -38,6 +38,7 @@ func TestMochaMatchesDesignPalette(t *testing.T) {
 		got  color.Color
 		want color.RGBA
 	}{
+		{name: "panel", got: palette.Panel, want: color.RGBA{0x1e, 0x1e, 0x2e, 0xff}},
 		{name: "selection", got: palette.Selection, want: color.RGBA{0x31, 0x32, 0x44, 0xff}},
 		{name: "border", got: palette.Border, want: color.RGBA{0x45, 0x47, 0x5a, 0xff}},
 		{name: "text", got: palette.Text, want: color.RGBA{0xcd, 0xd6, 0xf4, 0xff}},
@@ -116,6 +117,7 @@ mauve = "bright_magenta"
 teal = "dark-grey"
 yellow = "rgb(250, 200, 100)"
 selection_bg = "reset"
+panel_bg = "#000000"
 surface1 = "#111111"
 text = "#222222"
 subtext0 = "#333333"
@@ -134,6 +136,7 @@ peach = "#666666"
 		{name: "grey alias", got: palette.Teal, want: lipgloss.BrightBlack},
 		{name: "rgb yellow", got: palette.Yellow, want: color.RGBA{250, 200, 100, 0xff}},
 		{name: "reset selection", got: palette.Selection, want: lipgloss.NoColor{}},
+		{name: "panel", got: palette.Panel, want: color.RGBA{0, 0, 0, 0xff}},
 		{name: "border", got: palette.Border, want: color.RGBA{0x11, 0x11, 0x11, 0xff}},
 		{name: "text", got: palette.Text, want: color.RGBA{0x22, 0x22, 0x22, 0xff}},
 		{name: "subtext", got: palette.Subtext, want: color.RGBA{0x33, 0x33, 0x33, 0xff}},
@@ -263,6 +266,35 @@ func TestConfigPath(t *testing.T) {
 
 			if got := configPath(tt.goos, getenv); got != tt.want {
 				t.Errorf("configPath() = %q, want %q", got, tt.want)
+			}
+		})
+	}
+}
+
+func TestTint(t *testing.T) {
+	mocha := Mocha()
+	reset := mocha
+	reset.Panel = lipgloss.NoColor{}
+
+	tests := []struct {
+		name    string
+		palette Palette
+		over    color.Color
+		ratio   float64
+		want    color.Color
+	}{
+		{name: "green on the mocha panel", palette: mocha, over: mocha.Green, ratio: 0.12, want: color.RGBA{0x2e, 0x36, 0x3c, 0xff}},
+		{name: "nothing of the colour", palette: mocha, over: mocha.Red, ratio: 0, want: color.RGBA{0x1e, 0x1e, 0x2e, 0xff}},
+		{name: "all of the colour", palette: mocha, over: mocha.Red, ratio: 1, want: color.RGBA{0xf3, 0x8b, 0xa8, 0xff}},
+		{name: "reset panel mixes with mocha", palette: reset, over: mocha.Green, ratio: 0.12, want: color.RGBA{0x2e, 0x36, 0x3c, 0xff}},
+		{name: "reset colour has no tint", palette: mocha, over: lipgloss.NoColor{}, ratio: 0.12, want: lipgloss.NoColor{}},
+		{name: "named colour", palette: mocha, over: lipgloss.Green, ratio: 0.5, want: color.RGBA{0x0f, 0x4f, 0x17, 0xff}},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			if got := tt.palette.Tint(tt.over, tt.ratio); got != tt.want {
+				t.Errorf("Tint() = %#v, want %#v", got, tt.want)
 			}
 		})
 	}

@@ -40,7 +40,7 @@ func TestDiscussionsShowDesignTexts(t *testing.T) {
 		"     Added in 3f2a1c9.",
 		" ✓ resolved · general",
 		" ○ open · tests/Cart/PromoCodeServiceTest.php ",
-		"1-3 section · ↑↓ thread · enter thread in browser · S system notes · o browser · esc back",
+		"1-4 section · ↑↓ thread · enter thread in browser · S system notes · o browser · esc back",
 	}
 
 	for _, text := range want {
@@ -199,7 +199,7 @@ func requireDiscussionsFit(t *testing.T, view string) {
 	t.Helper()
 	lines := strings.Split(view, "\n")
 
-	if len(lines) != 40 || !strings.HasPrefix(lines[len(lines)-1], "1-3 section") {
+	if len(lines) != 40 || !strings.HasPrefix(lines[len(lines)-1], "1-4 section") {
 		t.Fatalf("view does not fit the pane (%d lines):\n%s", len(lines), view)
 	}
 }

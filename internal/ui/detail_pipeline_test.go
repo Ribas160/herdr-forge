@@ -64,7 +64,7 @@ func TestPipelineShowsDesignTexts(t *testing.T) {
 		"│   ✓ docker-build 1m 52s",
 		"│   ⊘ deploy-staging skipped",
 		"phpunit failed after 3m 10s · enter opens the job log in the browser",
-		"1-3 section · ←→ stage · ↑↓ job · enter job log in browser · r refresh · esc back",
+		"1-4 section · ←→ stage · ↑↓ job · enter job log in browser · r refresh · esc back",
 	}
 
 	for _, text := range want {

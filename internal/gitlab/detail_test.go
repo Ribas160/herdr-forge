@@ -114,6 +114,7 @@ func TestFetchDetailFull(t *testing.T) {
 				Resolvable: true,
 				File:       "src/Order.php",
 				Line:       12,
+				OldSide:    true,
 				URL:        noteURL("504"),
 				Notes: []forge.Note{
 					{Author: forge.User{Username: "dave"}, Body: "Why was this removed?", CreatedAt: mustTime(t, "2026-12-09T08:50:00Z")},

@@ -9,11 +9,12 @@ import (
 type slot string
 
 const (
-	slotMe     slot = "me"
-	slotList   slot = "list"
-	slotRepos  slot = "repos"
-	slotUsers  slot = "users"
-	slotDetail slot = "detail"
+	slotMe      slot = "me"
+	slotList    slot = "list"
+	slotRepos   slot = "repos"
+	slotUsers   slot = "users"
+	slotDetail  slot = "detail"
+	slotChanges slot = "changes"
 )
 
 type inflight struct {

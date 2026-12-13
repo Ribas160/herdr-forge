@@ -51,7 +51,7 @@ Every screen below is drawn with the active driver's words, from its `Terms`: Gi
   config file) keeps `press any key to close` and has no switch.
 - Links go to the driver whose host and URL shape accept them, the active driver first; another driver is switched
   to first (as with `d`, also from the setup screen).
-- GitHub texts: the third detail section is `3 Checks`; the pipeline header is `Checks · ● running · <branch> @ <sha> ·
+- GitHub texts: the third detail section is `3 Checks` (Changes stays `4 Changes`); the pipeline header is `Checks · ● running · <branch> @ <sha> ·
   started 20m ago` when the checks come from several workflow runs (no ID) and `Checks #<run>` for one run; the
   Overview/preview field is `Checks`; `No checks`; the banner says `failed checks` / `checks must pass`. Approvals
   (preview, Overview, banner) read `review required` / `changes requested` / `approved` / `none required` instead of
@@ -156,7 +156,7 @@ Header (all sections):
 ● open  !409  fix: refresh cart totals after promo code removal (SHOP-877)          updated 1d ago
 acme/cart · fix/SHOP-877-promo-totals → master · by @alice · opened 2d ago
 assignee @alice · reviewer @bob pending · labels bug cart
-[1 Overview]  2 Discussions 4 open   3 Pipeline ✗ failed
+[1 Overview]  2 Discussions 4 open   3 Pipeline ✗ failed   4 Changes +92 −18
 ```
 The header line 3 appears once the detail is loaded (`assignee none` when unassigned, `assignees`/`reviewers` for several, labels in teal, left out when there are none). Until then the body shows `⠹ Loading !409 · acme/cart`; a failed first load shows `✗ Can't load !409` (red), the error and `r retry · esc back` inside the pane; a failed `r` keeps the data and shows `Can't refresh !409: <error>` in the status line, while `r` runs the header right side shows `⠹ refreshing…`. An empty description shows `No description` (dim). With the detail cached, the list preview adds `✗ failed at <stage> · <duration>` and a description excerpt; `at <stage>` appears only while the pipeline status is failed, the cached pipeline is ignored when the list reports another status, and a list refresh that shows a newer update or another pipeline status drops the cached detail. A detail opened from a link with a cached copy shows that copy at once and refetches it, with `⠹ refreshing…` in the header. Description links render as the link text followed by the target URL (accent, underlined), never as OSC 8 hyperlinks.
 
@@ -173,7 +173,7 @@ Changes    +92 −18 · 4 files · 5 commits
 Can't merge: conflicts, 1 approval missing   (red on banner bg)
 ```
 The banner lists draft, conflicts, needs rebase and missing approvals whenever they apply; a failed pipeline (`failed pipeline` / `pipeline must pass`) and open threads (`N open threads`) only when GitLab's merge status names them, since a project may not require them. Merged, closed and ready MRs show no banner.
-Hints: `1-3 section · ↑↓ scroll · o browser · y copy url · r refresh · esc back`; with images in the description `1-3 section · ↑↓ scroll · i image · o browser · y copy url · r refresh · esc back`.
+Hints: `1-4 section · ↑↓ scroll · o browser · y copy url · r refresh · esc back`; with images in the description `1-4 section · ↑↓ scroll · i image · o browser · y copy url · r refresh · esc back`.
 
 Image block (description and comments), in place of the image's markdown; text around it keeps its markdown:
 ```
@@ -204,7 +204,7 @@ This runs inside the transaction. …
 ↓ 4 more threads
 ```
 A selected thread taller than the area is shown alone, clipped to the area minus the footer; `↑` `↓` scroll it line by line before moving to the previous or next thread (moving up enters a tall thread at its end). Its footer (dim) counts what is hidden: `↑ 12 more lines · ↓ 40 more lines · ↓ 6 more threads · more in browser` (zero parts left out).
-Hints: `1-3 section · ↑↓ thread · enter thread in browser · S system notes · o browser · esc back`; when the selected thread has images `1-3 section · ↑↓ thread · enter thread in browser · i image · S system notes · o browser · esc back`. Images in a comment are image blocks (see 4) at the comment's indent, without blank lines around them.
+Hints: `1-4 section · ↑↓ thread · enter thread in browser · S system notes · o browser · esc back`; when the selected thread has images `1-4 section · ↑↓ thread · enter thread in browser · i image · S system notes · o browser · esc back`. Images in a comment are image blocks (see 4) at the comment's indent, without blank lines around them.
 
 6. Pipeline:
 ```
@@ -217,7 +217,95 @@ phpunit failed after 3m 10s · enter opens the job log in the browser
 ```
 Failed stage card has a red border; selected job row has selection bg.
 The cursor starts on the first failed job. Every card keeps the 2-column `▸` marker space, the selected stage's name is blue bold, and a job without a duration shows its status word (`skipped`, `pending`). The info line follows the cursor: `<job> failed after` / `passed in` / `running for` / `canceled after <duration>`. A stage longer than the pane shows `↓ 12 more` / `↑ 3 more` (dim) in its bottom border; when the cards do not fit side by side a dim line `← 2 more stages … 3 more stages →` sits under them. Other texts: `No pipeline` (dim, no pipeline at all), `No jobs` (pipeline without stages), `no jobs` inside an empty stage card and `<stage> has no jobs` as its info line.
-Hints: `1-3 section · ←→ stage · ↑↓ job · enter job log in browser · r refresh · esc back`
+Hints: `1-4 section · ←→ stage · ↑↓ job · enter job log in browser · r refresh · esc back`
+
+## 6b. Changes (`4`)
+
+The tab reads `4 Changes +92 −18` (green / red, the PR's or MR's totals; no counts when the forge sent none). The diff
+loads the first time the section opens (never before), stays cached with the detail, and `r` here reloads it
+(keeping the file and line); leaving the detail cancels a load in flight.
+```
+FILES 5                     +92 −18 │  M  src/Cart/PromoCodeService.php                           +11 −4  1/5
+M src/Cart/PromoCodeService.php ✎3 +11 −4│            @@ -80,9 +80,11 @@ final class PromoCodeService
+M src/Cart/CartTotals.php     +5 −1 │    80  80       public function remove(Cart $cart, string $code): void
+A tests/Cart/CartTotalsTest.php +15 │    84     −         $this->db->transaction(function () use ($cart, $promo) {
+R …/Http/Controller/CartController.php ✎1 −3 │        84 +         $this->db->transaction(function () use ($cart, $promo) {
+A public/img/promo-banner.png   bin │ ▸      88 +         $this->totals->recalculate($cart);                   ✎ 3 ▸
+```
+- File list (left, 30 % of the pane, 16–48 columns, `│` divider): header `FILES N` (dim bold) with the totals
+  right; one row per file: status letter bold (`M` yellow, `A` green, `D` red, `R` blue), the directory dim and the
+  file name (accent bold on the selected row, which has the selection background), then `✎N` (yellow, comments in
+  the file's threads), `+a` green, `−d` red; a binary file shows `bin` (dim). A long path loses its start (`…/Http/…`).
+  The list scrolls with the selected file.
+- File bar (top of the diff, mantle background — the pane colour with 20 % black): status letter, the full path
+  bold (cut from the left), `+a −d`, `i/N` dim. Under it an accent note when there is one: `renamed from <old path>`,
+  `new file · N lines`, `deleted file · N lines`.
+- Unified rows: `▸ ` cursor (mauve) · old and new line numbers (dim, right-aligned, at least 3 wide) · sign `−`
+  (red) / `+` (green) · the code (context subtext, added/removed text colour). Backgrounds: added lines the pane
+  colour with 12 % green, removed 12 % red, `@@ -a,b +c,d @@ section` rows 6 % accent with the header in accent; the
+  cursor row has the selection background. A line with review threads ends in `✎ N ▸` (yellow, N comments; `▾`
+  when open). Tabs show as four spaces; a line over 1000 characters is cut with `…`, and every row is cut to the pane.
+- Inline thread (`enter` on a line with `✎`): a rounded box under the line, aligned with the code, at most 84
+  columns, yellow border while a thread in it is open (resolvable and unresolved), border colour otherwise:
+  ```
+  ╭──────────────────────────────────────────────────────────────╮
+  │ ○ open · PromoCodeService.php:88                             │
+  │ @bob · 5h ago                                                │
+  │ This runs inside the transaction. If recalculate() throws, … │
+  │     ↳ @alice · 4h ago                                        │
+  │     Good catch, moving it after commit.                      │
+  │ enter collapse · 2 jumps to Discussions · o opens the thread in GitLab │
+  ╰──────────────────────────────────────────────────────────────╯
+  ```
+  Status label, byline and replies as in Discussions (system notes left out, images as `▣ alt` only, inline code
+  peach); several threads on one line share the box, a blank line apart. `enter` again closes it; opening another
+  line's threads closes the first. While a box is shown `o` opens its (first) thread and `2` opens Discussions with
+  that thread selected. Threads anchor on the line with their number on their side (new side, or old for a
+  comment on a removed line, by the file's new or old path); outdated threads anchor nowhere.
+- Side by side (`s`): the file list hides; old lines left, new right, a `│` between them. Context and `@@` rows fill
+  both halves (the header text on the left); runs of removed and added lines pair up row by row, the missing side
+  drawn in the mantle colour. The cursor row has the selection background on both halves. No thread marks or boxes
+  here. `s` goes back; `tab` goes back with the file list shown.
+- File list hidden (`tab`): the diff takes the full width.
+- Binary file: `Binary file added` (dim, the status word: added / modified / deleted / renamed), for a loaded
+  image `Binary file added · PNG · 640×160 · 2 KB`; then the picture (half blocks or Kitty, at most 80 columns and 20
+  rows) and the caption `▣ promo-banner.png · i open` plus ` · o opens the file in GitLab` (dim); captions for
+  loading/failed images as in 4. A binary file that is not an image (or a deleted one): the dim line, a blank line,
+  `o opens the file in GitLab` (accent).
+- Large file (over 1000 changed lines): a blank line, `Large diff not shown · 2,431 changed lines` (yellow),
+  `Large files are collapsed so the list stays fast.` (dim), `enter loads it here · o opens the file in GitLab`
+  (accent). When the forge itself sent no diff: `GitLab sent no diff for this file because it is too large.` and
+  only `o opens the file in GitLab`.
+- No content change (a pure rename, a mode change): the note, then `No changes to the file's content` (dim).
+- Truncated (the forge or the 300-file limit stopped the list): a banner over the whole width, the pane colour with
+  14 % yellow: ` GitLab returned the first 300 of 312 changed files.` (yellow) left, `o opens the full diff in GitLab `
+  right; `… the first 300 changed files.` when the total is unknown. It is hidden when the MR itself counts no more
+  files than were loaded.
+- Loading: `⠹ Loading changes · !409 · 4 files` (spinner accent, text subtext; the file count from the list,
+  left out when unknown) and the list's loading skeleton (6 rows of two bars). Other sections keep working while it loads.
+- Error: a red rounded box in the middle: `Can't load changes for !409` (red bold), the error (wrapped, ending in a
+  period), `The Overview, Discussions and Pipeline sections still work.` (dim), `r retry · o open in GitLab · esc back`
+  (accent). A failed `r` with a diff on screen keeps it and sets the red status line
+  `Can't refresh the changes of !409: <error>`.
+- No files: `No changed files` (dim).
+- `y` copies a link to the cursor's line (GitLab `…/merge_requests/409/diffs#<sha1 of the path>_<old>_<new>`, GitHub
+  `…/pull/12/files#diff-<sha256 of the path>R<new>` or `L<old>` on a removed line); on a hunk header, or when the
+  forge has no line link, it copies the file's link and the status reads `copied <url> (no link to the line, this is
+  the file)`. `o` opens the open thread, else the file on the forge's changes page.
+- Keys: `↑↓` (`k` `j`) line (side by side: row), the diff scrolling to keep the cursor and an open box on screen;
+  `]` `[` next/previous file (wrapping); `n` `p` next/previous hunk header, past the last hunk to the next file's
+  first (and back), no wrap; `i` opens the binary image (`No image on screen` otherwise).
+
+Hints:
+- diff: `↑↓ line · ]/[ file · n/p hunk · tab file list · s split view · enter thread · y copy line link · o browser · esc back`
+- side by side: `↑↓ line · ]/[ file · n/p hunk · tab show files · s unified view · o browser · esc back`
+- file list hidden: `↑↓ line · ]/[ file · n/p hunk · tab show files · s split view · enter thread · o browser · esc back`
+- binary: `]/[ file · i open image · o browser · esc back` (without `i open image` when it is not an image)
+- large: `]/[ file · enter load diff · o browser · esc back` (without `enter load diff` when the forge sent none)
+- no content change: `]/[ file · o browser · esc back`; no files: `1-4 section · o browser · esc back`
+- loading: `1-4 section · esc back`; error: `r retry · 1-4 section · o browser · esc back`
+
+GitHub reads `GitHub`, `#12` and `Checks` in every text above.
 
 ## 7. Opened from a PR/MR link
 

@@ -134,8 +134,12 @@ type Thread struct {
 	Resolvable bool
 	File       string
 	Line       int
-	URL        string
-	Notes      []Note
+	// OldSide means Line counts in the old version of File (a comment on a removed line).
+	OldSide bool
+	// Outdated means the commented code changed since; Line is where it was then.
+	Outdated bool
+	URL      string
+	Notes    []Note
 }
 
 type Job struct {

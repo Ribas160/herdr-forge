@@ -7,6 +7,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"net/url"
 	"path"
 	"slices"
 	"strings"
@@ -21,6 +22,8 @@ const (
 	GitLabHost = "gitlab.example.com"
 	GitHubHost = github.DefaultHost
 	viewer     = "alice"
+
+	repositoryFilesPart = "/repository/files/"
 )
 
 var (
@@ -33,6 +36,7 @@ var (
 type Provider struct {
 	forge.Provider
 	details []forge.Detail
+	changes map[forge.Ref]forge.Changes
 	users   []forge.User
 	repos   []string
 }
@@ -43,6 +47,7 @@ func NewGitLab(now time.Time) *Provider {
 	return &Provider{
 		Provider: gitlab.NewProvider(GitLabHost, runner),
 		details:  gitlabDetails(now),
+		changes:  gitlabChanges(),
 		users:    people(),
 		repos:    []string{"acme/billing", "acme/docs", "acme/shop", "acme/shop-admin"},
 	}
@@ -54,6 +59,7 @@ func NewGitHub(now time.Time) *Provider {
 	return &Provider{
 		Provider: github.NewProvider(GitHubHost, runner),
 		details:  githubDetails(now),
+		changes:  githubChanges(),
 		users:    people(),
 		repos:    []string{"acme/billing", "acme/infra", "acme/shop", "acme/shop-ios"},
 	}
@@ -186,8 +192,12 @@ func (r pictureRunner) GraphQL(context.Context, string, map[string]any) (json.Ra
 	return nil, ErrNoRequests
 }
 
+func (r pictureRunner) Get(context.Context, string) (json.RawMessage, error) {
+	return nil, ErrNoRequests
+}
+
 func (r pictureRunner) Download(_ context.Context, endpoint string, limit int64) ([]byte, error) {
-	data, ok := r.pictures[path.Base(endpoint)]
+	data, ok := r.pictures[pictureName(endpoint)]
 
 	if !ok {
 		return nil, fmt.Errorf("%s: %w", endpoint, errNotFound)
@@ -198,6 +208,20 @@ func (r pictureRunner) Download(_ context.Context, endpoint string, limit int64)
 	}
 
 	return data, nil
+}
+
+// pictureName is the file an endpoint asks for: the last path segment, or for GitLab's repository files API
+// (projects/<id>/repository/files/<escaped path>/raw?ref=<sha>) the escaped path's last segment.
+func pictureName(endpoint string) string {
+	if _, rest, ok := strings.Cut(endpoint, repositoryFilesPart); ok {
+		escaped, _, _ := strings.Cut(rest, "/")
+
+		if file, err := url.PathUnescape(escaped); err == nil {
+			return path.Base(file)
+		}
+	}
+
+	return path.Base(endpoint)
 }
 
 func people() []forge.User {

@@ -244,3 +244,39 @@ func TestRecordedSearchUsers(t *testing.T) {
 		}
 	}
 }
+
+func TestRecordedChanges(t *testing.T) {
+	tests := []struct {
+		fixture string
+		number  int
+		check   func(forge.ChangedFile) bool
+	}{
+		{fixture: "changes_renamed", number: 101, check: func(f forge.ChangedFile) bool { return f.Status == forge.FileRenamed && f.OldPath != f.NewPath }},
+		{fixture: "changes_image", number: 102, check: func(f forge.ChangedFile) bool { return f.Binary && f.ImageURL != "" }},
+		{fixture: "changes_large", number: 103, check: func(f forge.ChangedFile) bool { return f.TooLarge && len(f.Hunks) == 0 }},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.fixture, func(t *testing.T) {
+			changes, err := recordedProvider(t, tt.fixture).Changes(context.Background(), forge.Ref{Repo: "acme/shop", Number: tt.number})
+
+			if err != nil {
+				t.Fatalf("Changes() error = %v", err)
+			}
+
+			if !slices.ContainsFunc(changes.Files, tt.check) {
+				t.Errorf("no file of the expected kind in %+v", changes.Files)
+			}
+
+			for _, file := range changes.Files {
+				added, removed := forge.CountLines(file.Hunks)
+
+				if len(file.Hunks) > 0 && (added != file.Additions || removed != file.Deletions) {
+					t.Errorf("%s: hunks count +%d −%d, GitHub says +%d −%d", file.NewPath, added, removed, file.Additions, file.Deletions)
+				}
+			}
+
+			goldenParsed(t, tt.fixture, changes)
+		})
+	}
+}

@@ -133,3 +133,50 @@ func TestDownloadFailures(t *testing.T) {
 		t.Errorf("not found: error = %v, want the glab message", err)
 	}
 }
+
+func TestRawFileEndpoint(t *testing.T) {
+	sha := "0123456789abcdef0123456789abcdef01234567"
+	tests := []struct {
+		path string
+		want string
+	}{
+		{path: "/acme/shop/-/raw/" + sha + "/public/img/a b.png", want: "projects/acme%2Fshop/repository/files/public%2Fimg%2Fa%20b.png/raw?ref=" + sha},
+		{path: "/acme/shop/-/raw/" + sha + "/x:id.png", want: "projects/acme%2Fshop/repository/files/x%3Aid.png/raw?ref=" + sha},
+		{path: "/acme/other/-/raw/" + sha + "/a.png", want: ""},
+		{path: "/acme/shop/-/raw/main/a.png", want: ""},
+		{path: "/acme/shop/-/blob/" + sha + "/a.png", want: ""},
+	}
+
+	for _, tt := range tests {
+		if got := rawFileEndpoint(uploadRef, tt.path); got != tt.want {
+			t.Errorf("rawFileEndpoint(%q) = %q, want %q", tt.path, got, tt.want)
+		}
+	}
+}
+
+func TestFetchImageReadsTheMRProjectsFiles(t *testing.T) {
+	sha := "0123456789abcdef0123456789abcdef01234567"
+	runner := &downloadRunner{}
+	provider := NewProvider("gitlab.example.com", runner)
+	link := "https://gitlab.example.com/acme/shop/-/raw/" + sha + "/public/img/banner.png"
+
+	if source := provider.ImageSource(uploadRef, link); source.Kind != forge.ImageFetch {
+		t.Errorf("ImageSource() = %+v, want ImageFetch", source)
+	}
+
+	if _, err := provider.FetchImage(context.Background(), uploadRef, link, 10); err != nil {
+		t.Fatalf("FetchImage() error = %v", err)
+	}
+
+	want := []string{"projects/acme%2Fshop/repository/files/public%2Fimg%2Fbanner.png/raw?ref=" + sha}
+
+	if !reflect.DeepEqual(runner.endpoints, want) {
+		t.Errorf("endpoints = %q, want %q", runner.endpoints, want)
+	}
+
+	other := forge.Ref{Repo: "acme/billing", Number: 1}
+
+	if _, err := provider.FetchImage(context.Background(), other, link, 10); !errors.Is(err, images.ErrNotAllowed) {
+		t.Errorf("another project's MR: error = %v, want ErrNotAllowed", err)
+	}
+}

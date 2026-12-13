@@ -38,6 +38,7 @@ func TestFixturesHoldOnlyMadeUpData(t *testing.T) {
 		t.Run(name, func(t *testing.T) {
 			var texts []string
 			collectStrings(reflect.ValueOf(p.details), &texts)
+			collectStrings(reflect.ValueOf(p.changes), &texts)
 			collectStrings(reflect.ValueOf(p.users), &texts)
 			texts = append(texts, p.repos...)
 
@@ -125,6 +126,11 @@ func collectStrings(v reflect.Value, texts *[]string) {
 	case reflect.Slice, reflect.Array:
 		for i := range v.Len() {
 			collectStrings(v.Index(i), texts)
+		}
+	case reflect.Map:
+		for _, key := range v.MapKeys() {
+			collectStrings(key, texts)
+			collectStrings(v.MapIndex(key), texts)
 		}
 	case reflect.Struct:
 		for i := range v.NumField() {
@@ -426,5 +432,84 @@ func TestPicturesArePNGs(t *testing.T) {
 		if err != nil || picture.Width != gridWidth*gridScale || picture.Height != gridHeight*gridScale {
 			t.Errorf("%s: %dx%d, %v", name, picture.Width, picture.Height, err)
 		}
+	}
+
+	banner, err := images.Decode(bannerPicture())
+
+	if err != nil || banner.Width != bannerWidth*gridScale || banner.Height != bannerRows*gridScale {
+		t.Errorf("banner: %dx%d, %v", banner.Width, banner.Height, err)
+	}
+}
+
+func TestShowcaseChanges(t *testing.T) {
+	tests := []struct {
+		name     string
+		provider *Provider
+		ref      forge.Ref
+		files    int
+	}{
+		{name: "gitlab", provider: NewGitLab(now), ref: forge.Ref{Repo: "acme/shop", Number: 479}, files: 5},
+		{name: "github", provider: NewGitHub(now), ref: forge.Ref{Repo: "acme/shop", Number: 214}, files: 3},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			changes, err := tt.provider.Changes(context.Background(), tt.ref)
+
+			if err != nil || len(changes.Files) != tt.files {
+				t.Fatalf("Changes() = %d files, %v; want %d", len(changes.Files), err, tt.files)
+			}
+
+			detail, _ := tt.provider.Detail(context.Background(), tt.ref)
+			anchored := 0
+
+			for _, file := range changes.Files {
+				anchored += len(file.LineThreads(detail.Threads))
+
+				if added, removed := forge.CountLines(file.Hunks); added != file.Additions || removed != file.Deletions {
+					t.Errorf("%s: counts +%d −%d, hunks +%d −%d", file.NewPath, file.Additions, file.Deletions, added, removed)
+				}
+
+				if link := tt.provider.LineURL(file, 0, 0); len(file.Hunks) > 0 && !strings.HasPrefix(link, file.URL) {
+					t.Errorf("%s: line link %q is not on the file %q", file.NewPath, link, file.URL)
+				}
+			}
+
+			if anchored == 0 {
+				t.Error("no thread sits on a diff line")
+			}
+
+			requireChangesImage(t, tt.provider, tt.ref, changes)
+
+			if _, err := tt.provider.Changes(context.Background(), forge.Ref{Repo: "acme/shop", Number: 1}); err == nil {
+				t.Error("an unknown item has changes")
+			}
+		})
+	}
+}
+
+func requireChangesImage(t *testing.T, p *Provider, ref forge.Ref, changes forge.Changes) {
+	t.Helper()
+
+	index := slices.IndexFunc(changes.Files, func(f forge.ChangedFile) bool { return f.Binary && f.ImageURL != "" })
+
+	if index < 0 {
+		t.Fatal("no binary image in the changes")
+	}
+
+	link := changes.Files[index].ImageURL
+
+	if source := p.ImageSource(ref, link); source.Kind != forge.ImageFetch || source.URL != link {
+		t.Fatalf("image source %+v, want ImageFetch of %s", source, link)
+	}
+
+	data, err := p.FetchImage(context.Background(), ref, link, images.MaxBytes)
+
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	if _, err := images.Decode(data); err != nil {
+		t.Fatalf("decode: %v", err)
 	}
 }

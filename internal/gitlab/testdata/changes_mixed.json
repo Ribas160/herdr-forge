@@ -1,0 +1,69 @@
+{
+  "Changes": {
+    "data": {
+      "project": {
+        "mergeRequest": {
+          "webUrl": "https://gitlab.example.com/acme/shop/-/merge_requests/409",
+          "diffHeadSha": "0123456789abcdef0123456789abcdef01234567",
+          "diffStatsSummary": { "fileCount": 8 },
+          "diffStats": [
+            { "path": "src/Service/CouponService.php", "additions": 2, "deletions": 1 },
+            { "path": "tests/CouponTest.php", "additions": 2, "deletions": 0 },
+            { "path": "src/Legacy.php", "additions": 0, "deletions": 2 },
+            { "path": "src/Http/OrderController.php", "additions": 1, "deletions": 1 },
+            { "path": "public/img/banner.png", "additions": 0, "deletions": 0 },
+            { "path": "var/fixtures/orders.sql", "additions": 4200, "deletions": 0 },
+            null
+          ]
+        }
+      }
+    }
+  },
+  "GET projects/acme%2Fshop/merge_requests/409/diffs?page=1&per_page=100": {
+    "data": [
+      {
+        "diff": "@@ -10,3 +10,4 @@ final class CouponService\n     {\n-        return 0;\n+        $total = 0;\n+        return $total;\n     }\n",
+        "new_path": "src/Service/CouponService.php", "old_path": "src/Service/CouponService.php",
+        "a_mode": "100644", "b_mode": "100644", "new_file": false, "renamed_file": false, "deleted_file": false,
+        "collapsed": false, "too_large": false, "generated_file": false
+      },
+      {
+        "diff": "@@ -0,0 +1,2 @@\n+<?php\n+\n",
+        "new_path": "tests/CouponTest.php", "old_path": "tests/CouponTest.php",
+        "a_mode": "0", "b_mode": "100644", "new_file": true, "renamed_file": false, "deleted_file": false,
+        "collapsed": false, "too_large": false, "generated_file": false
+      },
+      {
+        "diff": "@@ -1,2 +0,0 @@\n-<?php\n-// gone\n",
+        "new_path": "src/Legacy.php", "old_path": "src/Legacy.php",
+        "a_mode": "100644", "b_mode": "0", "new_file": false, "renamed_file": false, "deleted_file": true,
+        "collapsed": false, "too_large": false, "generated_file": false
+      },
+      {
+        "diff": "@@ -5,1 +5,1 @@\n-old\n\\ No newline at end of file\n+new\n\\ No newline at end of file\n",
+        "new_path": "src/Http/OrderController.php", "old_path": "src/OrderController.php",
+        "a_mode": "100644", "b_mode": "100644", "new_file": false, "renamed_file": true, "deleted_file": false,
+        "collapsed": false, "too_large": false, "generated_file": false
+      },
+      {
+        "diff": "Binary files /dev/null and b/public/img/banner.png differ\n",
+        "new_path": "public/img/banner.png", "old_path": "public/img/banner.png",
+        "a_mode": "0", "b_mode": "100644", "new_file": true, "renamed_file": false, "deleted_file": false,
+        "collapsed": false, "too_large": false, "generated_file": false
+      },
+      {
+        "diff": "",
+        "new_path": "var/fixtures/orders.sql", "old_path": "var/fixtures/orders.sql",
+        "a_mode": "0", "b_mode": "100644", "new_file": true, "renamed_file": false, "deleted_file": false,
+        "collapsed": false, "too_large": true, "generated_file": false
+      },
+      {
+        "diff": "",
+        "new_path": "docs/notes.md", "old_path": "docs/notes.md",
+        "a_mode": "100644", "b_mode": "100644", "new_file": false, "renamed_file": false, "deleted_file": false,
+        "collapsed": true, "too_large": false, "generated_file": false
+      },
+      null
+    ]
+  }
+}

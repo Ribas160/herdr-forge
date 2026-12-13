@@ -57,6 +57,8 @@
       "Resolvable": false,
       "File": "",
       "Line": 0,
+      "OldSide": false,
+      "Outdated": false,
       "URL": "https://github.com/acme/shop/pull/101#pullrequestreview-9033",
       "Notes": [
         {
@@ -75,6 +77,8 @@
       "Resolvable": false,
       "File": "",
       "Line": 0,
+      "OldSide": false,
+      "Outdated": false,
       "URL": "https://github.com/acme/shop/pull/101#issuecomment-9027",
       "Notes": [
         {
@@ -93,6 +97,8 @@
       "Resolvable": false,
       "File": "",
       "Line": 0,
+      "OldSide": false,
+      "Outdated": false,
       "URL": "https://github.com/acme/shop/pull/101#issuecomment-9028",
       "Notes": [
         {
@@ -111,6 +117,8 @@
       "Resolvable": false,
       "File": "",
       "Line": 0,
+      "OldSide": false,
+      "Outdated": false,
       "URL": "https://github.com/acme/shop/pull/101#issuecomment-9029",
       "Notes": [
         {
@@ -129,6 +137,8 @@
       "Resolvable": false,
       "File": "",
       "Line": 0,
+      "OldSide": false,
+      "Outdated": false,
       "URL": "https://github.com/acme/shop/pull/101#issuecomment-9030",
       "Notes": [
         {
@@ -147,6 +157,8 @@
       "Resolvable": false,
       "File": "",
       "Line": 0,
+      "OldSide": false,
+      "Outdated": false,
       "URL": "https://github.com/acme/shop/pull/101#issuecomment-9031",
       "Notes": [
         {
@@ -165,6 +177,8 @@
       "Resolvable": false,
       "File": "",
       "Line": 0,
+      "OldSide": false,
+      "Outdated": false,
       "URL": "https://github.com/acme/shop/pull/101#issuecomment-9032",
       "Notes": [
         {
@@ -183,6 +197,8 @@
       "Resolvable": true,
       "File": "src/module_0/file_1.go",
       "Line": 309,
+      "OldSide": false,
+      "Outdated": true,
       "URL": "https://github.com/acme/shop/pull/101#discussion_r9024",
       "Notes": [
         {
@@ -201,6 +217,8 @@
       "Resolvable": true,
       "File": "src/module_1/file_2.go",
       "Line": 1,
+      "OldSide": false,
+      "Outdated": false,
       "URL": "https://github.com/acme/shop/pull/101#discussion_r9025",
       "Notes": [
         {
@@ -219,6 +237,8 @@
       "Resolvable": false,
       "File": "",
       "Line": 0,
+      "OldSide": false,
+      "Outdated": false,
       "URL": "https://github.com/acme/shop/pull/101#pullrequestreview-9034",
       "Notes": [
         {
@@ -237,6 +257,8 @@
       "Resolvable": true,
       "File": "src/module_2/file_3.go",
       "Line": 4201,
+      "OldSide": false,
+      "Outdated": true,
       "URL": "https://github.com/acme/shop/pull/101#discussion_r9026",
       "Notes": [
         {

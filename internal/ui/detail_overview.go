@@ -28,6 +28,7 @@ func (m *Model) overviewColumns() (int, int) {
 
 func (m *Model) layoutDetail() {
 	detail := m.detail
+	m.scrollChanges()
 
 	if detail == nil || detail.data == nil {
 		return

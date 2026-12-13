@@ -1,12 +1,15 @@
 # internal/github test data
 
-## list_mixed.json, detail_*.json
+## list_mixed.json, detail_*.json, changes_mixed.json
 
 Hand-written responses for edge cases the real account did not produce on demand (null nodes, team and
 re-requested reviewers, outdated threads, pending and empty reviews, status contexts, queued and running
 checks, one finished workflow run, truncated lists). Each file maps a GraphQL operation name (`Me`, `ListOpen`,
 `ListMerged`, `ListClosed`, `TabCounts`, `Detail`, `ViewerOrgs`, `SearchRepos`, `SearchUsers`) to a response
-envelope `{"data": …, "errors": ["…"]}`; `errors` turns the fake runner's answer into a `forge.PartialError`.
+envelope `{"data": …, "errors": ["…"]}`; `errors` turns the fake runner's answer into a `forge.PartialError`. REST
+answers (a PR's files) sit under `"GET <endpoint>"`, e.g. `"GET repos/acme/shop/pulls/409/files?per_page=100&page=1"`,
+with the JSON array as `data`; `changes_mixed.json` covers modified, renamed, binary, too large (no patch), removed,
+added and unknown-status files.
 
 ## recorded/
 
@@ -26,6 +29,12 @@ capped) and the detail keeps the first 6 PR comments.
 
 Before saving, check that no original login, owner, repo, title, branch, path or name survives and grep for
 the account's real login. Raw recordings never enter the repo.
+
+`recorded/changes_renamed.json`, `changes_image.json` and `changes_large.json` are first pages of
+`pulls/<n>/files` of three public PRs (added, modified and renamed files; a modified PNG without a patch; a
+8434-line lock file GitHub sent no patch for), scrubbed like the MR diffs in `internal/gitlab/testdata/README.md`:
+made-up paths and SHAs, URLs rewritten to `acme/shop`, every patch line reduced to its prefix, indentation and
+`made-up line N`, PRs renumbered 101–103. Statuses, counts, hunk headers and which fields are missing are real.
 
 ## gh/
 

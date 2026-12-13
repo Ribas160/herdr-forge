@@ -1,0 +1,62 @@
+{
+  "Changes": {
+    "data": {
+      "project": {
+        "mergeRequest": {
+          "webUrl": "https://gitlab.example.com/acme/shop/-/merge_requests/501",
+          "diffHeadSha": "41fcc70909d5ae939863a6966d4cb61225260830",
+          "diffStatsSummary": {
+            "fileCount": 2
+          },
+          "diffStats": [
+            {
+              "path": "src/Service/File1.bin",
+              "additions": 13,
+              "deletions": 4
+            },
+            {
+              "path": "tests/Cart/File2.bin",
+              "additions": 0,
+              "deletions": 0
+            },
+            {
+              "path": "config/File3.bin",
+              "additions": 0,
+              "deletions": 0
+            }
+          ]
+        }
+      }
+    }
+  },
+  "GET projects/acme%2Fshop/merge_requests/501/diffs?page=1&per_page=100": {
+    "data": [
+      {
+        "diff": "@@ -39,7 +39,13 @@ section\n made-up line 2\n \n made-up line 4\n-made-up line 5\n+made-up line 6\n+made-up line 7\n+made-up line 8\n+\n+made-up line 10\n+made-up line 11\n+made-up line 12\n \n made-up line 14\n \n@@ -111,9 +117,12 @@ section\n made-up line 17\n made-up line 18\n \n-made-up line 20\n-\n-made-up line 22\n+made-up line 23\n+made-up line 24\n+made-up line 25\n+made-up line 26\n+made-up line 27\n+ made-up line 28\n \n made-up line 30\n made-up line 31\n",
+        "collapsed": false,
+        "too_large": false,
+        "new_path": "src/Service/File1.bin",
+        "old_path": "src/Service/File1.bin",
+        "a_mode": "100755",
+        "b_mode": "100755",
+        "new_file": false,
+        "renamed_file": false,
+        "deleted_file": false,
+        "generated_file": false
+      },
+      {
+        "diff": "Binary files a/config/File3.bin and b/tests/Cart/File2.bin differ\n",
+        "collapsed": false,
+        "too_large": false,
+        "new_path": "tests/Cart/File2.bin",
+        "old_path": "config/File3.bin",
+        "a_mode": "100644",
+        "b_mode": "100644",
+        "new_file": false,
+        "renamed_file": true,
+        "deleted_file": false,
+        "generated_file": false
+      }
+    ]
+  }
+}

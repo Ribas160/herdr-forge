@@ -1,0 +1,29 @@
+{
+  "GET repos/acme/shop/pulls/103/files?per_page=100&page=1": {
+    "data": [
+      {
+        "sha": "b065babb58296da18241a4c6e6fec873decd6355",
+        "filename": "src/Service/File1.json",
+        "status": "modified",
+        "additions": 2649,
+        "deletions": 5785,
+        "changes": 8434,
+        "blob_url": "https://github.com/acme/shop/blob/2bfa9541d3745ad414c1dc6f8d7a15d3d9e69420/src/Service/File1.json",
+        "raw_url": "https://github.com/acme/shop/raw/2bfa9541d3745ad414c1dc6f8d7a15d3d9e69420/src/Service/File1.json",
+        "contents_url": "https://api.github.com/repos/acme/shop/contents/src/Service/File1.json?ref=2bfa9541d3745ad414c1dc6f8d7a15d3d9e69420"
+      },
+      {
+        "sha": "dbd00121f5cc8d77442089fe4f52ae400380e898",
+        "filename": "tests/Cart/File2.json",
+        "status": "modified",
+        "additions": 1,
+        "deletions": 1,
+        "changes": 2,
+        "blob_url": "https://github.com/acme/shop/blob/2bfa9541d3745ad414c1dc6f8d7a15d3d9e69420/tests/Cart/File2.json",
+        "raw_url": "https://github.com/acme/shop/raw/2bfa9541d3745ad414c1dc6f8d7a15d3d9e69420/tests/Cart/File2.json",
+        "contents_url": "https://api.github.com/repos/acme/shop/contents/tests/Cart/File2.json?ref=2bfa9541d3745ad414c1dc6f8d7a15d3d9e69420",
+        "patch": "@@ -78,7 +78,7 @@\n     made-up line 2\n     made-up line 3\n     made-up line 4\n-    made-up line 5\n+    made-up line 6\n     made-up line 7\n     made-up line 8\n     made-up line 9"
+      }
+    ]
+  }
+}

@@ -1,0 +1,224 @@
+{
+  "Files": [
+    {
+      "OldPath": "src/Service/File1.bin",
+      "NewPath": "src/Service/File1.bin",
+      "Status": "modified",
+      "Additions": 13,
+      "Deletions": 4,
+      "Binary": false,
+      "TooLarge": false,
+      "Hunks": [
+        {
+          "OldStart": 39,
+          "OldLines": 7,
+          "NewStart": 39,
+          "NewLines": 13,
+          "Header": "@@ -39,7 +39,13 @@ section",
+          "Lines": [
+            {
+              "Kind": "context",
+              "OldNo": 39,
+              "NewNo": 39,
+              "Text": "made-up line 2"
+            },
+            {
+              "Kind": "context",
+              "OldNo": 40,
+              "NewNo": 40,
+              "Text": ""
+            },
+            {
+              "Kind": "context",
+              "OldNo": 41,
+              "NewNo": 41,
+              "Text": "made-up line 4"
+            },
+            {
+              "Kind": "removed",
+              "OldNo": 42,
+              "NewNo": 0,
+              "Text": "made-up line 5"
+            },
+            {
+              "Kind": "added",
+              "OldNo": 0,
+              "NewNo": 42,
+              "Text": "made-up line 6"
+            },
+            {
+              "Kind": "added",
+              "OldNo": 0,
+              "NewNo": 43,
+              "Text": "made-up line 7"
+            },
+            {
+              "Kind": "added",
+              "OldNo": 0,
+              "NewNo": 44,
+              "Text": "made-up line 8"
+            },
+            {
+              "Kind": "added",
+              "OldNo": 0,
+              "NewNo": 45,
+              "Text": ""
+            },
+            {
+              "Kind": "added",
+              "OldNo": 0,
+              "NewNo": 46,
+              "Text": "made-up line 10"
+            },
+            {
+              "Kind": "added",
+              "OldNo": 0,
+              "NewNo": 47,
+              "Text": "made-up line 11"
+            },
+            {
+              "Kind": "added",
+              "OldNo": 0,
+              "NewNo": 48,
+              "Text": "made-up line 12"
+            },
+            {
+              "Kind": "context",
+              "OldNo": 43,
+              "NewNo": 49,
+              "Text": ""
+            },
+            {
+              "Kind": "context",
+              "OldNo": 44,
+              "NewNo": 50,
+              "Text": "made-up line 14"
+            },
+            {
+              "Kind": "context",
+              "OldNo": 45,
+              "NewNo": 51,
+              "Text": ""
+            }
+          ]
+        },
+        {
+          "OldStart": 111,
+          "OldLines": 9,
+          "NewStart": 117,
+          "NewLines": 12,
+          "Header": "@@ -111,9 +117,12 @@ section",
+          "Lines": [
+            {
+              "Kind": "context",
+              "OldNo": 111,
+              "NewNo": 117,
+              "Text": "made-up line 17"
+            },
+            {
+              "Kind": "context",
+              "OldNo": 112,
+              "NewNo": 118,
+              "Text": "made-up line 18"
+            },
+            {
+              "Kind": "context",
+              "OldNo": 113,
+              "NewNo": 119,
+              "Text": ""
+            },
+            {
+              "Kind": "removed",
+              "OldNo": 114,
+              "NewNo": 0,
+              "Text": "made-up line 20"
+            },
+            {
+              "Kind": "removed",
+              "OldNo": 115,
+              "NewNo": 0,
+              "Text": ""
+            },
+            {
+              "Kind": "removed",
+              "OldNo": 116,
+              "NewNo": 0,
+              "Text": "made-up line 22"
+            },
+            {
+              "Kind": "added",
+              "OldNo": 0,
+              "NewNo": 120,
+              "Text": "made-up line 23"
+            },
+            {
+              "Kind": "added",
+              "OldNo": 0,
+              "NewNo": 121,
+              "Text": "made-up line 24"
+            },
+            {
+              "Kind": "added",
+              "OldNo": 0,
+              "NewNo": 122,
+              "Text": "made-up line 25"
+            },
+            {
+              "Kind": "added",
+              "OldNo": 0,
+              "NewNo": 123,
+              "Text": "made-up line 26"
+            },
+            {
+              "Kind": "added",
+              "OldNo": 0,
+              "NewNo": 124,
+              "Text": "made-up line 27"
+            },
+            {
+              "Kind": "added",
+              "OldNo": 0,
+              "NewNo": 125,
+              "Text": " made-up line 28"
+            },
+            {
+              "Kind": "context",
+              "OldNo": 117,
+              "NewNo": 126,
+              "Text": ""
+            },
+            {
+              "Kind": "context",
+              "OldNo": 118,
+              "NewNo": 127,
+              "Text": "made-up line 30"
+            },
+            {
+              "Kind": "context",
+              "OldNo": 119,
+              "NewNo": 128,
+              "Text": "made-up line 31"
+            }
+          ]
+        }
+      ],
+      "URL": "https://gitlab.example.com/acme/shop/-/merge_requests/501/diffs#7a49f4dbbfbf4b71cd62dc8eff0961601bf764e8",
+      "ImageURL": ""
+    },
+    {
+      "OldPath": "config/File3.bin",
+      "NewPath": "tests/Cart/File2.bin",
+      "Status": "renamed",
+      "Additions": 0,
+      "Deletions": 0,
+      "Binary": true,
+      "TooLarge": false,
+      "Hunks": null,
+      "URL": "https://gitlab.example.com/acme/shop/-/merge_requests/501/diffs#4d0359c01a4deb12bb0ed14ba1267171fe39ea45",
+      "ImageURL": ""
+    }
+  ],
+  "Total": 2,
+  "Truncated": false,
+  "URL": "https://gitlab.example.com/acme/shop/-/merge_requests/501/diffs"
+}

@@ -18,7 +18,7 @@ func githubJobURL(repo string, run, id int) string {
 }
 
 func githubPictures() map[string][]byte {
-	return map[string][]byte{wishlistAsset: wishlistPicture()}
+	return map[string][]byte{wishlistAsset: wishlistPicture(), shareDialogFile: wishlistPicture()}
 }
 
 func githubDetails(now time.Time) []forge.Detail {

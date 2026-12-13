@@ -223,6 +223,7 @@ func (d discussionNode) thread() (forge.Thread, bool) {
 	if first.Position != nil {
 		thread.File = first.Position.FilePath
 		thread.Line = first.Position.line()
+		thread.OldSide = first.Position.NewLine <= 0 && first.Position.OldLine > 0
 	}
 
 	for _, note := range notes {

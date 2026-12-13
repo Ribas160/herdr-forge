@@ -108,3 +108,11 @@ func parseMergeRequestURL(host, raw string) (forge.Ref, bool) {
 
 	return forge.Ref{Repo: repo, Number: number}, true
 }
+
+func (p *Provider) Changes(ctx context.Context, ref forge.Ref) (forge.Changes, error) {
+	return fetchChanges(ctx, p.runner, p.host, ref)
+}
+
+func (p *Provider) LineURL(file forge.ChangedFile, hunk, line int) string {
+	return lineURL(file, hunk, line)
+}

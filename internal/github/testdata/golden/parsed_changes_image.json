@@ -1,0 +1,101 @@
+{
+  "Files": [
+    {
+      "OldPath": "src/Service/File1.png",
+      "NewPath": "src/Service/File1.png",
+      "Status": "modified",
+      "Additions": 0,
+      "Deletions": 0,
+      "Binary": true,
+      "TooLarge": false,
+      "Hunks": null,
+      "URL": "https://github.com/acme/shop/pull/102/files#diff-2f2a00a345eba540554b46826f83fb34ea773cbf5b124a4a920781557c25d321",
+      "ImageURL": "https://github.com/acme/shop/raw/d3f391a46025df1fee13692e0c819da88b0ac91c/src/Service/File1.png"
+    },
+    {
+      "OldPath": "tests/Cart/File2.md",
+      "NewPath": "tests/Cart/File2.md",
+      "Status": "modified",
+      "Additions": 1,
+      "Deletions": 2,
+      "Binary": false,
+      "TooLarge": false,
+      "Hunks": [
+        {
+          "OldStart": 98,
+          "OldLines": 9,
+          "NewStart": 98,
+          "NewLines": 8,
+          "Header": "@@ -98,9 +98,8 @@ section",
+          "Lines": [
+            {
+              "Kind": "context",
+              "OldNo": 98,
+              "NewNo": 98,
+              "Text": "   made-up line 2"
+            },
+            {
+              "Kind": "context",
+              "OldNo": 99,
+              "NewNo": 99,
+              "Text": ""
+            },
+            {
+              "Kind": "context",
+              "OldNo": 100,
+              "NewNo": 100,
+              "Text": "made-up line 4"
+            },
+            {
+              "Kind": "removed",
+              "OldNo": 101,
+              "NewNo": 0,
+              "Text": "made-up line 5"
+            },
+            {
+              "Kind": "added",
+              "OldNo": 0,
+              "NewNo": 101,
+              "Text": "made-up line 6"
+            },
+            {
+              "Kind": "context",
+              "OldNo": 102,
+              "NewNo": 102,
+              "Text": ""
+            },
+            {
+              "Kind": "removed",
+              "OldNo": 103,
+              "NewNo": 0,
+              "Text": "   made-up line 8"
+            },
+            {
+              "Kind": "context",
+              "OldNo": 104,
+              "NewNo": 103,
+              "Text": ""
+            },
+            {
+              "Kind": "context",
+              "OldNo": 105,
+              "NewNo": 104,
+              "Text": "made-up line 10"
+            },
+            {
+              "Kind": "context",
+              "OldNo": 106,
+              "NewNo": 105,
+              "Text": ""
+            }
+          ]
+        }
+      ],
+      "URL": "https://github.com/acme/shop/pull/102/files#diff-d367b8e04674b8a121bbaefeb6f24f78f521886ae284cb634e473dfccf189a81",
+      "ImageURL": ""
+    }
+  ],
+  "Total": 0,
+  "Truncated": false,
+  "URL": "https://github.com/acme/shop/pull/102/files"
+}

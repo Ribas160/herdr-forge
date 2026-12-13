@@ -1,10 +1,20 @@
 package ui
 
 import (
+	"image/color"
+
 	mdansi "charm.land/glamour/v2/ansi"
 	"charm.land/lipgloss/v2"
 
 	"github.com/Ribas160/herdr-forge/internal/theme"
+)
+
+// Diff backgrounds are the pane colour with a little of the line's colour, so code stays readable on them.
+const (
+	diffTint = 0.12
+	hunkTint = 0.06
+	barShade = 0.2
+	warnTint = 0.14
 )
 
 type styles struct {
@@ -23,6 +33,11 @@ type styles struct {
 	divider  lipgloss.Style
 	errorBox lipgloss.Style
 	markdown mdansi.StyleConfig
+	diffAdd  color.Color
+	diffDel  color.Color
+	diffHunk color.Color
+	diffBar  color.Color
+	warnBg   color.Color
 }
 
 func newStyles(palette theme.Palette) styles {
@@ -45,5 +60,10 @@ func newStyles(palette theme.Palette) styles {
 			BorderForeground(palette.Red).
 			Padding(boxVerticalPadding, boxPadding),
 		markdown: markdownStyle(palette),
+		diffAdd:  palette.Tint(palette.Green, diffTint),
+		diffDel:  palette.Tint(palette.Red, diffTint),
+		diffHunk: palette.Tint(palette.Accent, hunkTint),
+		diffBar:  palette.Tint(color.Black, barShade),
+		warnBg:   palette.Tint(palette.Yellow, warnTint),
 	}
 }
