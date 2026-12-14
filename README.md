@@ -68,7 +68,7 @@ terminal. It only reads: nothing is ever written to GitHub or GitLab.
 herdr plugin install Ribas160/herdr-forge
 ```
 
-herdr fetches the plugin from GitHub (the default branch; `--ref v0.1.0` pins a release tag), shows a preview of
+herdr fetches the plugin from GitHub (the default branch; `--ref v0.2.0` pins a release tag), shows a preview of
 what it is about to install and asks you to confirm (`-y` skips the question). It then runs the plugin's build
 step:
 

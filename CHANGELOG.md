@@ -6,6 +6,8 @@ All notable changes to herdr-forge are documented here. The format is based on
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-14
+
 ### Added
 
 - Detail section `4 Changes` (`+A −D` on its tab): the changed files and a unified or side-by-side diff with old
@@ -42,5 +44,6 @@ First public release.
   verifies its SHA-256 checksum, or builds from source when Go is installed and no release binary is available.
 - `herdr-forge --version`.
 
-[Unreleased]: https://github.com/Ribas160/herdr-forge/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/Ribas160/herdr-forge/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/Ribas160/herdr-forge/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/Ribas160/herdr-forge/releases/tag/v0.1.0
