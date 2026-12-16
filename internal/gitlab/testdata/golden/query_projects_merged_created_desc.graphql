@@ -1,0 +1,35 @@
+query ListMerged($repos: [String!]!) {
+  list: projects(fullPaths: $repos, first: 1) {
+    nodes {
+      fullPath
+      g0: mergeRequests(state: merged, sort: CREATED_DESC, first: 50) {
+        count
+        nodes { ...MRFields }
+      }
+    }
+  }
+}
+
+fragment MRFields on MergeRequest {
+  iid
+  title
+  webUrl
+  draft
+  state
+  project { fullPath }
+  author { username }
+  reviewers { nodes { username mergeRequestInteraction { reviewState approved } } }
+  sourceBranch
+  targetBranch
+  createdAt
+  updatedAt
+  conflicts
+  detailedMergeStatus
+  headPipeline { status }
+  approvalsLeft
+  approvalsRequired
+  userNotesCount
+  resolvedDiscussionsCount
+  resolvableDiscussionsCount
+  diffStatsSummary { additions deletions fileCount }
+}

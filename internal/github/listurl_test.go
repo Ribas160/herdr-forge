@@ -74,6 +74,31 @@ func TestProviderListURL(t *testing.T) {
 			want:  "is:pr archived:false is:merged repo:acme/shop sort:updated-desc",
 		},
 		{
+			name:  "least recently updated",
+			query: forge.Query{Groups: []forge.StateGroup{openAnyGroup}, Root: forge.RoleAuthor, Author: "alice", Order: forge.OrderUpdatedAsc},
+			want:  "is:pr archived:false is:open author:alice sort:updated-asc",
+		},
+		{
+			name:  "newest over every state",
+			query: forge.Query{Groups: []forge.StateGroup{openAnyGroup, mergedGroup, closedGroup}, Root: forge.RoleAssignee, Assignee: "alice", Order: forge.OrderCreatedDesc},
+			want:  "is:pr archived:false assignee:alice sort:created-desc",
+		},
+		{
+			name:  "oldest over merged and closed",
+			query: forge.Query{Groups: []forge.StateGroup{mergedGroup, closedGroup}, Repos: []string{"acme/shop"}, Order: forge.OrderCreatedAsc},
+			want:  "is:pr archived:false is:closed repo:acme/shop sort:created-asc",
+		},
+		{
+			name:  "newest over open and closed",
+			query: forge.Query{Groups: []forge.StateGroup{openAnyGroup, closedGroup}, Root: forge.RoleAuthor, Author: "alice", Order: forge.OrderCreatedDesc},
+			want:  "is:pr archived:false is:unmerged author:alice sort:created-desc",
+		},
+		{
+			name:  "unknown order falls back to recently updated",
+			query: forge.Query{Groups: []forge.StateGroup{mergedGroup}, Root: forge.RoleAuthor, Author: "alice", Order: "title-asc"},
+			want:  "is:pr archived:false is:merged author:alice sort:updated-desc",
+		},
+		{
 			name:  "no scope",
 			query: forge.Query{Groups: []forge.StateGroup{openAnyGroup}},
 		},

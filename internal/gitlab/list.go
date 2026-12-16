@@ -35,6 +35,7 @@ type mergeRequestNode struct {
 	Reviewers                  reviewerNodes `json:"reviewers"`
 	SourceBranch               string        `json:"sourceBranch"`
 	TargetBranch               string        `json:"targetBranch"`
+	CreatedAt                  time.Time     `json:"createdAt"`
 	UpdatedAt                  time.Time     `json:"updatedAt"`
 	Conflicts                  bool          `json:"conflicts"`
 	DetailedMergeStatus        string        `json:"detailedMergeStatus"`
@@ -232,10 +233,7 @@ func buildPage(src source, results []requestResult) (forge.Page, error) {
 		found = append(found, root.repos...)
 	}
 
-	slices.SortStableFunc(page.Items, func(a, b forge.ChangeRequest) int {
-		return b.UpdatedAt.Compare(a.UpdatedAt)
-	})
-
+	page.Items = forge.SortItems(page.Items, src.order)
 	page.Capped = page.Total > len(page.Items)
 	page.MissingRepos = missingRepos(src.repos, found)
 
@@ -453,6 +451,7 @@ func (n mergeRequestNode) changeRequest() (forge.ChangeRequest, error) {
 		Reviewers:         n.Reviewers.reviewers(),
 		SourceBranch:      n.SourceBranch,
 		TargetBranch:      n.TargetBranch,
+		CreatedAt:         n.CreatedAt,
 		UpdatedAt:         n.UpdatedAt,
 		HasConflicts:      n.Conflicts,
 		Merge:             mapMergeStatus(n.DetailedMergeStatus, state),

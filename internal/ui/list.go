@@ -9,6 +9,7 @@ import (
 
 	"charm.land/lipgloss/v2"
 
+	"github.com/Ribas160/herdr-forge/internal/filter"
 	"github.com/Ribas160/herdr-forge/internal/forge"
 )
 
@@ -22,6 +23,7 @@ const (
 	columnGap       = "   "
 	narrowColumnGap = "  "
 	rowEdgeSpaces   = 2
+	noDate          = "–"
 )
 
 type listState struct {
@@ -33,6 +35,7 @@ type listState struct {
 	attemptedAt time.Time
 	refreshErr  error
 	blocked     error
+	reordering  bool
 }
 
 func (l listState) selectedItem() (forge.ChangeRequest, bool) {
@@ -62,6 +65,16 @@ func (l *listState) apply(page forge.Page) {
 	l.page = page
 	l.loaded = true
 	l.selected = l.indexAfterReload(previous.Ref, hadSelection)
+}
+
+func (l *listState) arrange(sort filter.Sort) {
+	if !l.loaded {
+		return
+	}
+
+	page := l.page
+	page.Items = filter.Arrange(l.page.Items, sort)
+	l.apply(page)
 }
 
 func (l listState) indexAfterReload(ref forge.Ref, hadSelection bool) int {
@@ -129,7 +142,7 @@ func (m *Model) renderRow(item forge.ChangeRequest, width, refWidth int, selecte
 	glyph := m.styles.stateGlyph(item.State)
 	ref := " " + padRight(item.Ref.String(m.terms), refWidth) + narrowColumnGap
 	pipeline := m.styles.pipelineLabel(item.PipelineStatus)
-	age := padLeft(shortAge(m.now().Sub(item.UpdatedAt)), ageWidth)
+	age := padLeft(m.ageText(m.listDate(item), shortAge), ageWidth)
 	indent := lipgloss.Width(glyph.text + ref)
 	titleWidth := width - indent - pipelineWidth - len(columnGap) - ageWidth - rowEdgeSpaces
 	titleStyle := m.styles.text
@@ -147,6 +160,22 @@ func (m *Model) renderRow(item forge.ChangeRequest, width, refWidth int, selecte
 		p.gap(" ")
 
 	return []string{first, m.renderRowDetails(item, width, indent, p)}
+}
+
+func (m *Model) listDate(item forge.ChangeRequest) time.Time {
+	if m.activeFilter().Sort.ShowsCreated() {
+		return item.CreatedAt
+	}
+
+	return item.UpdatedAt
+}
+
+func (m *Model) ageText(at time.Time, format func(time.Duration) string) string {
+	if at.IsZero() {
+		return noDate
+	}
+
+	return format(m.now().Sub(at))
 }
 
 func (m *Model) renderRowDetails(item forge.ChangeRequest, width, indent int, p painter) string {
@@ -169,13 +198,23 @@ func (m *Model) renderRowDetails(item forge.ChangeRequest, width, indent int, p 
 func (m *Model) renderCappedFooter(width int) string {
 	p := painter{background: m.styles.palette.Selection, selected: m.list.footerSelected()}
 	shown := fmt.Sprintf("showing %d of %d · ", len(m.list.page.Items), m.list.page.Total)
+	note := m.cappedSortNote()
 	rest := " opens the full list in " + m.terms.Name
-	used := lipgloss.Width(shown) + lipgloss.Width(keyText(m.keys.browser)) + lipgloss.Width(rest)
+	used := lipgloss.Width(shown) + lipgloss.Width(note) + lipgloss.Width(keyText(m.keys.browser)) + lipgloss.Width(rest)
 
 	return p.paint(m.styles.dim, shown) +
+		p.paint(m.styles.yellow, note) +
 		p.paint(m.styles.accent, keyText(m.keys.browser)) +
 		p.paint(m.styles.dim, rest) +
 		p.gap(strings.Repeat(" ", max(width-used, 0)))
+}
+
+func (m *Model) cappedSortNote() string {
+	if !m.activeFilter().Sort.Local() {
+		return ""
+	}
+
+	return fmt.Sprintf("sorted within the %d loaded · ", len(m.list.page.Items))
 }
 
 func shortRepo(path string) string {

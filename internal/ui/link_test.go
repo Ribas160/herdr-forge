@@ -8,6 +8,7 @@ import (
 
 	tea "charm.land/bubbletea/v2"
 
+	"github.com/Ribas160/herdr-forge/internal/filter"
 	"github.com/Ribas160/herdr-forge/internal/forge"
 	"github.com/Ribas160/herdr-forge/internal/store"
 	"github.com/Ribas160/herdr-forge/internal/theme"
@@ -206,14 +207,16 @@ func TestLinkHostMatchIgnoresCase(t *testing.T) {
 
 func TestLinkClosesOverlays(t *testing.T) {
 	tests := []struct {
-		name string
-		keys []string
+		name   string
+		keys   []string
+		opened func(m *Model) bool
 	}{
-		{name: "help", keys: []string{"?"}},
-		{name: "filter form", keys: []string{"f"}},
-		{name: "repo picker", keys: []string{"R"}},
-		{name: "picker from the form", keys: []string{"f", "R"}},
-		{name: "user picker", keys: []string{"f", "down", "down", "space", "b", "o"}},
+		{name: "help", keys: []string{"?"}, opened: func(m *Model) bool { return m.help.open }},
+		{name: "filter form", keys: []string{"f"}, opened: func(m *Model) bool { return m.form != nil }},
+		{name: "repo picker", keys: []string{"R"}, opened: func(m *Model) bool { return m.picker != nil }},
+		{name: "picker from the form", keys: []string{"f", "R"}, opened: func(m *Model) bool { return m.picker != nil }},
+		{name: "user picker", keys: []string{"f", "down", "down", "space", "b", "o"}, opened: func(m *Model) bool { return m.userPicker != nil }},
+		{name: "sort menu", keys: []string{"s"}, opened: func(m *Model) bool { return m.sortMenu != nil }},
 	}
 
 	for _, tt := range tests {
@@ -224,15 +227,51 @@ func TestLinkClosesOverlays(t *testing.T) {
 				h.press(key)
 			}
 
+			if !tt.opened(h.model) {
+				t.Fatalf("%s did not open", tt.name)
+			}
+
 			h.followLink(LinkRequest{URL: cartURL})
 
-			if h.model.help.open || h.model.form != nil || h.model.picker != nil || h.model.userPicker != nil || !h.model.viewingDetail(cartRef) {
-				t.Fatalf("overlays left open: help %v, form %v, picker %v, user picker %v",
-					h.model.help.open, h.model.form != nil, h.model.picker != nil, h.model.userPicker != nil)
+			if h.model.help.open || h.model.form != nil || h.model.picker != nil || h.model.userPicker != nil || h.model.sortMenu != nil || !h.model.viewingDetail(cartRef) {
+				t.Fatalf("overlays left open: help %v, form %v, picker %v, user picker %v, sort menu %v",
+					h.model.help.open, h.model.form != nil, h.model.picker != nil, h.model.userPicker != nil, h.model.sortMenu != nil)
 			}
 
 			if h.model.requests.busy(slotRepos) || h.model.requests.busy(slotUsers) {
 				t.Fatal("repo or user search left running")
+			}
+		})
+	}
+}
+
+func TestLinkOpensDetailUnderEverySort(t *testing.T) {
+	for _, sort := range filter.AllSorts() {
+		t.Run(string(sort), func(t *testing.T) {
+			h := newHarness(t, &fakeProvider{
+				me:      forge.User{Username: "alice"},
+				pages:   []forge.Page{designPage()},
+				details: map[forge.Ref]forge.Detail{cartRef: designDetail()},
+				links:   map[string]forge.Ref{cartURL: cartRef},
+			})
+			assigned := filter.Default(filter.TabAssigned, "alice")
+			assigned.Sort = sort
+			h.model.state.SetFilter(assigned)
+			h.startLoaded()
+			h.press("s")
+
+			if h.model.sortMenu == nil {
+				t.Fatal("s did not open the sort menu")
+			}
+
+			h.followLink(LinkRequest{URL: cartURL})
+
+			if h.model.sortMenu != nil || !h.model.viewingDetail(cartRef) {
+				t.Fatalf("sort menu open %v, screen %s", h.model.sortMenu != nil, h.model.screen)
+			}
+
+			if got := h.model.activeFilter().Sort; got != sort {
+				t.Fatalf("sort %q after the link, want %q", got, sort)
 			}
 		})
 	}

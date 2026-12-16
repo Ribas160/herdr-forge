@@ -26,6 +26,8 @@ type keyMap struct {
 	tabs      key.Binding
 	filters   key.Binding
 	repos     key.Binding
+	sort      key.Binding
+	sortFlip  key.Binding
 	browser   key.Binding
 	copyURL   key.Binding
 	help      key.Binding
@@ -36,6 +38,7 @@ type keyMap struct {
 	formUp     key.Binding
 	formDown   key.Binding
 	formLeft   key.Binding
+	formSort   key.Binding
 	formRight  key.Binding
 	formToggle key.Binding
 	formPerson key.Binding
@@ -102,6 +105,8 @@ func defaultKeys() keyMap {
 		tabs:      key.NewBinding(key.WithKeys(tabKeys...), key.WithHelp("1-4", "list")),
 		filters:   key.NewBinding(key.WithKeys("f"), key.WithHelp("f", "filters")),
 		repos:     key.NewBinding(key.WithKeys("R"), key.WithHelp("R", "repos")),
+		sort:      key.NewBinding(key.WithKeys("s"), key.WithHelp("s", "sort")),
+		sortFlip:  key.NewBinding(key.WithKeys("left", "right", "h", "l"), key.WithHelp("←→", "direction")),
 		browser:   key.NewBinding(key.WithKeys("o"), key.WithHelp("o", "browser")),
 		copyURL:   key.NewBinding(key.WithKeys("y"), key.WithHelp("y", "copy url")),
 		help:      key.NewBinding(key.WithKeys("?"), key.WithHelp("?", "help")),
@@ -112,6 +117,7 @@ func defaultKeys() keyMap {
 		formUp:     key.NewBinding(key.WithKeys("up"), key.WithHelp("↑↓", "field")),
 		formDown:   key.NewBinding(key.WithKeys("down")),
 		formLeft:   key.NewBinding(key.WithKeys("left"), key.WithHelp("←→", "state")),
+		formSort:   key.NewBinding(key.WithKeys("left"), key.WithHelp("←→", "sort")),
 		formRight:  key.NewBinding(key.WithKeys("right")),
 		formToggle: key.NewBinding(key.WithKeys("space"), key.WithHelp("space", "toggle")),
 		formPerson: key.NewBinding(key.WithKeys("space"), key.WithHelp("space", "pick person")),
@@ -168,7 +174,7 @@ func defaultKeys() keyMap {
 }
 
 func (k keyMap) listHints() []key.Binding {
-	return []key.Binding{k.up, k.open, k.tabs, k.filters, k.search, k.repos, k.browser, k.copyURL, k.refresh, k.help, k.quit}
+	return []key.Binding{k.up, k.open, k.tabs, k.filters, k.search, k.sort, k.repos, k.browser, k.copyURL, k.refresh, k.help, k.quit}
 }
 
 func (k keyMap) helpHints(scrollable bool) []key.Binding {
@@ -179,14 +185,22 @@ func (k keyMap) helpHints(scrollable bool) []key.Binding {
 	return []key.Binding{k.closeHelp}
 }
 
-func (k keyMap) formHints(onPerson bool) []key.Binding {
+func (k keyMap) formHints(row formRowKind) []key.Binding {
+	if row == rowSort {
+		return []key.Binding{k.formUp, k.formSort, k.formApply, k.formRepos, k.formReset, k.formCancel}
+	}
+
 	act := k.formToggle
 
-	if onPerson {
+	if row == rowPerson {
 		act = k.formPerson
 	}
 
 	return []key.Binding{k.formUp, k.formLeft, act, k.formApply, k.formRepos, k.formReset, k.formCancel}
+}
+
+func (k keyMap) sortHints() []key.Binding {
+	return []key.Binding{k.formUp, k.sortFlip, k.formApply, k.formCancel}
 }
 
 func (k keyMap) searchHints() []key.Binding {

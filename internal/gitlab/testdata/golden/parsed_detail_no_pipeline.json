@@ -13,6 +13,7 @@
   "Reviewers": null,
   "SourceBranch": "feature/change-6",
   "TargetBranch": "master",
+  "CreatedAt": "2026-12-09T13:44:46Z",
   "UpdatedAt": "2026-12-09T13:48:13Z",
   "HasConflicts": false,
   "Merge": "merged",
@@ -31,7 +32,6 @@
       "Name": ""
     }
   ],
-  "CreatedAt": "2026-12-09T13:44:46Z",
   "Description": "## Summary\n\nScrubbed description 2.\n\n- first change\n- second change\n",
   "Labels": null,
   "Diverged": true,

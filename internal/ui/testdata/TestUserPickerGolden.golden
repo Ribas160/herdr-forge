@@ -1,20 +1,20 @@
 [38;2;147;153;178mGitLab MRs   gitlab.example.com · @alice                                                                        ↻ updated 0s ago · every 60s[m
 [38;2;147;153;178m 1 Assigned to me 5   2 Review requested 3   3 Authored by me 4   4 Custom – [m
-[38;2;147;153;178mstate open, draft   repos all repos   assignee @alice   reviewer any   author any                             f filters   / search   R repos[m
+[38;2;147;153;178mstate open, draft   repos all repos   assignee @alice   reviewer any   author any   sort updated ↓   f filters   / search   R repos   s sort[m
 [38;2;147;153;178m────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[m
 [38;2;147;153;178m● !412   feat: add stock filter to product search (SHOP-1182)           ✓ passed      2h │  !412  ● open                                    [m
 [38;2;147;153;178m         shop · @alice · feature/SHOP-1182-stock-filter… ✓ 2/2  ✎ 6       ready to merge │  feat: add stock filter to product search        [m
 [38;2;147;153;178m● !409   fix: refresh cart totals after promo code removal (SHOP-877)   ✗ failed      1d │  (SHOP-1182)                                     [m
 [38;2;147;153;178m         cart · @alice · fix/SHOP-877-promo-totals       ✓ 0/1  ✎ 11         ✗ conflicts │  acme/shop                                       [m
-[38;2;147;153;178m◐ !405   wip: split checkout steps into components                      ● running     3h │  feature/SHOP-1182-stock-filter-for-search → mas…[m
+[38;2;147;153;178m◐ !405   wip: split checkout steps into components                      ● running     1d │  feature/SHOP-1182-stock-filter-for-search → mas…[m
 [38;2;147;153;178m         shop · @alice · feature/checkout-steps          ✓ 0/1  ✎ 2                draft │                                                  [m
-[38;2;147;153;178m● !77    chore: bump php to 8.4                                         ○ pending    40m │  Pipeline   ✓ passed                             [m
+[38;2;147;153;178m● !77    chore: bump php to 8.4                                         ○ pending     1d │  Pipeline   ✓ passed                             [m
 [38;2;147;153;178m         shop-admin · @carol · chore/php-8.4             ✓ 1/1  ✎ 0         needs rebase │  Merge      ready to merge                       [m
 [38;2;147;153;178m● !1203  docs: describe the release checklist                           – no CI       2d │  Approvals  2 of 2                               [m
 [38;2;147;153;178m         docs · @dave · docs/release-checklist           ✓ 0/0  ✎ 1            checking… │  Threads    2 of 2 resolved                      [m
 [38;2;147;153;178m                                                                                         │  Changes    +140 −12 · 6 files                   [m
-[38;2;147;153;178m                                   [38;2;137;180;250m╭─ [1mAssignee · Assigned to me[22m ────────────────────────────────────────╮[38;2;147;153;178mhours ago                          [m
-[38;2;147;153;178m                                   [38;2;137;180;250m│[m                                                                    [38;2;137;180;250m│[38;2;147;153;178m                                   [m
+[38;2;147;153;178m                                   [38;2;137;180;250m╭─ [1mAssignee · Assigned to me[22m ────────────────────────────────────────╮[38;2;147;153;178mdays ago                           [m
+[38;2;147;153;178m                                   [38;2;137;180;250m│[m                                                                    [38;2;137;180;250m│[38;2;147;153;178mhours ago                          [m
 [38;2;147;153;178m                                   [38;2;137;180;250m│[m  [38;2;147;153;178msearch [38;2;137;180;250m█[m                                                          [38;2;137;180;250m│[38;2;147;153;178m                                   [m
 [38;2;147;153;178m                                   [38;2;137;180;250m│[m  [38;2;147;153;178m( )[m [38;2;205;214;244many[m                                                           [38;2;137;180;250m│[38;2;147;153;178m                                   [m
 [38;2;147;153;178m                                   [38;2;137;180;250m│[m  [38;2;166;227;161;48;2;49;50;68m(•)[39m [38;2;205;214;244;1m@alice[38;2;147;153;178;22m · you[39m                                                [m  [38;2;137;180;250m│[38;2;147;153;178m                                   [m

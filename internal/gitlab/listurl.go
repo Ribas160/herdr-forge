@@ -64,7 +64,7 @@ func coversAllStates(groups []forge.StateGroup) bool {
 }
 
 func listParams(q forge.Query, state string) url.Values {
-	params := url.Values{"sort": {"updated_desc"}, "state": {state}}
+	params := url.Values{"sort": {webSort(q.Order)}, "state": {state}}
 	setIfPresent(params, "assignee_username", q.Assignee)
 	setIfPresent(params, "reviewer_username", q.Reviewer)
 	setIfPresent(params, "author_username", q.Author)

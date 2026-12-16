@@ -108,6 +108,7 @@ type ChangeRequest struct {
 	Reviewers         []Reviewer
 	SourceBranch      string
 	TargetBranch      string
+	CreatedAt         time.Time
 	UpdatedAt         time.Time
 	HasConflicts      bool
 	Merge             MergeStatus
@@ -168,7 +169,6 @@ type Pipeline struct {
 type Detail struct {
 	ChangeRequest
 	Assignees        []User
-	CreatedAt        time.Time
 	Description      string
 	Labels           []string
 	Diverged         bool
@@ -193,6 +193,7 @@ type Query struct {
 	Reviewer     string
 	Author       string
 	Search       string
+	Order        Order
 	Counts       []CountQuery
 }
 

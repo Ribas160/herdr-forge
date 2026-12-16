@@ -149,3 +149,43 @@ func TestMapReviewState(t *testing.T) {
 		})
 	}
 }
+
+func TestGitLabSort(t *testing.T) {
+	tests := []struct {
+		order forge.Order
+		want  string
+	}{
+		{order: forge.OrderUpdatedDesc, want: "UPDATED_DESC"},
+		{order: forge.OrderUpdatedAsc, want: "UPDATED_ASC"},
+		{order: forge.OrderCreatedDesc, want: "CREATED_DESC"},
+		{order: forge.OrderCreatedAsc, want: "CREATED_ASC"},
+		{order: "", want: "UPDATED_DESC"},
+		{order: "title-asc", want: "UPDATED_DESC"},
+	}
+
+	for _, tt := range tests {
+		if got := gitlabSort(tt.order); got != tt.want {
+			t.Errorf("gitlabSort(%q) = %q, want %q", tt.order, got, tt.want)
+		}
+	}
+}
+
+func TestWebSort(t *testing.T) {
+	tests := []struct {
+		order forge.Order
+		want  string
+	}{
+		{order: forge.OrderUpdatedDesc, want: "updated_desc"},
+		{order: forge.OrderUpdatedAsc, want: "updated_asc"},
+		{order: forge.OrderCreatedDesc, want: "created_date"},
+		{order: forge.OrderCreatedAsc, want: "created_asc"},
+		{order: "", want: "updated_desc"},
+		{order: "title-asc", want: "updated_desc"},
+	}
+
+	for _, tt := range tests {
+		if got := webSort(tt.order); got != tt.want {
+			t.Errorf("webSort(%q) = %q, want %q", tt.order, got, tt.want)
+		}
+	}
+}

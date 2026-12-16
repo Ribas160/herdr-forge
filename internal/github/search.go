@@ -26,6 +26,7 @@ type prSearch struct {
 	repos  []string
 	people []qualifier
 	terms  []string
+	order  forge.Order
 }
 
 func newPRSearch(q forge.Query) (prSearch, error) {
@@ -41,7 +42,7 @@ func newPRSearch(q forge.Query) (prSearch, error) {
 		return prSearch{}, err
 	}
 
-	return prSearch{repos: q.Repos, people: people, terms: searchTerms(q.Search)}, nil
+	return prSearch{repos: q.Repos, people: people, terms: searchTerms(q.Search), order: q.Order}, nil
 }
 
 func peopleQualifiers(q forge.Query) ([]qualifier, error) {
@@ -84,7 +85,7 @@ func (s prSearch) query(states []string) string {
 		parts = append(parts, "in:title,body")
 	}
 
-	return strings.Join(append(parts, "sort:updated-desc"), " ")
+	return strings.Join(append(parts, "sort:"+githubSort(s.order)), " ")
 }
 
 func stateQualifiers(group forge.StateGroup) []string {

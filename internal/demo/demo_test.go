@@ -6,6 +6,7 @@ import (
 	"reflect"
 	"regexp"
 	"slices"
+	"strconv"
 	"strings"
 	"testing"
 	"time"
@@ -216,6 +217,125 @@ func presetQuery(t *testing.T, tab filter.Tab) forge.Query {
 	}
 
 	return q
+}
+
+func TestListFollowsTheOrder(t *testing.T) {
+	updated := func(c forge.ChangeRequest) time.Time { return c.UpdatedAt }
+	created := func(c forge.ChangeRequest) time.Time { return c.CreatedAt }
+
+	tests := []struct {
+		order      forge.Order
+		date       func(forge.ChangeRequest) time.Time
+		descending bool
+	}{
+		{order: "", date: updated, descending: true},
+		{order: forge.OrderUpdatedDesc, date: updated, descending: true},
+		{order: forge.OrderUpdatedAsc, date: updated},
+		{order: forge.OrderCreatedDesc, date: created, descending: true},
+		{order: forge.OrderCreatedAsc, date: created},
+	}
+
+	for name, p := range providers() {
+		for _, tt := range tests {
+			t.Run(name+"/"+string(tt.order), func(t *testing.T) {
+				page, err := p.List(context.Background(), everythingQuery(tt.order))
+
+				if err != nil || len(page.Items) != len(p.details) {
+					t.Fatalf("%d items of %d, %v", len(page.Items), len(p.details), err)
+				}
+
+				for i := 1; i < len(page.Items); i++ {
+					previous, current := tt.date(page.Items[i-1]), tt.date(page.Items[i])
+					ordered := previous.After(current)
+
+					if !tt.descending {
+						ordered = previous.Before(current)
+					}
+
+					if !ordered {
+						t.Errorf("%s before %s breaks %q", refText(page.Items[i-1]), refText(page.Items[i]), tt.order)
+					}
+				}
+			})
+		}
+	}
+}
+
+func TestEverySortShowsADifferentOrder(t *testing.T) {
+	queries := map[string]func(*testing.T, forge.Order) forge.Query{
+		"everything": func(_ *testing.T, order forge.Order) forge.Query { return everythingQuery(order) },
+		"assigned": func(t *testing.T, order forge.Order) forge.Query {
+			q := presetQuery(t, filter.TabAssigned)
+			q.Order = order
+
+			return q
+		},
+	}
+
+	for name, p := range providers() {
+		for list, query := range queries {
+			t.Run(name+"/"+list, func(t *testing.T) {
+				seen := map[string]filter.Sort{}
+
+				for _, s := range filter.AllSorts() {
+					page, err := p.List(context.Background(), query(t, s.Order()))
+
+					if err != nil {
+						t.Fatal(err)
+					}
+
+					order := orderText(filter.Arrange(page.Items, s))
+
+					if other, ok := seen[order]; ok {
+						t.Errorf("%s shows the same order as %s: %s", s, other, order)
+					}
+
+					seen[order] = s
+				}
+			})
+		}
+	}
+}
+
+func TestCreatedIsNeverAfterTheFirstActivity(t *testing.T) {
+	for name, p := range providers() {
+		t.Run(name, func(t *testing.T) {
+			for _, d := range p.details {
+				if d.CreatedAt.After(d.UpdatedAt) {
+					t.Errorf("%s: created after its last update", refText(d.ChangeRequest))
+				}
+
+				if d.Pipeline != nil && d.CreatedAt.After(d.Pipeline.CreatedAt) {
+					t.Errorf("%s: created after its pipeline started", refText(d.ChangeRequest))
+				}
+			}
+		})
+	}
+}
+
+func everythingQuery(order forge.Order) forge.Query {
+	return forge.Query{
+		Groups: []forge.StateGroup{
+			{State: forge.StateOpen, Draft: forge.DraftAny},
+			{State: forge.StateMerged, Draft: forge.DraftAny},
+			{State: forge.StateClosed, Draft: forge.DraftAny},
+		},
+		Order: order,
+	}
+}
+
+func orderText(items []forge.ChangeRequest) string {
+	var refs []string
+
+	for _, item := range items {
+		refs = append(refs, refText(item))
+	}
+
+	return strings.Join(refs, " ")
+}
+
+func refText(c forge.ChangeRequest) string {
+	return c.Ref.Repo + "#" + strconv.Itoa(c.Ref.Number)
 }
 
 func TestFixturesShowEveryKindOfState(t *testing.T) {

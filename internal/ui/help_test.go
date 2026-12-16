@@ -119,6 +119,8 @@ func TestHelpOverlayFitsWithoutScrolling(t *testing.T) {
 	if strings.Contains(view, "more lines") || strings.Contains(view, "↑↓ scroll") || h.model.help.scroll != 0 {
 		t.Fatalf("help scrolls although it fits:\n%s", view)
 	}
+
+	requireView(t, h.model, "Sort menu", "←→      direction", "space   toggle state · pick person")
 }
 
 func TestHelpOverlayReopensAtTop(t *testing.T) {
@@ -132,7 +134,7 @@ func TestHelpOverlayReopensAtTop(t *testing.T) {
 		t.Fatalf("help reopened at line %d", h.model.help.scroll)
 	}
 
-	requireView(t, h.model, "List", "↓ 13 more lines")
+	requireView(t, h.model, "List", "↓ 17 more lines")
 }
 
 func TestHelpOverlayClampsScrollAfterResize(t *testing.T) {
@@ -160,6 +162,13 @@ func TestFramesFitSmallPanes(t *testing.T) {
 			h := loadedHarness(t, designPage())
 			h.press("f")
 			h.press("space")
+
+			return h.model
+		}},
+		{"sort menu", func(t *testing.T) *Model {
+			h := loadedHarness(t, designPage())
+			h.press("s")
+			h.press("down")
 
 			return h.model
 		}},

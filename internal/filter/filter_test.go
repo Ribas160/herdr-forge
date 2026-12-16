@@ -104,9 +104,9 @@ func TestPresetQueries(t *testing.T) {
 		tab  Tab
 		want forge.Query
 	}{
-		{tab: TabAssigned, want: forge.Query{Groups: []forge.StateGroup{openAny}, Root: forge.RoleAssignee, RootIsViewer: true, Assignee: "alice"}},
-		{tab: TabReview, want: forge.Query{Groups: []forge.StateGroup{openAny}, Root: forge.RoleReviewer, RootIsViewer: true, Reviewer: "alice"}},
-		{tab: TabAuthored, want: forge.Query{Groups: []forge.StateGroup{openAny}, Root: forge.RoleAuthor, RootIsViewer: true, Author: "alice"}},
+		{tab: TabAssigned, want: forge.Query{Groups: []forge.StateGroup{openAny}, Root: forge.RoleAssignee, RootIsViewer: true, Assignee: "alice", Order: forge.OrderUpdatedDesc}},
+		{tab: TabReview, want: forge.Query{Groups: []forge.StateGroup{openAny}, Root: forge.RoleReviewer, RootIsViewer: true, Reviewer: "alice", Order: forge.OrderUpdatedDesc}},
+		{tab: TabAuthored, want: forge.Query{Groups: []forge.StateGroup{openAny}, Root: forge.RoleAuthor, RootIsViewer: true, Author: "alice", Order: forge.OrderUpdatedDesc}},
 	}
 
 	for _, tt := range tests {
@@ -304,6 +304,10 @@ func TestDiffersFromPreset(t *testing.T) {
 		{name: "preset person replaced", tab: TabReview, change: func(f *Filter) { f.Reviewer = "bob" }, want: true},
 		{name: "other person added", tab: TabAuthored, change: func(f *Filter) { f.Reviewer = "bob" }, want: true},
 		{name: "search set", tab: TabAssigned, change: func(f *Filter) { f.Search = "cart" }, want: true},
+		{name: "default sort spelled out", tab: TabAssigned, change: func(f *Filter) { f.Sort = SortUpdatedDesc }},
+		{name: "unknown sort", tab: TabReview, change: func(f *Filter) { f.Sort = "random" }},
+		{name: "forge sort", tab: TabAuthored, change: func(f *Filter) { f.Sort = SortCreatedAsc }, want: true},
+		{name: "local sort", tab: TabCustom, change: func(f *Filter) { f.Sort = SortStatusReady }, want: true},
 	}
 
 	for _, tt := range tests {
@@ -321,7 +325,7 @@ func TestDiffersFromPreset(t *testing.T) {
 func TestResetToPresetRestoresEveryField(t *testing.T) {
 	for _, tab := range AllTabs() {
 		t.Run(string(tab), func(t *testing.T) {
-			edited := Filter{Tab: tab, States: []forge.State{closed}, Repos: []string{"acme/shop"}, Assignee: "bob", Reviewer: "carol", Author: "bob", Search: "cart"}
+			edited := Filter{Tab: tab, States: []forge.State{closed}, Repos: []string{"acme/shop"}, Assignee: "bob", Reviewer: "carol", Author: "bob", Search: "cart", Sort: SortRepoZA}
 
 			if !edited.DiffersFromPreset("alice") {
 				t.Fatalf("edited filter matches the preset")
@@ -409,32 +413,42 @@ func TestSummary(t *testing.T) {
 		{
 			name:   "assigned default",
 			filter: Default(TabAssigned, "alice"),
-			want:   "state open, draft   repos all repos   assignee @alice   reviewer any   author any",
+			want:   "state open, draft   repos all repos   assignee @alice   reviewer any   author any   sort updated ↓",
 		},
 		{
 			name:   "review default",
 			filter: Default(TabReview, "alice"),
-			want:   "state open, draft   repos all repos   assignee any   reviewer @alice   author any",
+			want:   "state open, draft   repos all repos   assignee any   reviewer @alice   author any   sort updated ↓",
 		},
 		{
 			name:   "assigned with cleared assignee and a search",
 			filter: Filter{Tab: TabAssigned, States: []forge.State{open}, Author: "bob", Search: " fix cart "},
-			want:   "state open   repos all repos   assignee any   reviewer any   author @bob   search “fix cart”",
+			want:   "state open   repos all repos   assignee any   reviewer any   author @bob   search “fix cart”   sort updated ↓",
 		},
 		{
 			name:   "authored default",
 			filter: Default(TabAuthored, "alice"),
-			want:   "state open, draft   repos all repos   assignee any   reviewer any   author @alice",
+			want:   "state open, draft   repos all repos   assignee any   reviewer any   author @alice   sort updated ↓",
 		},
 		{
 			name:   "custom with repos and people",
 			filter: Filter{Tab: TabCustom, States: []forge.State{closed, merged}, Repos: []string{"acme/shop", "acme/x"}, Reviewer: "@bob"},
-			want:   "state merged, closed   repos acme/shop, acme/x   assignee any   reviewer @bob   author any",
+			want:   "state merged, closed   repos acme/shop, acme/x   assignee any   reviewer @bob   author any   sort updated ↓",
+		},
+		{
+			name:   "sort after the search",
+			filter: Filter{Tab: TabAuthored, States: []forge.State{open}, Author: "alice", Search: "cart", Sort: SortStatusBlocked},
+			want:   "state open   repos all repos   assignee any   reviewer any   author @alice   search “cart”   sort status blocked first",
+		},
+		{
+			name:   "unknown sort",
+			filter: Filter{Tab: TabAssigned, States: []forge.State{open}, Assignee: "alice", Sort: "random"},
+			want:   "state open   repos all repos   assignee @alice   reviewer any   author any   sort updated ↓",
 		},
 		{
 			name:   "no state",
 			filter: Filter{Tab: TabAssigned, Assignee: "alice"},
-			want:   "state none   repos all repos   assignee @alice   reviewer any   author any",
+			want:   "state none   repos all repos   assignee @alice   reviewer any   author any   sort updated ↓",
 		},
 	}
 
@@ -465,6 +479,7 @@ func TestSummaryItems(t *testing.T) {
 		{Key: "assignee", Value: "@alice"},
 		{Key: "reviewer", Value: "any"},
 		{Key: "author", Value: "any"},
+		{Key: "sort", Value: "updated ↓"},
 	}
 
 	if !reflect.DeepEqual(got, want) {

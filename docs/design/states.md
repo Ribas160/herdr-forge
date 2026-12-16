@@ -62,7 +62,7 @@ Every screen below is drawn with the active driver's words, from its `Terms`: Gi
 ```
 GitLab MRs   gitlab.example.com · @alice                          ↻ updated 12s ago · every 60s
 [1 Assigned to me 5]  2 Review requested* 3   3 Authored by me 4   4 Custom* 3
-state open, draft   repos all repos   assignee @alice   reviewer any   author any       f filters   / search   R repos
+state open, draft   repos all repos   assignee @alice   reviewer any   author any   sort updated ↓   f filters   / search   R repos   s sort
 ────────────────────────────────────────────────────────────────────────────────────────────────
 ● !412  feat: add stock filter to product search (SHOP-1182)         ✓ passed   2h  │ preview
         shop · @alice · feature/SHOP-1182-stock-…            ✓ 2/2  ✎ 6   ready to merge │
@@ -70,15 +70,44 @@ state open, draft   repos all repos   assignee @alice   reviewer any   author an
         cart · @alice · fix/SHOP-877-promo-totals            ✓ 0/1  ✎ 11     ✗ conflicts │
 …
 showing 50 of 132 · o opens the full list in GitLab        (only when the list is capped)
-↑↓ move · enter open · 1-4 list · f filters · / search · R repos · o browser · y copy url · r refresh · ? help · q close
+↑↓ move · enter open · 1-4 list · f filters · / search · s sort · R repos · o browser · y copy url · r refresh · ? help · q close
 ```
 
 - Rows: two lines; selected row has selection background and bold title. Line 2 = `<repo without top group> · <author> · <source branch>` (truncated with …), approvals, comments, merge status.
 - Tab labels: `1 Assigned to me`, `2 Review requested`, `3 Authored by me`, `4 Custom`; count after the label (`–` for a tab whose filter has no scope). The labels name presets: tab 1 starts with assignee = you, tab 2 with reviewer = you, tab 3 with author = you, tab 4 with no person; every field stays editable.
-- Modified marker: a tab whose saved filter differs from its preset (states, repos, any person, search) shows `*` (dim; on the selection background when active) right after its label, before the count: `2 Review requested* 3`. `ctrl+r` + `enter` in the filter form removes it.
-- Summary line keys: `state`, `repos`, `assignee`, `reviewer`, `author` (every tab; `any` when empty), then `search “text”` only when a search is set. Right side: `f filters   / search   R repos`.
+- Modified marker: a tab whose saved filter differs from its preset (states, repos, any person, search, a sort other than Updated · newest first) shows `*` (dim; on the selection background when active) right after its label, before the count: `2 Review requested* 3`. `ctrl+r` + `enter` in the filter form removes it.
+- Summary line keys: `state`, `repos`, `assignee`, `reviewer`, `author` (every tab; `any` when empty), then `search “text”` only when a search is set, then always `sort <label>` last (`updated ↓`, `updated ↑`, `created ↓`, `created ↑`, `repo A–Z`, `repo Z–A`, `status blocked first`, `status ready first`). Right side: `f filters   / search   R repos   s sort`, three spaces after the summary at least. When the line does not fit the pane the right-side keys are dropped first (they are in the footer too), then the longest summary values are cut one cell at a time with `…` (`repos acme/shop, acme/cart,…   search “promo code totals af…   sort status blocked first`); `sort <label>` is never cut. Values stop at a single `…`, so below about 71 columns (`state …   repos …   assignee …   reviewer …   author …   sort updated ↓`) the line is wider than the pane and the terminal clips its end, like the header and the tab row.
+- Age column: the updated age, or the created age under Created (both directions); `–` when the forge sent no date.
 - Preview (right, 400 px ≈ 50 cols): `!409  ● open`, bold title (wraps), repo, `branch → target`, then grid:
-  `Pipeline` `✗ failed at test · 6m 41s` · `Merge` `✗ conflicts with master` · `Approvals` `0 of 1 · waiting for @bob` · `Threads` `3 of 7 resolved` · `Changes` `+92 −18 · 4 files` · `Updated` `1 day ago by @bob`; description excerpt (subtext); bottom `enter open · o browser · y copy url` (blue).
+  `Pipeline` `✗ failed at test · 6m 41s` · `Merge` `✗ conflicts with master` · `Approvals` `0 of 1 · waiting for @bob` · `Threads` `3 of 7 resolved` · `Changes` `+92 −18 · 4 files` · `Created` `2 days ago` · `Updated` `1 day ago` (`–` without a date); the row the age column shows is bold (label and value, text colour), the other is subtext (label and value); description excerpt (subtext); bottom `enter open · o browser · y copy url` (blue).
+- Capped footer under Repo and Status (both directions): `showing 50 of 132 · sorted within the 50 loaded · o opens the full list in GitLab`, the middle part yellow (those sorts arrange only the loaded rows).
+
+## 1b. Sort menu (`s`)
+
+Overlay over the list in the picker style, title `Sort · <tab label>`. One row per field, each with two directions.
+
+```
+  ▸ ● Updated   ‹ newest first ›          (cursor row: selection background, bold field and direction)
+    ○ Created     newest first
+    ○ Repo        A–Z                                  loaded rows
+    ○ Status      blocked first                        loaded rows
+─────
+↑↓ field   ←→ direction   enter apply   esc cancel
+```
+Hints: `↑↓ field · ←→ direction · enter apply · esc cancel`
+
+| Field | First direction | Other direction | Summary labels | Sorted by |
+|---|---|---|---|---|
+| Updated | newest first (default) | oldest first | `updated ↓` · `updated ↑` | the forge |
+| Created | newest first | oldest first | `created ↓` · `created ↑` | the forge |
+| Repo | A–Z | Z–A | `repo A–Z` · `repo Z–A` | the loaded rows |
+| Status | blocked first | ready first | `status blocked first` · `status ready first` | the loaded rows |
+
+`●` (accent) marks the field of the tab's current sort, `○` (dim) the others, `▸` (accent) the cursor, which starts on the current field. Every row shows a direction: the current field its current direction, the others their first direction. The field labels are padded to one column, three spaces before the direction; the cursor row puts `‹ ›` (accent) around its direction. `←` `→` (`h` `l`) flip the cursor row's direction; each row keeps its flip while the menu is open. `loaded rows` (dim, right-aligned; dropped when the row has no room) marks the fields that only arrange the loaded rows. In a narrow pane the row's text is cut with `…` and the hints wrap onto more lines. It opens only from a loaded list (also with the refresh-failed banner), not while loading, on an error screen or with a filter without scope; every other key is swallowed, a link or a driver switch closes it. `enter` applies the cursor row's field with that row's direction to the active tab and saves it; `enter` on the current sort and `esc` change nothing (flips are forgotten).
+
+- Updated and Created (both directions) are sorted by the forge, so they also decide which rows load when the list is capped: changing between them reloads the list, keeping the current rows (re-arranged) and the selection while the header shows `loading…`.
+- Repo (full project path, case-insensitive; A–Z or Z–A) and Status arrange the loaded rows of the Updated · newest first list with no request, as does going back from them to Updated · newest first. Status blocked first order: conflicts (also an open or draft MR the forge flags as conflicting while its merge status says otherwise), failed pipeline (open, not draft), blocked, needs rebase, open threads, needs approval, pipeline must pass, checking, ready to merge, draft, merged, closed. Status ready first order: ready to merge, checking, pipeline must pass, needs approval, open threads, needs rebase, blocked, failed pipeline (open, not draft), conflicts, draft, merged, closed: only the open part is reversed, and draft, merged, closed (and any unknown merge status) stay last in both directions. Every direction breaks ties most recently updated first.
+- The sort is part of each tab's filter, saved per workspace and per driver; an unknown saved value (also the earlier `repo` and `status`) reads as Updated · newest first.
 
 ## 2. Filter form (`f`)
 
@@ -92,12 +121,13 @@ Overlay over the list, dim backdrop, blue border, title on the border `Filters �
   Reviewer  any
   Author    any
   Search    none
+  Sort      Updated · newest first
 ─────
 enter apply   esc cancel   ctrl+r reset
 ```
-Hints: `↑↓ field · ←→ state · space toggle · enter apply · R pick repos · ctrl+r reset · esc cancel`; on a person row `space pick person` replaces `space toggle`.
+Hints: `↑↓ field · ←→ state · space toggle · enter apply · R pick repos · ctrl+r reset · esc cancel`; on a person row `space pick person` replaces `space toggle`; on the Sort row `←→ sort` replaces `←→ state` and `space toggle` is left out (`↑↓ field · ←→ sort · enter apply · R pick repos · ctrl+r reset · esc cancel`).
 
-`←→` picks the state option that `space` toggles. Every tab shows all three people and the search; none is locked. A person row shows `@username`, or `any` (no filter); the focused one adds `space pick` (blue key, dim word) in the column of `R pick`, and `space` there opens the user picker (3b). Letters on a person row do nothing (`R` still picks repos). `Search` is the only text field: it takes spaces, holds at most 100 characters, shows `none` when empty and `“text”` when set; focused, it shows its raw text and a `█` cursor (`…` in front when longer than the row), and `R`, `q`, `r` are typed there. The applied search is trimmed. `ctrl+r` resets the draft to the tab's preset (applied on `enter`).
+`←→` picks the state option that `space` toggles. Every tab shows all three people and the search; none is locked. A person row shows `@username`, or `any` (no filter); the focused one adds `space pick` (blue key, dim word) in the column of `R pick`, and `space` there opens the user picker (3b). Letters on a person row do nothing (`R` still picks repos). `Search` is the only text field: it takes spaces, holds at most 100 characters, shows `none` when empty and `“text”` when set; focused, it shows its raw text and a `█` cursor (`…` in front when longer than the row), and `R`, `q`, `r` are typed there. The applied search is trimmed. `Sort` shows `<Field> · <direction>` (1b), e.g. `Repo · Z–A`; focused it reads `‹ Status · ready first ›` (arrows accent) with `←→ change` (blue key, dim word) in the column of `R pick`, and `←` `→` cycle the eight sorts in the order of the 1b table (each field's first direction, then its other) with wrap-around. `ctrl+r` resets the draft to the tab's preset, sort included (applied on `enter`). `enter` with only the sort changed follows the menu's rule (reload for a forge sort, re-arrange for Repo and Status) when the list is shown; any other change, and any apply on the loading, error or blocked screen, reloads the list.
 
 ## 2b. Search (`/`)
 
@@ -353,7 +383,7 @@ Hints: `r retry · q close`
 - herdr tab setup: at startup the browser renames its herdr tab to the active driver's name (`GitHub` or `GitLab`) and, when `toggle` or a link opened it, focuses that tab. A failure only adds the startup warning `tab: <error>` to the red status line; the browser keeps running.
 - herdr workspace: each workspace's browser keeps its own state, keyed by the workspace's label. When the browser cannot resolve its workspace or the label, the startup warning `workspace: <error>` joins the red status line and the browser keeps running (on the legacy shared state, or a state keyed by the workspace id).
 - Link that no driver accepts: on a driver's own host (other path) red status line `<Noun> link not recognised: <url>` with that driver's noun (`PR link not recognised: …` for github.com); malformed or without a host, the active driver's `MR link not recognised: <url>`; on no driver's host `MR is on another GitLab host (<host>)` (the active driver's words).
-- Help (`?`): overlay titled `Keys`, two columns (List + Detail, Filters + Search + Repo picker + User picker), then a blank line and `? or esc closes help` (blue); hints `esc close help`. When the box is wider than the pane the sections stack into one column (lines that still do not fit end in `…`). When it is taller than the pane minus the footer row, the keys scroll with `↑↓` (`k` `j`) and a dim line above the close text counts the rest, `↑ N more lines · ↓ N more lines` (zero parts left out); the close text stays visible and the hints read `↑↓ scroll · esc close help`. Help always opens at the top.
+- Help (`?`): overlay titled `Keys`, two columns (List + Detail, Filters + Sort menu + Search + Repo picker + User picker; the Filters `←→` entry reads `state · sort on the Sort row` and one `space` entry reads `toggle state · pick person`, which keeps the right column short enough to fit at 140×40 without scrolling; the Sort menu section lists `↑↓ field`, `←→ direction`, `enter apply`, `esc cancel`), then a blank line and `? or esc closes help` (blue); hints `esc close help`. When the box is wider than the pane the sections stack into one column (lines that still do not fit end in `…`). When it is taller than the pane minus the footer row, the keys scroll with `↑↓` (`k` `j`) and a dim line above the close text counts the rest, `↑ N more lines · ↓ N more lines` (zero parts left out); the close text stays visible and the hints read `↑↓ scroll · esc close help`. Help always opens at the top.
 - Demo mode (`herdr-forge --demo`): every screen as above over made-up data (`internal/demo`), starting on GitLab, half-block images, mocha colours, no tab rename or saved state. Anything that would leave the tab (`o`, `enter` on a thread or job, `i` on an image) only sets the red status line `Can't open the browser: demo mode opens nothing` (`Can't open the image: …` for `i`).
 - Small panes: overlays (help, filter form, repo picker, user picker) narrow to the pane, with one column of padding instead of two below 70 columns; the setup screen wraps its text like the error boxes. No frame is ever taller than the pane. Several startup warnings share the one status line, joined with ` · `.
 - Opened from a link: the pane in the breadcrumb is the clicked pane's id plus its agent when herdr reports one (`w1:p1 claude`); without context the line reads `↩ opened from a link · esc back to list`. A link closes help, the filter form and both pickers; the detail header shows no state label until the detail loads when the MR is not in the list.

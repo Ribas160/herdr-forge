@@ -2,11 +2,14 @@ package ui
 
 import (
 	"fmt"
+	"slices"
 	"strings"
 	"testing"
 	"time"
 
 	tea "charm.land/bubbletea/v2"
+	"charm.land/lipgloss/v2"
+	"github.com/charmbracelet/x/ansi"
 	"github.com/charmbracelet/x/exp/teatest/v2"
 
 	"github.com/Ribas160/herdr-forge/internal/filter"
@@ -19,7 +22,7 @@ func designPage() forge.Page {
 			Ref: forge.Ref{Repo: "acme/shop", Number: 412}, Title: "feat: add stock filter to product search (SHOP-1182)",
 			URL: "https://gitlab.example.com/acme/shop/-/merge_requests/412", State: forge.StateOpen, Author: forge.User{Username: "alice"},
 			Reviewers:    []forge.Reviewer{{User: forge.User{Username: "bob"}, State: forge.ReviewApproved, Approved: true}},
-			SourceBranch: "feature/SHOP-1182-stock-filter-for-search", TargetBranch: "master", UpdatedAt: startTime.Add(-2 * time.Hour),
+			SourceBranch: "feature/SHOP-1182-stock-filter-for-search", TargetBranch: "master", UpdatedAt: startTime.Add(-2 * time.Hour), CreatedAt: startTime.Add(-4 * day),
 			Merge: forge.MergeReady, PipelineStatus: forge.PipelinePassed, ApprovalsGiven: 2, ApprovalsRequired: 2, Comments: 6,
 			ThreadsResolved: 2, ThreadsResolvable: 2, Additions: 140, Deletions: 12, Files: 6,
 		},
@@ -27,20 +30,20 @@ func designPage() forge.Page {
 			Ref: forge.Ref{Repo: "acme/cart", Number: 409}, Title: "fix: refresh cart totals after promo code removal (SHOP-877)",
 			URL: "https://gitlab.example.com/acme/cart/-/merge_requests/409", State: forge.StateOpen, Author: forge.User{Username: "alice"},
 			Reviewers:    []forge.Reviewer{{User: forge.User{Username: "bob"}, State: forge.ReviewPending}},
-			SourceBranch: "fix/SHOP-877-promo-totals", TargetBranch: "master", UpdatedAt: startTime.Add(-25 * time.Hour), HasConflicts: true,
+			SourceBranch: "fix/SHOP-877-promo-totals", TargetBranch: "master", UpdatedAt: startTime.Add(-25 * time.Hour), CreatedAt: startTime.Add(-50 * time.Hour), HasConflicts: true,
 			Merge: forge.MergeConflicts, PipelineStatus: forge.PipelineFailed, ApprovalsRequired: 1, Comments: 11,
 			ThreadsResolved: 3, ThreadsResolvable: 7, Additions: 92, Deletions: 18, Files: 4,
 		},
 		{
 			Ref: forge.Ref{Repo: "acme/shop", Number: 405}, Title: "wip: split checkout steps into components",
 			URL: "https://gitlab.example.com/acme/shop/-/merge_requests/405", State: forge.StateDraft, Author: forge.User{Username: "alice"},
-			SourceBranch: "feature/checkout-steps", TargetBranch: "master", UpdatedAt: startTime.Add(-3 * time.Hour),
+			SourceBranch: "feature/checkout-steps", TargetBranch: "master", UpdatedAt: startTime.Add(-27 * time.Hour), CreatedAt: startTime.Add(-15 * day),
 			Merge: forge.MergeDraft, PipelineStatus: forge.PipelineRunning, ApprovalsRequired: 1, Comments: 2,
 		},
 		{
 			Ref: forge.Ref{Repo: "acme/shop-admin", Number: 77}, Title: "chore: bump php to 8.4",
 			URL: "https://gitlab.example.com/acme/shop-admin/-/merge_requests/77", State: forge.StateOpen, Author: forge.User{Username: "carol"},
-			SourceBranch: "chore/php-8.4", TargetBranch: "main", UpdatedAt: startTime.Add(-40 * time.Minute),
+			SourceBranch: "chore/php-8.4", TargetBranch: "main", UpdatedAt: startTime.Add(-40 * time.Hour), CreatedAt: startTime.Add(-6 * day),
 			Merge: forge.MergeRebase, PipelineStatus: forge.PipelinePending, ApprovalsRequired: 1, ApprovalsGiven: 1, Comments: 0,
 		},
 		{
@@ -151,7 +154,7 @@ func TestListRowsShowDesignColumns(t *testing.T) {
 		"state open, draft   repos all repos   assignee @alice   reviewer any   author any",
 		"f filters   / search   R repos",
 		"1 Assigned to me 5   2 Review requested 3   3 Authored by me 4   4 Custom –",
-		"↑↓ move · enter open · 1-4 list · f filters · / search · R repos · o browser · y copy url · r refresh · ? help · q close",
+		"↑↓ move · enter open · 1-4 list · f filters · / search · s sort · R repos · o browser · y copy url · r refresh · ? help · q close",
 	} {
 		if !strings.Contains(view, want) {
 			t.Errorf("view misses %q:\n%s", want, view)
@@ -395,5 +398,364 @@ func TestWrapWords(t *testing.T) {
 		if got := wrapWords(tt.text, tt.width); fmt.Sprint(got) != fmt.Sprint(tt.want) {
 			t.Errorf("wrapWords(%q, %d) = %q, want %q", tt.text, tt.width, got, tt.want)
 		}
+	}
+}
+
+func sortedHarness(t *testing.T, sort filter.Sort, pages ...forge.Page) *harness {
+	t.Helper()
+	h := newHarness(t, &fakeProvider{me: forge.User{Username: "alice"}, pages: pages})
+	assigned := filter.Default(filter.TabAssigned, "alice")
+	assigned.Sort = sort
+	h.model.state.SetFilter(assigned)
+	h.startLoaded()
+
+	return h
+}
+
+func listNumbers(m *Model) []int {
+	numbers := make([]int, 0, len(m.list.page.Items))
+
+	for _, item := range m.list.page.Items {
+		numbers = append(numbers, item.Ref.Number)
+	}
+
+	return numbers
+}
+
+func olderMR() forge.ChangeRequest {
+	older := item("acme/billing", 88)
+	older.UpdatedAt = startTime.Add(-30 * day)
+	older.CreatedAt = startTime.Add(-60 * day)
+
+	return older
+}
+
+func designPageWithOlderMR(without int, sort filter.Sort) forge.Page {
+	page := designPage()
+	page.Items = slices.DeleteFunc(page.Items, func(c forge.ChangeRequest) bool {
+		return c.Ref.Number == without
+	})
+	page.Items = filter.Arrange(append(page.Items, olderMR()), sort)
+	page.Total = len(page.Items)
+
+	return page
+}
+
+func requireNumbers(t *testing.T, m *Model, want ...int) {
+	t.Helper()
+
+	if got := listNumbers(m); !slices.Equal(got, want) {
+		t.Fatalf("rows %v, want %v", got, want)
+	}
+}
+
+func requireSelected(t *testing.T, m *Model, number int) {
+	t.Helper()
+
+	if selected, ok := m.list.selectedItem(); !ok || selected.Ref.Number != number {
+		t.Fatalf("selected %+v (ok %v), want !%d", selected.Ref, ok, number)
+	}
+}
+
+func TestNewestSortGolden(t *testing.T) {
+	h := sortedHarness(t, filter.SortCreatedDesc, designPage())
+
+	if got := h.provider.queries[0].Order; got != forge.OrderCreatedDesc {
+		t.Fatalf("query order %q", got)
+	}
+
+	requireNumbers(t, h.model, 409, 412, 77, 405, 1203)
+	requireView(t, h.model, "sort created ↓", "✗ failed      2d", "✓ passed      4d", "– no CI        –", "Created    2 days ago", "Updated    1 day ago")
+	requireGolden(t, h.model)
+}
+
+func TestCappedFooterStatusGolden(t *testing.T) {
+	h := sortedHarness(t, filter.SortStatusBlocked, cappedPage())
+
+	for range len(cappedPage().Items) {
+		h.press("down")
+	}
+
+	requireNumbers(t, h.model, 409, 77, 1203, 412, 405)
+	requireView(t, h.model, "showing 5 of 132 · sorted within the 5 loaded · o opens the full list in GitLab")
+	requireGolden(t, h.model)
+}
+
+func TestCappedFooterNoteOnlyForLocalSorts(t *testing.T) {
+	for _, sort := range filter.AllSorts() {
+		t.Run(string(sort), func(t *testing.T) {
+			h := sortedHarness(t, sort, cappedPage())
+			shown := strings.Contains(viewText(h.model), "sorted within the 5 loaded · ")
+
+			if shown != sort.Local() {
+				t.Fatalf("note shown %v, local %v:\n%s", shown, sort.Local(), viewText(h.model))
+			}
+		})
+	}
+}
+
+func TestLongSummaryGolden(t *testing.T) {
+	h := newHarness(t, &fakeProvider{me: forge.User{Username: "alice"}, pages: []forge.Page{designPage()}})
+	assigned := filter.Default(filter.TabAssigned, "alice")
+	assigned.Repos = []string{"acme/shop", "acme/cart", "acme/shop-admin", "acme/docs", "acme/billing"}
+	assigned.Search = "promo code totals after removal"
+	assigned.Sort = filter.SortStatusBlocked
+	h.model.state.SetFilter(assigned)
+	h.startLoaded()
+
+	summary := strings.Split(viewText(h.model), "\n")[2]
+
+	if lipgloss.Width(summary) > 140 || strings.Contains(summary, "f filters") || !strings.HasSuffix(summary, "   sort status blocked first") {
+		t.Fatalf("summary line %q", summary)
+	}
+
+	if !strings.Contains(summary, ellipsis) {
+		t.Fatalf("summary not cut: %q", summary)
+	}
+
+	requireGolden(t, h.model)
+}
+
+func TestSummaryStopsAtOneCellPerValueInSmallPanes(t *testing.T) {
+	floor := "state …   repos …   assignee …   reviewer …   author …   sort updated ↓"
+
+	for _, width := range []int{80, 60, 40} {
+		h := loadedHarness(t, designPage())
+		h.send(tea.WindowSizeMsg{Width: width, Height: 16})
+		summary := strings.Split(viewText(h.model), "\n")[2]
+
+		if lipgloss.Width(summary) > max(width, lipgloss.Width(floor)) || !strings.HasSuffix(summary, "   sort updated ↓") {
+			t.Fatalf("summary at %d columns: %q", width, summary)
+		}
+
+		if width < lipgloss.Width(floor) && summary != floor {
+			t.Fatalf("summary at %d columns: %q, want the floor %q", width, summary, floor)
+		}
+	}
+}
+
+func TestFitSummary(t *testing.T) {
+	items := []filter.SummaryItem{
+		{Key: "state", Value: "open"},
+		{Key: "repos", Value: "acme/shop, acme/cart"},
+		{Key: "search", Value: "“promo”"},
+		{Key: "sort", Value: "updated ↓"},
+	}
+	full := summaryWidth(items)
+
+	cases := []struct {
+		name  string
+		width int
+		want  []string
+	}{
+		{name: "fits", width: full, want: []string{"open", "acme/shop, acme/cart", "“promo”", "updated ↓"}},
+		{name: "longest cut first", width: full - 5, want: []string{"open", "acme/shop, acm…", "“promo”", "updated ↓"}},
+		{name: "longest values level out", width: full - 14, want: []string{"open", "acme/…", "“promo”", "updated ↓"}},
+		{name: "then both cut", width: full - 16, want: []string{"open", "acme…", "“prom…", "updated ↓"}},
+		{name: "sort never cut", width: 10, want: []string{"…", "…", "…", "updated ↓"}},
+	}
+
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			fitted := fitSummary(items, tc.width)
+			values := make([]string, 0, len(fitted))
+
+			for _, item := range fitted {
+				values = append(values, item.Value)
+			}
+
+			if !slices.Equal(values, tc.want) {
+				t.Fatalf("values %q, want %q", values, tc.want)
+			}
+
+			if items[1].Value != "acme/shop, acme/cart" {
+				t.Fatalf("input mutated: %q", items[1].Value)
+			}
+		})
+	}
+}
+
+func TestAgeColumnShowsDashForZeroDate(t *testing.T) {
+	h := loadedHarness(t, pageOf(item("acme/shop", 1)))
+
+	requireView(t, h.model, "– no CI        –", "Created    –", "Updated    –")
+}
+
+func TestPreviewBoldsTheDateTheAgeColumnShows(t *testing.T) {
+	for _, sort := range filter.AllSorts() {
+		t.Run(string(sort), func(t *testing.T) {
+			h := sortedHarness(t, sort, designPage())
+			item, _ := h.model.list.selectedItem()
+			want := map[string]lipgloss.Style{
+				"Merge":   h.model.styles.dim,
+				"Created": h.model.styles.subtext,
+				"Updated": h.model.styles.text.Bold(true),
+			}
+
+			if sort.ShowsCreated() {
+				want["Created"], want["Updated"] = want["Updated"], want["Created"]
+			}
+
+			for _, field := range h.model.previewFields(item) {
+				style, ok := want[field.name]
+
+				if !ok {
+					continue
+				}
+
+				if field.label.Render(field.name) != style.Render(field.name) {
+					t.Fatalf("%s label %q, want %q", field.name, field.label.Render(field.name), style.Render(field.name))
+				}
+
+				if field.name != "Merge" && field.value != style.Render(ansi.Strip(field.value)) {
+					t.Fatalf("%s value %q, want the label's style", field.name, field.value)
+				}
+			}
+		})
+	}
+}
+
+func TestLocalSortKeepsSelectionWithoutRequest(t *testing.T) {
+	h := loadedHarness(t, designPage())
+	requireNumbers(t, h.model, 412, 409, 405, 77, 1203)
+	h.press("down")
+	h.press("down")
+	requireSelected(t, h.model, 405)
+
+	if msgs := runCmd(h.model.applySort(filter.SortStatusBlocked)); len(msgs) != 0 || len(h.provider.queries) != 1 {
+		t.Fatalf("local sort sent %d queries, msgs %v", len(h.provider.queries), msgs)
+	}
+
+	requireNumbers(t, h.model, 409, 77, 1203, 412, 405)
+	requireSelected(t, h.model, 405)
+
+	runCmd(h.model.applySort(filter.SortRepoAZ))
+	requireNumbers(t, h.model, 409, 1203, 412, 405, 77)
+	requireSelected(t, h.model, 405)
+
+	if len(h.provider.queries) != 1 {
+		t.Fatalf("repo sort sent a request: %d queries", len(h.provider.queries))
+	}
+}
+
+func TestStatusBackToRecentlyUpdatedRestoresOrderWithoutRequest(t *testing.T) {
+	h := sortedHarness(t, filter.SortStatusBlocked, designPage())
+	requireNumbers(t, h.model, 409, 77, 1203, 412, 405)
+
+	runCmd(h.model.applySort(filter.SortUpdatedDesc))
+
+	requireNumbers(t, h.model, 412, 409, 405, 77, 1203)
+
+	if len(h.provider.queries) != 1 || h.model.list.reordering {
+		t.Fatalf("queries %d, reordering %v", len(h.provider.queries), h.model.list.reordering)
+	}
+}
+
+func TestOrderChangeRefetchesAndKeepsRows(t *testing.T) {
+	newest := designPageWithOlderMR(405, filter.SortCreatedDesc)
+	h := loadedHarness(t, designPage(), newest)
+	h.press("down")
+	h.press("down")
+	requireSelected(t, h.model, 405)
+
+	msgs := runCmd(h.model.applySort(filter.SortCreatedDesc))
+
+	if len(h.provider.queries) != 2 || h.provider.queries[1].Order != forge.OrderCreatedDesc {
+		t.Fatalf("queries %+v", h.provider.queries)
+	}
+
+	if !h.model.list.loaded || !h.model.list.reordering {
+		t.Fatalf("loaded %v, reordering %v while the new order loads", h.model.list.loaded, h.model.list.reordering)
+	}
+
+	requireNumbers(t, h.model, 409, 412, 77, 405, 1203)
+	requireSelected(t, h.model, 405)
+	requireView(t, h.model, "loading…", "sort created ↓", "wip: split checkout steps")
+
+	h.deliver(msgs)
+
+	requireNumbers(t, h.model, 409, 412, 77, 88, 1203)
+	requireSelected(t, h.model, 88)
+
+	if h.model.list.reordering || strings.Contains(viewText(h.model), "loading…") {
+		t.Fatalf("still loading after the response:\n%s", viewText(h.model))
+	}
+}
+
+func TestOrderChangeCancelsInFlightRefresh(t *testing.T) {
+	h := loadedHarness(t, designPage())
+	refresh := h.press("r")
+	sorted := runCmd(h.model.applySort(filter.SortCreatedAsc))
+
+	if h.provider.listContext[1].Err() == nil {
+		t.Fatalf("refresh with the old order not cancelled")
+	}
+
+	h.deliver(refresh)
+
+	if !h.model.list.reordering {
+		t.Fatalf("stale refresh ended the reorder")
+	}
+
+	h.deliver(sorted)
+
+	if h.model.list.reordering {
+		t.Fatalf("reorder not finished by its own response")
+	}
+}
+
+func TestResponseFollowsSortCurrentAtArrival(t *testing.T) {
+	h := loadedHarness(t, designPage(), designPageWithOlderMR(77, filter.SortUpdatedDesc))
+	refresh := h.press("r")
+	runCmd(h.model.applySort(filter.SortRepoAZ))
+	requireNumbers(t, h.model, 409, 1203, 412, 405, 77)
+	h.deliver(refresh)
+
+	requireNumbers(t, h.model, 88, 409, 1203, 412, 405)
+}
+
+func TestFailedReorderShowsRefreshFailure(t *testing.T) {
+	h := loadedHarness(t, designPage())
+	h.provider.listErr = forge.ErrNetwork
+	h.deliver(runCmd(h.model.applySort(filter.SortCreatedDesc)))
+
+	if h.model.list.reordering || h.model.list.refreshErr == nil {
+		t.Fatalf("reordering %v, refreshErr %v", h.model.list.reordering, h.model.list.refreshErr)
+	}
+
+	requireView(t, h.model, "refresh failed", "sort created ↓")
+}
+
+func TestLocalSortsQueryRecentlyUpdated(t *testing.T) {
+	for _, sort := range []filter.Sort{filter.SortRepoAZ, filter.SortRepoZA, filter.SortStatusBlocked, filter.SortStatusReady} {
+		t.Run(string(sort), func(t *testing.T) {
+			h := sortedHarness(t, sort, designPage())
+			h.deliver(h.press("r"))
+
+			for _, query := range h.provider.queries {
+				if query.Order != forge.OrderUpdatedDesc {
+					t.Fatalf("query order %q", query.Order)
+				}
+			}
+		})
+	}
+}
+
+func TestApplySortSavesTheFilter(t *testing.T) {
+	h := loadedHarness(t, designPage())
+	runCmd(h.model.applySort(filter.SortStatusBlocked))
+
+	if len(h.saver.saved) == 0 {
+		t.Fatalf("sort not saved")
+	}
+
+	saved := h.saver.saved[len(h.saver.saved)-1].Filter(filter.TabAssigned, "alice")
+
+	if saved.Sort != filter.SortStatusBlocked {
+		t.Fatalf("saved sort %q", saved.Sort)
+	}
+
+	if !strings.Contains(viewText(h.model), "1 Assigned to me*") {
+		t.Fatalf("tab not marked modified:\n%s", viewText(h.model))
 	}
 }

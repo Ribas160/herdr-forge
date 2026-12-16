@@ -70,7 +70,7 @@ func (p *Provider) Me(context.Context) (forge.User, error) {
 }
 
 func (p *Provider) List(_ context.Context, q forge.Query) (forge.Page, error) {
-	items := p.matching(q)
+	items := forge.SortItems(p.matching(q), q.Order)
 	page := forge.Page{Items: items, Total: len(items)}
 
 	for _, count := range q.Counts {
@@ -92,10 +92,6 @@ func (p *Provider) matching(q forge.Query) []forge.ChangeRequest {
 			items = append(items, detail.ChangeRequest)
 		}
 	}
-
-	slices.SortFunc(items, func(a, b forge.ChangeRequest) int {
-		return b.UpdatedAt.Compare(a.UpdatedAt)
-	})
 
 	return items
 }

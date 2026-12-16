@@ -203,3 +203,23 @@ func TestStageStatus(t *testing.T) {
 		})
 	}
 }
+
+func TestGitHubSort(t *testing.T) {
+	tests := []struct {
+		order forge.Order
+		want  string
+	}{
+		{order: forge.OrderUpdatedDesc, want: "updated-desc"},
+		{order: forge.OrderUpdatedAsc, want: "updated-asc"},
+		{order: forge.OrderCreatedDesc, want: "created-desc"},
+		{order: forge.OrderCreatedAsc, want: "created-asc"},
+		{order: "", want: "updated-desc"},
+		{order: "title-asc", want: "updated-desc"},
+	}
+
+	for _, tt := range tests {
+		if got := githubSort(tt.order); got != tt.want {
+			t.Errorf("githubSort(%q) = %q, want %q", tt.order, got, tt.want)
+		}
+	}
+}

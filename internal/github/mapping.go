@@ -73,6 +73,13 @@ var reviewStateByGitHub = map[string]forge.ReviewState{
 	"DISMISSED":         forge.ReviewPending,
 }
 
+var sortByOrder = map[forge.Order]string{
+	forge.OrderUpdatedDesc: "updated-desc",
+	forge.OrderUpdatedAsc:  "updated-asc",
+	forge.OrderCreatedDesc: "created-desc",
+	forge.OrderCreatedAsc:  "created-asc",
+}
+
 var stagePrecedence = []forge.PipelineStatus{
 	forge.PipelineFailed,
 	forge.PipelineRunning,
@@ -161,7 +168,11 @@ func mapReviewState(state string) forge.ReviewState {
 	return lookup(reviewStateByGitHub, state, forge.ReviewPending)
 }
 
-func lookup[V any](table map[string]V, key string, fallback V) V {
+func githubSort(order forge.Order) string {
+	return lookup(sortByOrder, order, sortByOrder[forge.OrderUpdatedDesc])
+}
+
+func lookup[K comparable, V any](table map[K]V, key K, fallback V) V {
 	if mapped, ok := table[key]; ok {
 		return mapped
 	}

@@ -6,6 +6,15 @@ All notable changes to herdr-forge are documented here. The format is based on
 
 ## [Unreleased]
 
+### Added
+
+- Sorts for every list, on `s` (a menu) and on the filter form's Sort row: four fields, each with two directions
+  — Updated (newest first, the default, or oldest first), Created (newest or oldest first), Repo (A–Z or Z–A) and
+  Status (blocked first or ready first). In the menu `↑` `↓` pick the field and `←` `→` flip its direction. Updated
+  and Created are sorted by the forge, so a capped list loads the rows of that order; Repo and Status rearrange the
+  loaded rows without a request. The summary line shows the sort, the age column and preview follow its date
+  (`Created` and `Updated` in the preview), and each list keeps its sort per forge across restarts.
+
 ## [0.2.0] - 2026-12-14
 
 ### Added

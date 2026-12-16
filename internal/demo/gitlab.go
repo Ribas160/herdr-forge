@@ -41,7 +41,7 @@ func gitlabDetails(now time.Time) []forge.Detail {
 	}
 }
 
-func gitlabMR(now time.Time, repo string, number int, title string, updated time.Duration) forge.Detail {
+func gitlabMR(now time.Time, repo string, number int, title string, updated, opened time.Duration) forge.Detail {
 	return forge.Detail{
 		ChangeRequest: forge.ChangeRequest{
 			Ref:          forge.Ref{Repo: repo, Number: number},
@@ -49,10 +49,10 @@ func gitlabMR(now time.Time, repo string, number int, title string, updated time
 			URL:          gitlabMRURL(repo, number),
 			State:        forge.StateOpen,
 			TargetBranch: "main",
+			CreatedAt:    now.Add(-opened),
 			UpdatedAt:    now.Add(-updated),
 		},
-		CreatedAt: now.Add(-updated - 26*time.Hour),
-		Commits:   3,
+		Commits: 3,
 	}
 }
 
@@ -106,7 +106,7 @@ func phpPipeline(now time.Time, repo string, id int, sha, by string, started tim
 }
 
 func promoTotalsMR(now time.Time) forge.Detail {
-	d := gitlabMR(now, "acme/shop", 479, "fix: refresh cart totals after promo code removal (SHOP-877)", 25*time.Minute)
+	d := gitlabMR(now, "acme/shop", 479, "fix: refresh cart totals after promo code removal (SHOP-877)", 25*time.Minute, 30*time.Hour)
 	d.Author, d.Assignees = user("alice"), users("alice")
 	d.Reviewers = []forge.Reviewer{reviewer("bob", forge.ReviewReviewed), reviewer("carol", forge.ReviewPending)}
 	d.SourceBranch = "fix/SHOP-877-promo-totals"
@@ -170,7 +170,7 @@ func promoTotalsThreads(now time.Time, link string) []forge.Thread {
 }
 
 func stockFilterMR(now time.Time) forge.Detail {
-	d := gitlabMR(now, "acme/shop", 482, "feat: add stock filter to product search (SHOP-1182)", 2*time.Hour)
+	d := gitlabMR(now, "acme/shop", 482, "feat: add stock filter to product search (SHOP-1182)", 2*time.Hour, 50*time.Hour)
 	d.Author, d.Assignees = user("alice"), users("alice")
 	d.Reviewers = []forge.Reviewer{reviewer("bob", forge.ReviewApproved), reviewer("carol", forge.ReviewApproved)}
 	d.SourceBranch = "feature/SHOP-1182-stock-filter"
@@ -193,7 +193,7 @@ func stockFilterMR(now time.Time) forge.Detail {
 }
 
 func couponTestsMR(now time.Time) forge.Detail {
-	d := gitlabMR(now, "acme/shop", 486, "test: cover the coupon expiry edge cases", 70*time.Minute)
+	d := gitlabMR(now, "acme/shop", 486, "test: cover the coupon expiry edge cases", 70*time.Minute, 4*time.Hour)
 	d.Author, d.Assignees = user("bob"), users("alice", "bob")
 	d.Reviewers = []forge.Reviewer{reviewer("carol", forge.ReviewApproved)}
 	d.SourceBranch = "test/coupon-expiry"
@@ -213,7 +213,7 @@ func couponTestsMR(now time.Time) forge.Detail {
 }
 
 func webhookRetryMR(now time.Time) forge.Detail {
-	d := gitlabMR(now, "acme/billing", 126, "fix: retry failed webhook deliveries (BILL-330)", 8*time.Hour)
+	d := gitlabMR(now, "acme/billing", 126, "fix: retry failed webhook deliveries (BILL-330)", 8*time.Hour, 72*time.Hour)
 	d.Author, d.Assignees = user("alice"), users("alice")
 	d.Reviewers = []forge.Reviewer{reviewer("dave", forge.ReviewPending)}
 	d.SourceBranch = "fix/BILL-330-webhook-retry"
@@ -228,7 +228,7 @@ func webhookRetryMR(now time.Time) forge.Detail {
 }
 
 func checkoutStepsMR(now time.Time) forge.Detail {
-	d := gitlabMR(now, "acme/shop", 475, "Draft: split checkout steps into components", 3*time.Hour)
+	d := gitlabMR(now, "acme/shop", 475, "Draft: split checkout steps into components", 3*time.Hour, 216*time.Hour)
 	d.State, d.Merge = forge.StateDraft, forge.MergeDraft
 	d.Author, d.Assignees = user("alice"), users("alice")
 	d.Reviewers = []forge.Reviewer{reviewer("dave", forge.ReviewPending)}
@@ -248,7 +248,7 @@ func checkoutStepsMR(now time.Time) forge.Detail {
 }
 
 func invoiceRemindersMR(now time.Time) forge.Detail {
-	d := gitlabMR(now, "acme/billing", 131, "feat: send invoice reminders after 14 days (BILL-342)", 5*time.Hour)
+	d := gitlabMR(now, "acme/billing", 131, "feat: send invoice reminders after 14 days (BILL-342)", 5*time.Hour, 20*time.Hour)
 	d.Author, d.Assignees = user("carol"), users("alice", "carol")
 	d.Reviewers = []forge.Reviewer{reviewer("alice", forge.ReviewPending), reviewer("bob", forge.ReviewApproved)}
 	d.SourceBranch = "feature/BILL-342-reminders"
@@ -264,7 +264,7 @@ func invoiceRemindersMR(now time.Time) forge.Detail {
 }
 
 func phpBumpMR(now time.Time) forge.Detail {
-	d := gitlabMR(now, "acme/billing", 128, "chore: bump php to 8.4", 40*time.Minute)
+	d := gitlabMR(now, "acme/billing", 128, "chore: bump php to 8.4", 40*time.Minute, 2*time.Hour)
 	d.Author, d.Assignees = user("dave"), users("alice")
 	d.Reviewers = []forge.Reviewer{reviewer("carol", forge.ReviewApproved)}
 	d.SourceBranch = "chore/php-8.4"
@@ -280,7 +280,7 @@ func phpBumpMR(now time.Time) forge.Detail {
 }
 
 func priceFormatterMR(now time.Time) forge.Detail {
-	d := gitlabMR(now, "acme/shop", 490, "refactor: extract the price formatter", 90*time.Minute)
+	d := gitlabMR(now, "acme/shop", 490, "refactor: extract the price formatter", 90*time.Minute, 150*time.Hour)
 	d.Author, d.Assignees = user("bob"), users("bob")
 	d.Reviewers = []forge.Reviewer{reviewer("alice", forge.ReviewPending), reviewer("carol", forge.ReviewApproved)}
 	d.SourceBranch = "refactor/price-formatter"
@@ -295,7 +295,7 @@ func priceFormatterMR(now time.Time) forge.Detail {
 }
 
 func vatRoundingMR(now time.Time) forge.Detail {
-	d := gitlabMR(now, "acme/billing", 135, "fix: round VAT per line, not per invoice (BILL-355)", 7*time.Hour)
+	d := gitlabMR(now, "acme/billing", 135, "fix: round VAT per line, not per invoice (BILL-355)", 7*time.Hour, 10*time.Hour)
 	d.Author, d.Assignees = user("carol"), users("carol")
 	d.Reviewers = []forge.Reviewer{reviewer("alice", forge.ReviewPending), reviewer("dave", forge.ReviewPending)}
 	d.SourceBranch = "fix/BILL-355-vat-rounding"
@@ -310,7 +310,7 @@ func vatRoundingMR(now time.Time) forge.Detail {
 }
 
 func refundDocsMR(now time.Time) forge.Detail {
-	d := gitlabMR(now, "acme/docs", 61, "docs: describe the refund flow", 26*time.Hour)
+	d := gitlabMR(now, "acme/docs", 61, "docs: describe the refund flow", 26*time.Hour, 98*time.Hour)
 	d.Author, d.Assignees = user("alice"), users("bob")
 	d.Reviewers = []forge.Reviewer{reviewer("carol", forge.ReviewPending)}
 	d.SourceBranch = "docs/refund-flow"
@@ -324,7 +324,7 @@ func refundDocsMR(now time.Time) forge.Detail {
 }
 
 func orderFiltersMR(now time.Time) forge.Detail {
-	d := gitlabMR(now, "acme/shop-admin", 77, "fix: keep filters when paging the order list (SHOP-1201)", 30*time.Hour)
+	d := gitlabMR(now, "acme/shop-admin", 77, "fix: keep filters when paging the order list (SHOP-1201)", 30*time.Hour, 120*time.Hour)
 	d.State, d.Merge = forge.StateMerged, forge.MergeMerged
 	d.Author, d.Assignees = user("alice"), users("alice")
 	d.Reviewers = []forge.Reviewer{reviewer("bob", forge.ReviewApproved)}
@@ -340,7 +340,7 @@ func orderFiltersMR(now time.Time) forge.Detail {
 }
 
 func csvExportMR(now time.Time) forge.Detail {
-	d := gitlabMR(now, "acme/shop-admin", 74, "feat: export orders as CSV", 52*time.Hour)
+	d := gitlabMR(now, "acme/shop-admin", 74, "feat: export orders as CSV", 52*time.Hour, 336*time.Hour)
 	d.State, d.Merge = forge.StateClosed, forge.MergeClosed
 	d.Author, d.Assignees = user("bob"), users("alice")
 	d.SourceBranch = "feature/order-csv"

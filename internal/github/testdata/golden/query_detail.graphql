@@ -3,7 +3,6 @@ query Detail($owner: String!, $name: String!, $number: Int!) {
     pullRequest(number: $number) {
       ...PRFields
       ...MergeFields
-      createdAt
       body
       assignees(first: 100) { nodes { login } }
       labels(first: 100) { nodes { name } }
@@ -48,6 +47,7 @@ fragment PRFields on PullRequest {
   latestReviews(first: 20) { nodes { state author { login } } }
   headRefName
   baseRefName
+  createdAt
   updatedAt
   reviewDecision
   statusCheckRollup { state }

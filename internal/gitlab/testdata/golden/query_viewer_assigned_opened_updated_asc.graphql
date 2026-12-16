@@ -1,0 +1,32 @@
+query ListOpened {
+  list: currentUser {
+    g0: assignedMergeRequests(state: opened, sort: UPDATED_ASC, first: 50) {
+      count
+      nodes { ...MRFields }
+    }
+  }
+}
+
+fragment MRFields on MergeRequest {
+  iid
+  title
+  webUrl
+  draft
+  state
+  project { fullPath }
+  author { username }
+  reviewers { nodes { username mergeRequestInteraction { reviewState approved } } }
+  sourceBranch
+  targetBranch
+  createdAt
+  updatedAt
+  conflicts
+  detailedMergeStatus
+  headPipeline { status }
+  approvalsLeft
+  approvalsRequired
+  userNotesCount
+  resolvedDiscussionsCount
+  resolvableDiscussionsCount
+  diffStatsSummary { additions deletions fileCount }
+}

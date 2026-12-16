@@ -2,6 +2,7 @@ package ui
 
 import (
 	"errors"
+	"reflect"
 	"slices"
 	"strings"
 	"unicode"
@@ -22,7 +23,10 @@ const (
 	formNoteGap     = 10
 	formOptionGap   = "  "
 	formKeysGap     = "   "
+	formValueGap    = " "
 	textCursor      = "█"
+	sortPrevArrow   = "‹ "
+	sortNextArrow   = " ›"
 )
 
 type formRowKind string
@@ -32,6 +36,7 @@ const (
 	rowRepos  formRowKind = "repos"
 	rowPerson formRowKind = "person"
 	rowSearch formRowKind = "search"
+	rowSort   formRowKind = "sort"
 )
 
 type formRow struct {
@@ -57,7 +62,7 @@ func formRows() []formRow {
 		rows = append(rows, formRow{kind: rowPerson, role: role})
 	}
 
-	return append(rows, formRow{kind: rowSearch})
+	return append(rows, formRow{kind: rowSearch}, formRow{kind: rowSort})
 }
 
 func (f *filterForm) focused() formRow {
@@ -69,11 +74,22 @@ func (f *filterForm) move(delta int) {
 }
 
 func (f *filterForm) moveOption(delta int) {
-	if f.focused().kind != rowStates {
-		return
+	switch f.focused().kind {
+	case rowStates:
+		f.option = min(max(f.option+delta, 0), len(filter.AllStates())-1)
+	case rowSort:
+		f.cycleSort(delta)
 	}
+}
 
-	f.option = min(max(f.option+delta, 0), len(filter.AllStates())-1)
+func (f *filterForm) cycleSort(delta int) {
+	sorts := filter.AllSorts()
+	next := (sortIndex(f.draft.Sort) + delta + len(sorts)) % len(sorts)
+	f.draft.Sort = sorts[next]
+}
+
+func sortIndex(sort filter.Sort) int {
+	return slices.Index(filter.AllSorts(), sort.Normalized())
 }
 
 func (f *filterForm) toggle() {
@@ -199,11 +215,28 @@ func (m *Model) applyFilterForm() tea.Cmd {
 
 	draft := m.form.draft
 	draft.Search = draft.SearchText()
-	m.state.SetFilter(draft)
 	m.form = nil
+
+	if current := m.activeFilter(); m.canRearrangeList() && onlySortChanged(draft, current, m.me.Username) {
+		return m.applySort(draft.Sort)
+	}
+
+	m.state.SetFilter(draft)
 	m.saveState()
 
 	return m.reloadList()
+}
+
+func onlySortChanged(draft, current filter.Filter, me string) bool {
+	if draft.Sort.Normalized() == current.Sort.Normalized() {
+		return false
+	}
+
+	draft.Sort = current.Sort
+	draftQuery, draftErr := draft.Query(me)
+	currentQuery, currentErr := current.Query(me)
+
+	return draftErr == nil && currentErr == nil && reflect.DeepEqual(draftQuery, currentQuery)
 }
 
 func (m *Model) renderFilterForm() string {
@@ -260,6 +293,8 @@ func (m *Model) renderFormRow(row formRow, focused bool) string {
 		line += m.renderPersonValue(p, m.form.draft.Person(row.role), focused)
 	case rowSearch:
 		line += m.renderSearchValue(p, m.form.draft.Search, focused)
+	case rowSort:
+		line += m.renderSortValue(p, m.form.draft.Sort, focused)
 	}
 
 	return line + p.gap(strings.Repeat(" ", max(m.boxWidth()-lipgloss.Width(line), 0)))
@@ -283,7 +318,7 @@ func (m *Model) renderStateOptions(p painter, focused bool) string {
 }
 
 func (m *Model) renderSearchValue(p painter, value string, focused bool) string {
-	width := m.boxWidth() - formMarkerWidth - formLabelWidth - lipgloss.Width(textCursor)
+	width := m.formValueWidth() - lipgloss.Width(textCursor)
 
 	if !focused {
 		return p.paint(m.styles.text, ansi.Truncate(searchText(value), width, ellipsis))
@@ -292,20 +327,44 @@ func (m *Model) renderSearchValue(p painter, value string, focused bool) string 
 	return p.paint(m.styles.text, fitTail(value, width)) + p.paint(m.styles.accent, textCursor)
 }
 
+func (m *Model) renderSortValue(p painter, sort filter.Sort, focused bool) string {
+	if !focused {
+		return m.renderUnfocusedValue(p, sort.MenuLabel())
+	}
+
+	width := m.notedValueWidth()
+	nameWidth := max(width-lipgloss.Width(sortPrevArrow+sortNextArrow+formValueGap), 0)
+	value := p.paint(m.styles.accent, sortPrevArrow) + p.paint(m.styles.text, ansi.Truncate(sort.MenuLabel(), nameWidth, ellipsis)) +
+		p.paint(m.styles.accent, sortNextArrow)
+	pad := p.gap(strings.Repeat(" ", max(width-lipgloss.Width(value), 0)))
+
+	return value + pad + p.paint(m.styles.accent, keyText(m.keys.formSort)) + p.paint(m.styles.dim, " change")
+}
+
 func (m *Model) renderPersonValue(p painter, username string, focused bool) string {
 	value := filter.PersonText(username)
 
 	if !focused {
-		return p.paint(m.styles.text, ansi.Truncate(value, m.boxWidth()-formMarkerWidth-formLabelWidth, ellipsis))
+		return m.renderUnfocusedValue(p, value)
 	}
 
 	return m.renderFormValue(p, value) + p.paint(m.styles.accent, keyText(m.keys.formPerson)) + p.paint(m.styles.dim, " pick")
 }
 
-func (m *Model) renderFormValue(p painter, value string) string {
-	width := m.boxWidth() - formNoteGap - formMarkerWidth - formLabelWidth
+func (m *Model) renderUnfocusedValue(p painter, value string) string {
+	return p.paint(m.styles.text, ansi.Truncate(value, m.formValueWidth(), ellipsis))
+}
 
-	return p.paint(m.styles.text, fitText(value, width-1)+" ")
+func (m *Model) renderFormValue(p painter, value string) string {
+	return p.paint(m.styles.text, fitText(value, m.notedValueWidth()-lipgloss.Width(formValueGap))+formValueGap)
+}
+
+func (m *Model) formValueWidth() int {
+	return m.boxWidth() - formMarkerWidth - formLabelWidth
+}
+
+func (m *Model) notedValueWidth() int {
+	return m.formValueWidth() - formNoteGap
 }
 
 func searchText(text string) string {
@@ -324,6 +383,8 @@ func formRowLabel(row formRow) string {
 		return "Repos"
 	case rowSearch:
 		return "Search"
+	case rowSort:
+		return "Sort"
 	}
 
 	return capitalize(string(row.role))

@@ -3,6 +3,7 @@ package ui
 import (
 	"errors"
 	"reflect"
+	"slices"
 	"strings"
 	"testing"
 	"unicode/utf8"
@@ -80,6 +81,7 @@ func TestFilterFormShowsDesignRows(t *testing.T) {
 		"  Reviewer  any",
 		"  Author    any",
 		"  Search    none",
+		"  Sort      Updated · newest first",
 		"enter apply   esc cancel   ctrl+r reset",
 		"↑↓ field · ←→ state · space toggle · enter apply · R pick repos · ctrl+r reset · esc cancel",
 	} {
@@ -239,7 +241,7 @@ func TestFilterFormApplyPersistsAndRefetches(t *testing.T) {
 
 func TestFilterFormVisitsEveryRow(t *testing.T) {
 	h := formHarness(t)
-	want := []formRowKind{rowStates, rowRepos, rowPerson, rowPerson, rowPerson, rowSearch}
+	want := []formRowKind{rowStates, rowRepos, rowPerson, rowPerson, rowPerson, rowSearch, rowSort}
 	var got []formRowKind
 
 	for range want {
@@ -251,7 +253,7 @@ func TestFilterFormVisitsEveryRow(t *testing.T) {
 		t.Fatalf("rows = %v, want %v", got, want)
 	}
 
-	if row := h.model.form.focused(); row.kind != rowSearch {
+	if row := h.model.form.focused(); row.kind != rowSort {
 		t.Fatalf("down past the last row moved to %+v", row)
 	}
 }
@@ -499,4 +501,393 @@ func TestLegacyStateGetsViewerOnPresetTabs(t *testing.T) {
 	}
 
 	requireView(t, h.model, "2 Review requested* 5")
+}
+
+func (h *harness) focusSortRow() {
+	h.t.Helper()
+
+	for range len(formRows()) - 1 {
+		h.press("down")
+	}
+
+	if h.model.form.focused().kind != rowSort {
+		h.t.Fatalf("focused %+v, want the sort row", h.model.form.focused())
+	}
+}
+
+func TestFilterFormSortGolden(t *testing.T) {
+	h := formHarness(t)
+	h.focusSortRow()
+	h.pressAll("left")
+
+	requireGolden(t, h.model)
+}
+
+func TestFilterFormSortRowTexts(t *testing.T) {
+	h := formHarness(t)
+	h.focusSortRow()
+
+	requireView(t, h.model,
+		"  Search    none",
+		"▸ Sort      ‹ Updated · newest first ›                ←→ change",
+		"↑↓ field · ←→ sort · enter apply · R pick repos · ctrl+r reset · esc cancel",
+	)
+
+	if strings.Contains(viewText(h.model), "space toggle") {
+		t.Fatalf("space toggle shown on the sort row, where space does nothing:\n%s", viewText(h.model))
+	}
+
+	h.press("up")
+
+	requireView(t, h.model,
+		"  Sort      Updated · newest first",
+		"↑↓ field · ←→ state · space toggle",
+	)
+
+	if strings.Contains(viewText(h.model), "←→ change") {
+		t.Fatalf("change key shown on an unfocused sort row:\n%s", viewText(h.model))
+	}
+}
+
+var formSortCycle = []filter.Sort{
+	filter.SortUpdatedDesc,
+	filter.SortUpdatedAsc,
+	filter.SortCreatedDesc,
+	filter.SortCreatedAsc,
+	filter.SortRepoAZ,
+	filter.SortRepoZA,
+	filter.SortStatusBlocked,
+	filter.SortStatusReady,
+}
+
+func TestFilterFormSortCycles(t *testing.T) {
+	sorts := formSortCycle
+
+	for _, tc := range []struct {
+		name string
+		key  string
+		want []filter.Sort
+	}{
+		{name: "right", key: "right", want: append(slices.Clone(sorts[1:]), sorts[0])},
+		{name: "left", key: "left", want: slices.Concat(reversedSorts(sorts[1:]), sorts[:1])},
+		{name: "right twice round", key: "right", want: slices.Concat(sorts[1:], sorts, sorts[:1])},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			h := formHarness(t)
+			h.focusSortRow()
+			var got []filter.Sort
+
+			for range tc.want {
+				h.press(tc.key)
+				got = append(got, h.model.form.draft.Sort)
+			}
+
+			if !slices.Equal(got, tc.want) {
+				t.Fatalf("sorts = %v, want %v", got, tc.want)
+			}
+
+			if h.model.activeFilter().Sort != "" || len(h.saver.saved) != 0 {
+				t.Fatalf("cycling changed the active filter before apply")
+			}
+		})
+	}
+}
+
+func TestFilterFormSortValueTexts(t *testing.T) {
+	texts := []string{
+		"Updated · newest first",
+		"Updated · oldest first",
+		"Created · newest first",
+		"Created · oldest first",
+		"Repo · A–Z",
+		"Repo · Z–A",
+		"Status · blocked first",
+		"Status · ready first",
+	}
+
+	for i, sort := range formSortCycle {
+		t.Run(string(sort), func(t *testing.T) {
+			h := formHarness(t)
+			h.focusSortRow()
+
+			for range i {
+				h.press("right")
+			}
+
+			if h.model.form.draft.Sort.Normalized() != sort {
+				t.Fatalf("draft sort %q, want %q", h.model.form.draft.Sort, sort)
+			}
+
+			requireView(t, h.model, "▸ Sort      ‹ "+texts[i]+" ›", "←→ change")
+			h.press("up")
+			requireView(t, h.model, "  Sort      "+texts[i])
+		})
+	}
+}
+
+func reversedSorts(sorts []filter.Sort) []filter.Sort {
+	reversed := slices.Clone(sorts)
+	slices.Reverse(reversed)
+
+	return reversed
+}
+
+func TestFilterFormSortKeysOnlyOnSortRow(t *testing.T) {
+	h := formHarness(t)
+	h.pressAll("down", "right", "down", "right", "down", "down", "down", "right")
+
+	if h.model.form.draft.Sort != "" {
+		t.Fatalf("←→ on another row changed the sort to %q", h.model.form.draft.Sort)
+	}
+}
+
+func TestFilterFormResetResetsSort(t *testing.T) {
+	h := sortedHarness(t, filter.SortStatusBlocked, designPage())
+	h.press("f")
+	requireView(t, h.model, "  Sort      Status · blocked first")
+
+	h.press("ctrl+r")
+
+	if h.model.form.draft.Sort != "" {
+		t.Fatalf("reset kept sort %q", h.model.form.draft.Sort)
+	}
+
+	requireView(t, h.model, "  Sort      Updated · newest first")
+}
+
+func TestFilterFormSortOnlyApply(t *testing.T) {
+	t.Run("order change refetches and keeps the rows", func(t *testing.T) {
+		newest := designPageWithOlderMR(1203, filter.SortCreatedDesc)
+		h := loadedHarness(t, designPage(), newest)
+		h.pressAll("down", "down")
+		requireSelected(t, h.model, 405)
+		h.press("f")
+		h.focusSortRow()
+		h.pressAll("right", "right")
+
+		msgs := h.press("enter")
+
+		if h.model.form != nil {
+			t.Fatal("form still open after enter")
+		}
+
+		if len(h.provider.queries) != 2 || h.provider.queries[1].Order != forge.OrderCreatedDesc {
+			t.Fatalf("queries %+v", h.provider.queries)
+		}
+
+		if !h.model.list.loaded || !h.model.list.reordering {
+			t.Fatalf("rows dropped: loaded %v, reordering %v", h.model.list.loaded, h.model.list.reordering)
+		}
+
+		requireNumbers(t, h.model, 409, 412, 77, 405, 1203)
+		requireSelected(t, h.model, 405)
+		h.deliver(msgs)
+		requireNumbers(t, h.model, 409, 412, 77, 405, 88)
+		requireSelected(t, h.model, 405)
+
+		if got := lastSavedSort(t, h); got != filter.SortCreatedDesc {
+			t.Fatalf("saved sort %q", got)
+		}
+	})
+
+	t.Run("local sort re-arranges without a request", func(t *testing.T) {
+		h := loadedHarness(t, designPage())
+		h.press("f")
+		h.focusSortRow()
+		h.press("left")
+
+		if msgs := h.press("enter"); len(msgs) != 0 {
+			t.Fatalf("status sort returned messages %v", msgs)
+		}
+
+		if len(h.provider.queries) != 1 || h.model.list.reordering || !h.model.list.loaded {
+			t.Fatalf("queries %d, reordering %v, loaded %v", len(h.provider.queries), h.model.list.reordering, h.model.list.loaded)
+		}
+
+		requireNumbers(t, h.model, 412, 1203, 77, 409, 405)
+
+		if got := lastSavedSort(t, h); got != filter.SortStatusReady {
+			t.Fatalf("saved sort %q", got)
+		}
+	})
+}
+
+func TestFilterFormSortOnlyApplyAfterAFailedFirstLoad(t *testing.T) {
+	tests := []struct {
+		name  string
+		right int
+		order forge.Order
+		want  []int
+	}{
+		{name: "local sort", right: 6, order: forge.OrderUpdatedDesc, want: []int{409, 77, 1203, 412, 405}},
+		{name: "forge sort", right: 2, order: forge.OrderCreatedDesc, want: []int{409, 412, 77, 405, 1203}},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			provider := &fakeProvider{me: forge.User{Username: "alice"}, listErr: forge.ErrNetwork}
+			h := errorHarness(t, provider)
+			provider.listErr = nil
+			provider.pages = []forge.Page{designPage()}
+			h.press("f")
+			h.focusSortRow()
+
+			for range tt.right {
+				h.press("right")
+			}
+
+			msgs := h.press("enter")
+
+			if h.model.loadErr != nil || len(provider.queries) != 2 || provider.queries[1].Order != tt.order {
+				t.Fatalf("loadErr %v, queries %+v", h.model.loadErr, provider.queries)
+			}
+
+			requireView(t, h.model, "loading…", "Loading merge requests · Assigned to me")
+			h.deliver(msgs)
+			requireNumbers(t, h.model, tt.want...)
+		})
+	}
+}
+
+func TestFilterFormSortOnlyApplyOnABlockedListStaysBlocked(t *testing.T) {
+	provider := &fakeProvider{me: forge.User{Username: "alice"}}
+	h := customHarness(t, provider, filter.Default(filter.TabCustom, "alice"))
+	h.press("f")
+	h.focusSortRow()
+	h.press("left")
+
+	if msgs := h.press("enter"); len(msgs) != 0 {
+		t.Fatalf("blocked apply returned messages %v", msgs)
+	}
+
+	if !errors.Is(h.model.list.blocked, filter.ErrNeedsScope) || len(provider.queries) != 0 {
+		t.Fatalf("blocked %v, queries %d", h.model.list.blocked, len(provider.queries))
+	}
+
+	if got := h.model.activeFilter().Sort; got != filter.SortStatusReady {
+		t.Fatalf("sort %q, want status ready first", got)
+	}
+
+	requireView(t, h.model, "Needs a scope")
+}
+
+func TestOnlySortChanged(t *testing.T) {
+	assigned := filter.Default(filter.TabAssigned, "alice")
+	withSort := func(f filter.Filter, sort filter.Sort) filter.Filter {
+		f.Sort = sort
+
+		return f
+	}
+	merged := withSort(assigned, filter.SortStatusBlocked)
+	merged.States = append(slices.Clone(merged.States), forge.StateMerged)
+	custom := filter.Default(filter.TabCustom, "alice")
+
+	tests := []struct {
+		name           string
+		draft, current filter.Filter
+		want           bool
+	}{
+		{name: "sort only", draft: withSort(assigned, filter.SortStatusBlocked), current: assigned, want: true},
+		{name: "default spelled out", draft: withSort(assigned, filter.SortUpdatedDesc), current: assigned},
+		{name: "unknown equals default", draft: withSort(assigned, "random"), current: assigned},
+		{name: "sort and states", draft: merged, current: assigned},
+		{name: "invalid query", draft: withSort(custom, filter.SortStatusBlocked), current: custom},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			if got := onlySortChanged(tt.draft, tt.current, "alice"); got != tt.want {
+				t.Fatalf("onlySortChanged() = %v, want %v", got, tt.want)
+			}
+		})
+	}
+}
+
+func TestFilterFormApplyWithoutChangesStillRefetches(t *testing.T) {
+	h := formHarness(t)
+
+	msgs := h.press("enter")
+
+	if len(msgs) == 0 || len(h.provider.queries) != 2 || h.model.list.loaded {
+		t.Fatalf("unchanged apply: messages %d, queries %d, loaded %v", len(msgs), len(h.provider.queries), h.model.list.loaded)
+	}
+}
+
+func TestFilterFormStatesAndSortRefetch(t *testing.T) {
+	h := formHarness(t)
+	h.pressAll("right", "right", "space")
+	h.focusSortRow()
+	h.press("left")
+
+	msgs := h.press("enter")
+
+	if len(msgs) == 0 || len(h.provider.queries) != 2 || h.model.list.loaded {
+		t.Fatalf("messages %d, queries %d, loaded %v", len(msgs), len(h.provider.queries), h.model.list.loaded)
+	}
+
+	query := h.provider.queries[1]
+
+	if query.Order != forge.OrderUpdatedDesc || len(query.Groups) != 2 {
+		t.Fatalf("refetch query %+v", query)
+	}
+
+	want := filter.Default(filter.TabAssigned, "alice")
+	want.States = []forge.State{forge.StateOpen, forge.StateDraft, forge.StateMerged}
+	want.Sort = filter.SortStatusReady
+
+	if !reflect.DeepEqual(h.model.activeFilter(), want) {
+		t.Fatalf("filter %+v, want %+v", h.model.activeFilter(), want)
+	}
+
+	h.deliver(msgs)
+	requireNumbers(t, h.model, 412, 1203, 77, 409, 405)
+}
+
+func TestFilterFormStatesAndForgeSortRefetchWithTheOrder(t *testing.T) {
+	h := formHarness(t)
+	h.pressAll("right", "right", "space")
+	h.focusSortRow()
+	h.pressAll("right", "right")
+
+	msgs := h.press("enter")
+
+	if len(h.provider.queries) != 2 {
+		t.Fatalf("queries %d, want one refetch", len(h.provider.queries))
+	}
+
+	if query := h.provider.queries[1]; query.Order != forge.OrderCreatedDesc || len(query.Groups) != 2 {
+		t.Fatalf("refetch query %+v", query)
+	}
+
+	if got := h.model.activeFilter(); got.Sort != filter.SortCreatedDesc || !slices.Contains(got.States, forge.StateMerged) {
+		t.Fatalf("filter %+v", got)
+	}
+
+	h.deliver(msgs)
+
+	if !h.model.list.loaded || h.model.list.reordering {
+		t.Fatalf("loaded %v, reordering %v", h.model.list.loaded, h.model.list.reordering)
+	}
+}
+
+func TestFilterFormSortMarksTheTab(t *testing.T) {
+	h := formHarness(t)
+	h.focusSortRow()
+	h.press("left")
+	h.press("enter")
+
+	requireView(t, h.model, "1 Assigned to me*")
+
+	h.press("f")
+	h.press("ctrl+r")
+
+	if msgs := h.press("enter"); len(msgs) != 0 {
+		t.Fatalf("reset of a local sort returned messages %v", msgs)
+	}
+
+	requireView(t, h.model, "1 Assigned to me 5")
+
+	if h.model.activeFilter().DiffersFromPreset("alice") {
+		t.Fatalf("filter differs from the preset after reset: %+v", h.model.activeFilter())
+	}
 }

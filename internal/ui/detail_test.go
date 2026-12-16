@@ -31,10 +31,12 @@ var (
 )
 
 func designDetail() forge.Detail {
+	item := designPage().Items[1]
+	item.CreatedAt = startTime.Add(-50 * time.Hour)
+
 	return forge.Detail{
-		ChangeRequest: designPage().Items[1],
+		ChangeRequest: item,
 		Assignees:     []forge.User{{Username: "alice"}},
-		CreatedAt:     startTime.Add(-50 * time.Hour),
 		Description:   designDescription,
 		Labels:        []string{"bug", "cart"},
 		Diverged:      true,

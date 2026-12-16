@@ -23,6 +23,7 @@ const mrFieldsFragment = `fragment MRFields on MergeRequest {
   reviewers { nodes { username mergeRequestInteraction { reviewState approved } } }
   sourceBranch
   targetBranch
+  createdAt
   updatedAt
   conflicts
   detailedMergeStatus
@@ -45,7 +46,6 @@ const detailQuery = `query Detail($repo: ID!, $iid: String!) {
   project(fullPath: $repo) {
     mergeRequest(iid: $iid) {
       ...MRFields
-      createdAt
       assignees { nodes { username } }
       description
       labels { nodes { title } }
@@ -107,6 +107,7 @@ type source struct {
 	repos      []string
 	people     []personArg
 	search     string
+	order      forge.Order
 }
 
 type param struct {
@@ -134,7 +135,7 @@ func newSource(q forge.Query) (source, error) {
 	people := peopleArgs(q)
 
 	if len(q.Repos) > 0 {
-		return source{kind: sourceProjects, connection: "mergeRequests", repos: q.Repos, people: people, search: q.Search}, nil
+		return source{kind: sourceProjects, connection: "mergeRequests", repos: q.Repos, people: people, search: q.Search, order: q.Order}, nil
 	}
 
 	connection, ok := rootConnections[q.Root]
@@ -146,14 +147,14 @@ func newSource(q forge.Query) (source, error) {
 	username, others := splitRoot(people, q.Root)
 
 	if q.RootIsViewer {
-		return source{kind: sourceViewer, connection: connection, people: others, search: q.Search}, nil
+		return source{kind: sourceViewer, connection: connection, people: others, search: q.Search, order: q.Order}, nil
 	}
 
 	if username == "" {
 		return source{}, errNoScope
 	}
 
-	return source{kind: sourceUser, connection: connection, username: username, people: others, search: q.Search}, nil
+	return source{kind: sourceUser, connection: connection, username: username, people: others, search: q.Search, order: q.Order}, nil
 }
 
 func peopleArgs(q forge.Query) []personArg {
@@ -289,7 +290,7 @@ func connectionArgs(src source, prefix string, group forge.StateGroup, withNodes
 	}
 
 	if withNodes {
-		args = append(args, "sort: UPDATED_DESC", fmt.Sprintf("first: %d", listPageSize))
+		args = append(args, "sort: "+gitlabSort(src.order), fmt.Sprintf("first: %d", listPageSize))
 	}
 
 	return strings.Join(args, ", ")

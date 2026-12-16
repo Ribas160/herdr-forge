@@ -668,3 +668,139 @@ func loadState(s *Store) (State, error) {
 
 	return saved.State(LegacyDriver), err
 }
+
+func TestLoadSort(t *testing.T) {
+	tests := []struct {
+		name string
+		file string
+		want map[filter.Tab]filter.Sort
+		kept []filter.Filter
+	}{
+		{
+			name: "version 2 without sort",
+			file: `{"version": 2, "drivers": {"gitlab": {"version": 1, "active_tab": "review", "filters": [
+				{"tab": "review", "states": ["open"], "reviewer": "alice"}
+			]}}}`,
+			want: map[filter.Tab]filter.Sort{filter.TabReview: ""},
+		},
+		{
+			name: "unknown and known values",
+			file: `{"version": 2, "drivers": {"gitlab": {"version": 1, "active_tab": "review", "filters": [
+				{"tab": "custom", "states": ["open", "merged"], "repos": ["acme/shop"], "author": "bob", "search": "promo", "sort": "stars-desc"},
+				{"tab": "review", "states": ["open"], "reviewer": "alice", "sort": "status-ready"},
+				{"tab": "authored", "states": ["open"], "author": "carol", "sort": "Repo-AZ"}
+			]}}}`,
+			want: map[filter.Tab]filter.Sort{filter.TabCustom: "", filter.TabReview: filter.SortStatusReady, filter.TabAuthored: ""},
+			kept: []filter.Filter{
+				{Tab: filter.TabCustom, States: []forge.State{forge.StateOpen, forge.StateMerged}, Repos: []string{"acme/shop"}, Author: "bob", Search: "promo"},
+				{Tab: filter.TabAuthored, States: []forge.State{forge.StateOpen}, Author: "carol"},
+			},
+		},
+		{
+			name: "repo and status values from before directions",
+			file: `{"version": 2, "drivers": {"gitlab": {"version": 1, "active_tab": "review", "filters": [
+				{"tab": "review", "states": ["open"], "reviewer": "alice", "sort": "status"},
+				{"tab": "custom", "states": ["open"], "author": "bob", "sort": "repo"}
+			]}}}`,
+			want: map[filter.Tab]filter.Sort{filter.TabReview: "", filter.TabCustom: ""},
+		},
+		{
+			name: "legacy single-GitLab layout",
+			file: `{"active_tab": "custom", "filters": [
+				{"tab": "custom", "states": ["open"], "author": "bob", "sort": "created-asc"},
+				{"tab": "review", "states": ["open"], "reviewer": "alice"}
+			]}`,
+			want: map[filter.Tab]filter.Sort{filter.TabCustom: filter.SortCreatedAsc, filter.TabReview: ""},
+		},
+	}
+
+	for _, test := range tests {
+		t.Run(test.name, func(t *testing.T) {
+			dir := t.TempDir()
+			writeState(t, dir, test.file)
+
+			loaded, err := loadState(newStore(dir))
+
+			if err != nil {
+				t.Fatalf("Load: %v", err)
+			}
+
+			for tab, want := range test.want {
+				if got := loaded.Filter(tab, "alice").Sort; got != want {
+					t.Errorf("%s sort = %q, want %q", tab, got, want)
+				}
+			}
+
+			for _, want := range test.kept {
+				if got := loaded.Filter(want.Tab, "alice"); !reflect.DeepEqual(got, want) {
+					t.Errorf("%s filter = %+v, want %+v", want.Tab, got, want)
+				}
+			}
+		})
+	}
+}
+
+func TestSortSurvivesSaveAndReloadPerTabAndDriver(t *testing.T) {
+	dir := t.TempDir()
+	store := newStore(dir)
+	gitlab := State{Version: currentVersion, ActiveTab: filter.TabReview, Filters: []filter.Filter{
+		{Tab: filter.TabReview, States: []forge.State{forge.StateOpen}, Reviewer: "alice", Sort: filter.SortCreatedDesc},
+		{Tab: filter.TabCustom, States: []forge.State{forge.StateOpen}, Author: "bob", Sort: filter.SortRepoZA},
+	}}
+	github := State{Version: currentVersion, ActiveTab: filter.TabReview, Filters: []filter.Filter{
+		{Tab: filter.TabReview, States: []forge.State{forge.StateOpen}, Reviewer: "alice", Sort: filter.SortStatusBlocked},
+	}}
+
+	if err := store.Driver("gitlab").Save(gitlab); err != nil {
+		t.Fatal(err)
+	}
+
+	if err := store.Driver("github").Save(github); err != nil {
+		t.Fatal(err)
+	}
+
+	saved, err := newStore(dir).Load()
+
+	if err != nil {
+		t.Fatalf("Load: %v", err)
+	}
+
+	tests := []struct {
+		driver string
+		tab    filter.Tab
+		want   filter.Sort
+	}{
+		{driver: "gitlab", tab: filter.TabReview, want: filter.SortCreatedDesc},
+		{driver: "gitlab", tab: filter.TabCustom, want: filter.SortRepoZA},
+		{driver: "gitlab", tab: filter.TabAssigned, want: ""},
+		{driver: "github", tab: filter.TabReview, want: filter.SortStatusBlocked},
+		{driver: "github", tab: filter.TabCustom, want: ""},
+	}
+
+	for _, test := range tests {
+		if got := saved.State(test.driver).Filter(test.tab, "alice").Sort; got != test.want {
+			t.Errorf("%s %s sort = %q, want %q", test.driver, test.tab, got, test.want)
+		}
+	}
+}
+
+func TestDefaultSortIsNotWritten(t *testing.T) {
+	store := newStore(t.TempDir())
+	state := State{Version: currentVersion, ActiveTab: filter.TabReview, Filters: []filter.Filter{
+		{Tab: filter.TabReview, States: []forge.State{forge.StateOpen}, Reviewer: "alice"},
+	}}
+
+	if err := store.Driver("gitlab").Save(state); err != nil {
+		t.Fatal(err)
+	}
+
+	data, err := os.ReadFile(store.Path())
+
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	if strings.Contains(string(data), `"sort"`) {
+		t.Errorf("saved file names a sort for the default:\n%s", data)
+	}
+}

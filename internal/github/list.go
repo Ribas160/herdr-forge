@@ -30,6 +30,7 @@ type pullRequestNode struct {
 	LatestReviews      latestReviewNodes  `json:"latestReviews"`
 	HeadRefName        string             `json:"headRefName"`
 	BaseRefName        string             `json:"baseRefName"`
+	CreatedAt          time.Time          `json:"createdAt"`
 	UpdatedAt          time.Time          `json:"updatedAt"`
 	Mergeable          string             `json:"mergeable"`
 	MergeStateStatus   string             `json:"mergeStateStatus"`
@@ -243,10 +244,7 @@ func buildPage(src source, responses []listResponse) (forge.Page, error) {
 		page.Items = append(page.Items, items...)
 	}
 
-	slices.SortStableFunc(page.Items, func(a, b forge.ChangeRequest) int {
-		return b.UpdatedAt.Compare(a.UpdatedAt)
-	})
-
+	page.Items = forge.SortItems(page.Items, src.search.order)
 	page.Capped = page.Total > len(page.Items)
 
 	if len(src.repos) > 0 {
@@ -373,6 +371,7 @@ func (n pullRequestNode) changeRequest() forge.ChangeRequest {
 		Reviewers:    reviewers,
 		SourceBranch: n.HeadRefName,
 		TargetBranch: n.BaseRefName,
+		CreatedAt:    n.CreatedAt,
 		UpdatedAt:    n.UpdatedAt,
 		HasConflicts: conflicts,
 		Merge: mapMergeStatus(mergeInputs{

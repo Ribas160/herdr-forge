@@ -218,6 +218,8 @@ func TestListDocumentGolden(t *testing.T) {
 	reviewWithAuthor.Author = "bob"
 	reviewSearch := viewerQuery(forge.RoleReviewer, openAny)
 	reviewSearch.Search = "fix cart"
+	assignedLeastRecent := viewerQuery(forge.RoleAssignee, openAny)
+	assignedLeastRecent.Order = forge.OrderUpdatedAsc
 
 	tests := []struct {
 		name     string
@@ -293,6 +295,23 @@ func TestListDocumentGolden(t *testing.T) {
 			query:    forge.Query{Groups: []forge.StateGroup{mergedGroup}, Repos: []string{"acme/shop"}},
 			group:    mergedGroup,
 			wantVars: map[string]any{"repos": []string{"acme/shop"}},
+		},
+		{
+			name:  "viewer_assigned_opened_updated_asc",
+			query: assignedLeastRecent,
+			group: openAny,
+		},
+		{
+			name:     "projects_merged_created_desc",
+			query:    forge.Query{Groups: []forge.StateGroup{mergedGroup}, Repos: []string{"acme/shop"}, Order: forge.OrderCreatedDesc},
+			group:    mergedGroup,
+			wantVars: map[string]any{"repos": []string{"acme/shop"}},
+		},
+		{
+			name:     "user_author_closed_created_asc",
+			query:    forge.Query{Groups: []forge.StateGroup{closedGroup}, Root: forge.RoleAuthor, Author: "bob", Order: forge.OrderCreatedAsc},
+			group:    closedGroup,
+			wantVars: map[string]any{"username": "bob"},
 		},
 	}
 
@@ -419,6 +438,44 @@ func TestFetchListMixedStates(t *testing.T) {
 	}
 }
 
+func TestFetchListMergesGroupsByOrder(t *testing.T) {
+	tests := []struct {
+		order    forge.Order
+		wantSort string
+		want     []int
+	}{
+		{order: "", wantSort: "UPDATED_DESC", want: []int{409, 401, 17, 12, 52}},
+		{order: forge.OrderUpdatedDesc, wantSort: "UPDATED_DESC", want: []int{409, 401, 17, 12, 52}},
+		{order: forge.OrderUpdatedAsc, wantSort: "UPDATED_ASC", want: []int{52, 12, 17, 401, 409}},
+		{order: forge.OrderCreatedDesc, wantSort: "CREATED_DESC", want: []int{52, 401, 409, 12, 17}},
+		{order: forge.OrderCreatedAsc, wantSort: "CREATED_ASC", want: []int{12, 409, 401, 52, 17}},
+	}
+
+	for _, tt := range tests {
+		t.Run(string(tt.order), func(t *testing.T) {
+			runner := newFixtureRunner(t, "list_mixed.json")
+			q := viewerQuery(forge.RoleAssignee, openAny, mergedGroup, closedGroup)
+			q.Order = tt.order
+
+			page, err := fetchList(context.Background(), runner, q)
+
+			if err != nil {
+				t.Fatalf("fetchList() error = %v", err)
+			}
+
+			if got := refNumbers(page.Items); !reflect.DeepEqual(got, tt.want) {
+				t.Errorf("items = %v, want %v", got, tt.want)
+			}
+
+			for _, operation := range []string{"ListOpened", "ListMerged", "ListClosed"} {
+				if query := runner.call(t, operation).query; !strings.Contains(query, "sort: "+tt.wantSort+",") {
+					t.Errorf("%s does not sort by %s:\n%s", operation, tt.wantSort, query)
+				}
+			}
+		})
+	}
+}
+
 func TestFetchListMapsFields(t *testing.T) {
 	page, err := fetchList(context.Background(), newFixtureRunner(t, "list_mixed.json"), viewerQuery(forge.RoleAssignee, openAny))
 
@@ -435,6 +492,7 @@ func TestFetchListMapsFields(t *testing.T) {
 		Reviewers:         []forge.Reviewer{{User: forge.User{Username: "carol"}, State: forge.ReviewChangesRequested}},
 		SourceBranch:      "feature/pricing",
 		TargetBranch:      "master",
+		CreatedAt:         time.Date(2026, 12, 3, 15, 0, 0, 0, time.UTC),
 		UpdatedAt:         time.Date(2026, 12, 5, 12, 0, 0, 0, time.UTC),
 		HasConflicts:      true,
 		Merge:             forge.MergeConflicts,

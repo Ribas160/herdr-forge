@@ -51,9 +51,11 @@ func githubPage() forge.Page {
 }
 
 func githubDetail(pipelineID string) forge.Detail {
+	item := githubPage().Items[0]
+	item.CreatedAt = startTime.Add(-5 * time.Hour)
+
 	return forge.Detail{
-		ChangeRequest: githubPage().Items[0],
-		CreatedAt:     startTime.Add(-5 * time.Hour),
+		ChangeRequest: item,
 		Description:   "Adds stock badges to the product list.",
 		Pipeline: &forge.Pipeline{
 			ID: pipelineID, Status: forge.PipelineRunning, SHA: "4c1f0e9a7b", CreatedAt: startTime.Add(-20 * time.Minute),
@@ -151,6 +153,30 @@ func TestSwitchKeyTogglesDriverAndKeepsEachState(t *testing.T) {
 	if saved := h.savers["gitlab"].saved; len(saved) != 1 || saved[0].ActiveTab != filter.TabReview {
 		t.Fatalf("GitLab saves %v, want only its own tab change", saved)
 	}
+}
+
+func TestSwitchKeepsEachDriversSort(t *testing.T) {
+	h := newDriversHarness(t, "gitlab")
+	h.settle(h.init())
+	h.press("f")
+	h.focusSortRow()
+	h.pressAll("right", "right")
+	h.settle(h.press("enter"))
+
+	h.settle(h.press("d"))
+
+	if got := h.model.activeFilter().Sort; got != "" || h.github.queries[0].Order != forge.OrderUpdatedDesc {
+		t.Fatalf("GitHub sort %q, query order %q; want its own default", got, h.github.queries[0].Order)
+	}
+
+	h.settle(h.press("d"))
+	last := h.gitlab.queries[len(h.gitlab.queries)-1]
+
+	if got := h.model.activeFilter().Sort; got != filter.SortCreatedDesc || last.Order != forge.OrderCreatedDesc {
+		t.Fatalf("GitLab sort %q, query order %q after switching back; want created-desc", got, last.Order)
+	}
+
+	requireView(t, h.model, "sort created ↓", "1 Assigned to me*")
 }
 
 func TestSwitchDropsInFlightRequestsAndOverlays(t *testing.T) {

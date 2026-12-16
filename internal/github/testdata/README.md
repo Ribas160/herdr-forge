@@ -27,6 +27,9 @@ paths, SHAs, label, workflow, job and status names are replaced; URLs outside gi
 timestamps are real. Search results keep their first 6 nodes (the real `issueCount` stays, so lists are
 capped) and the detail keeps the first 6 PR comments.
 
+The list recordings (`list_viewer.json`, `list_repos.json`) predate `createdAt` in `PRFields`, so their items
+parse with a zero `CreatedAt`; the detail recordings already carry it. Re-record them to cover it.
+
 Before saving, check that no original login, owner, repo, title, branch, path or name survives and grep for
 the account's real login. Raw recordings never enter the repo.
 

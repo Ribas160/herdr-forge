@@ -164,3 +164,31 @@ func TestRepoExistenceQuery(t *testing.T) {
 		t.Errorf("repoExistenceQuery() = %q, want %q", got, want)
 	}
 }
+
+func TestPRSearchQueryFollowsOrder(t *testing.T) {
+	tests := []struct {
+		order forge.Order
+		want  string
+	}{
+		{order: "", want: "is:pr archived:false is:open author:alice sort:updated-desc"},
+		{order: forge.OrderUpdatedDesc, want: "is:pr archived:false is:open author:alice sort:updated-desc"},
+		{order: forge.OrderUpdatedAsc, want: "is:pr archived:false is:open author:alice sort:updated-asc"},
+		{order: forge.OrderCreatedDesc, want: "is:pr archived:false is:open author:alice sort:created-desc"},
+		{order: forge.OrderCreatedAsc, want: "is:pr archived:false is:open author:alice sort:created-asc"},
+		{order: "title-asc", want: "is:pr archived:false is:open author:alice sort:updated-desc"},
+	}
+
+	for _, tt := range tests {
+		t.Run(string(tt.order), func(t *testing.T) {
+			search, err := newPRSearch(forge.Query{Author: "alice", Order: tt.order})
+
+			if err != nil {
+				t.Fatalf("newPRSearch() error = %v", err)
+			}
+
+			if got := search.query(stateQualifiers(openAnyGroup)); got != tt.want {
+				t.Errorf("query = %q\nwant    %q", got, tt.want)
+			}
+		})
+	}
+}

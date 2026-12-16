@@ -18,6 +18,7 @@ fragment PRFields on PullRequest {
   latestReviews(first: 20) { nodes { state author { login } } }
   headRefName
   baseRefName
+  createdAt
   updatedAt
   reviewDecision
   statusCheckRollup { state }

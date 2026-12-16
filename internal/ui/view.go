@@ -3,6 +3,7 @@ package ui
 import (
 	"errors"
 	"fmt"
+	"slices"
 	"strconv"
 	"strings"
 	"time"
@@ -10,16 +11,18 @@ import (
 	"charm.land/bubbles/v2/key"
 	tea "charm.land/bubbletea/v2"
 	"charm.land/lipgloss/v2"
+	"github.com/charmbracelet/x/ansi"
 
 	"github.com/Ribas160/herdr-forge/internal/filter"
 )
 
 const (
-	titleGap    = "   "
-	summaryGap  = "   "
-	headerLines = 4
-	footerLines = 1
-	ellipsis    = "…"
+	titleGap      = "   "
+	summaryGap    = "   "
+	summaryKeyGap = " "
+	headerLines   = 4
+	footerLines   = 1
+	ellipsis      = "…"
 )
 
 func (m *Model) View() tea.View {
@@ -54,6 +57,10 @@ func (m *Model) renderFrame() string {
 
 	if m.form != nil {
 		return m.overlay(screen, m.renderFilterForm())
+	}
+
+	if m.sortMenu != nil {
+		return m.overlay(screen, m.renderSortMenu())
 	}
 
 	return screen
@@ -194,22 +201,79 @@ func (m *Model) renderSummaryLine() string {
 		return m.renderSearchBox()
 	}
 
-	return m.spread(m.renderSummary(), m.renderSummaryKeys())
+	items := m.activeFilter().Summary()
+	keys := m.renderSummaryKeys()
+
+	if summaryWidth(items)+len(summaryGap)+lipgloss.Width(keys) <= m.width {
+		return m.spread(m.renderSummary(items), keys)
+	}
+
+	return m.renderSummary(fitSummary(items, m.width))
 }
 
-func (m *Model) renderSummary() string {
-	items := m.activeFilter().Summary()
+func (m *Model) renderSummary(items []filter.SummaryItem) string {
 	parts := make([]string, 0, len(items))
 
 	for _, item := range items {
-		parts = append(parts, m.styles.dim.Render(item.Key)+" "+m.styles.text.Render(item.Value))
+		parts = append(parts, m.styles.dim.Render(item.Key)+summaryKeyGap+m.styles.text.Render(item.Value))
 	}
 
 	return strings.Join(parts, summaryGap)
 }
 
 func (m *Model) renderSummaryKeys() string {
-	return strings.Join(hintParts(m.styles, []key.Binding{m.keys.filters, m.keys.search, m.keys.repos}), summaryGap)
+	keys := []key.Binding{m.keys.filters, m.keys.search, m.keys.repos, m.keys.sort}
+
+	return strings.Join(hintParts(m.styles, keys), summaryGap)
+}
+
+func summaryWidth(items []filter.SummaryItem) int {
+	width := len(summaryGap) * max(len(items)-1, 0)
+
+	for _, item := range items {
+		width += lipgloss.Width(item.Key) + len(summaryKeyGap) + lipgloss.Width(item.Value)
+	}
+
+	return width
+}
+
+func fitSummary(items []filter.SummaryItem, width int) []filter.SummaryItem {
+	widths := make([]int, len(items))
+
+	for i, item := range items {
+		widths[i] = lipgloss.Width(item.Value)
+	}
+
+	for excess := summaryWidth(items) - width; excess > 0; excess-- {
+		longest := longestCuttable(widths)
+
+		if longest < 0 {
+			break
+		}
+
+		widths[longest]--
+	}
+
+	fitted := slices.Clone(items)
+
+	for i, item := range items {
+		fitted[i].Value = ansi.Truncate(item.Value, widths[i], ellipsis)
+	}
+
+	return fitted
+}
+
+// The last item is the sort, which the design never cuts.
+func longestCuttable(widths []int) int {
+	longest := -1
+
+	for i, width := range widths[:max(len(widths)-1, 0)] {
+		if width > 1 && (longest < 0 || width > widths[longest]) {
+			longest = i
+		}
+	}
+
+	return longest
 }
 
 func (m *Model) headerTitle() string {
@@ -229,7 +293,7 @@ func (m *Model) headerStatus() string {
 		return m.styles.errText.Render(failedGlyph + " " + m.errorHeadline())
 	case m.list.blocked != nil:
 		return ""
-	case !m.list.loaded:
+	case !m.list.loaded || m.list.reordering:
 		return m.styles.accent.Render(m.spinner.View() + " loading…")
 	case m.list.refreshErr != nil:
 		return m.styles.errText.Render(failedGlyph + " refresh failed · data from " + shortAge(m.now().Sub(m.list.updatedAt)) + " ago")
@@ -313,11 +377,15 @@ func (m *Model) hints() []key.Binding {
 	}
 
 	if m.form != nil {
-		return m.keys.formHints(m.form.focused().kind == rowPerson)
+		return m.keys.formHints(m.form.focused().kind)
 	}
 
 	if m.search != nil {
 		return m.keys.searchHints()
+	}
+
+	if m.sortMenu != nil {
+		return m.keys.sortHints()
 	}
 
 	if m.loadErr != nil {

@@ -87,6 +87,26 @@ func TestProviderListURL(t *testing.T) {
 			query: forge.Query{Groups: []forge.StateGroup{openAny}, Search: "cart"},
 		},
 		{
+			name:  "least recently updated",
+			query: forge.Query{Groups: []forge.StateGroup{openAny}, Author: "alice", Order: forge.OrderUpdatedAsc},
+			want:  "https://gitlab.example.com/dashboard/merge_requests?author_username=alice&sort=updated_asc&state=opened",
+		},
+		{
+			name:  "newest",
+			query: forge.Query{Groups: []forge.StateGroup{openAny, merged, closed}, Repos: []string{"acme/shop"}, Order: forge.OrderCreatedDesc},
+			want:  "https://gitlab.example.com/acme/shop/-/merge_requests?sort=created_date&state=all",
+		},
+		{
+			name:  "oldest",
+			query: forge.Query{Groups: []forge.StateGroup{merged}, Reviewer: "bob", Order: forge.OrderCreatedAsc},
+			want:  "https://gitlab.example.com/dashboard/merge_requests?reviewer_username=bob&sort=created_asc&state=merged",
+		},
+		{
+			name:  "unknown order is recently updated",
+			query: forge.Query{Groups: []forge.StateGroup{openAny}, Author: "alice", Order: "title-asc"},
+			want:  "https://gitlab.example.com/dashboard/merge_requests?author_username=alice&sort=updated_desc&state=opened",
+		},
+		{
 			name:  "usernames are escaped",
 			query: forge.Query{Groups: []forge.StateGroup{openAny}, Assignee: "a&b"},
 			want:  "https://gitlab.example.com/dashboard/merge_requests?assignee_username=a%26b&sort=updated_desc&state=opened",

@@ -36,7 +36,7 @@ func githubDetails(now time.Time) []forge.Detail {
 	}
 }
 
-func githubPR(now time.Time, repo string, number int, title string, updated time.Duration) forge.Detail {
+func githubPR(now time.Time, repo string, number int, title string, updated, opened time.Duration) forge.Detail {
 	return forge.Detail{
 		ChangeRequest: forge.ChangeRequest{
 			Ref:          forge.Ref{Repo: repo, Number: number},
@@ -44,10 +44,10 @@ func githubPR(now time.Time, repo string, number int, title string, updated time
 			URL:          githubPRURL(repo, number),
 			State:        forge.StateOpen,
 			TargetBranch: "main",
+			CreatedAt:    now.Add(-opened),
 			UpdatedAt:    now.Add(-updated),
 		},
-		CreatedAt: now.Add(-updated - 20*time.Hour),
-		Commits:   2,
+		Commits: 2,
 	}
 }
 
@@ -68,7 +68,7 @@ func githubChecks(now time.Time, repo string, run int, sha, by string, started t
 }
 
 func wishlistPR(now time.Time) forge.Detail {
-	d := githubPR(now, "acme/shop", 214, "feat: share wishlists by link (SHOP-1240)", 50*time.Minute)
+	d := githubPR(now, "acme/shop", 214, "feat: share wishlists by link (SHOP-1240)", 50*time.Minute, 4*time.Hour)
 	d.Author, d.Assignees = user("alice"), users("alice")
 	d.Reviewers = []forge.Reviewer{reviewer("bob", forge.ReviewApproved), reviewer("carol", forge.ReviewReviewed)}
 	d.SourceBranch = "feature/SHOP-1240-share-wishlist"
@@ -95,7 +95,7 @@ func wishlistPR(now time.Time) forge.Detail {
 }
 
 func basketLoginPR(now time.Time) forge.Detail {
-	d := githubPR(now, "acme/shop", 209, "fix: keep the basket after login (SHOP-1236)", 2*time.Hour)
+	d := githubPR(now, "acme/shop", 209, "fix: keep the basket after login (SHOP-1236)", 2*time.Hour, 46*time.Hour)
 	d.Author, d.Assignees = user("alice"), users("alice")
 	d.Reviewers = []forge.Reviewer{reviewer("carol", forge.ReviewChangesRequested)}
 	d.SourceBranch = "fix/SHOP-1236-basket-login"
@@ -118,7 +118,7 @@ func basketLoginPR(now time.Time) forge.Detail {
 }
 
 func categoryCachePR(now time.Time) forge.Detail {
-	d := githubPR(now, "acme/shop", 205, "perf: cache the category tree", 3*time.Hour)
+	d := githubPR(now, "acme/shop", 205, "perf: cache the category tree", 3*time.Hour, 8*time.Hour)
 	d.Author, d.Assignees = user("alice"), users("alice")
 	d.Reviewers = []forge.Reviewer{reviewer("bob", forge.ReviewApproved)}
 	d.SourceBranch = "perf/category-cache"
@@ -133,7 +133,7 @@ func categoryCachePR(now time.Time) forge.Detail {
 }
 
 func creditNotesPR(now time.Time) forge.Detail {
-	d := githubPR(now, "acme/billing", 60, "fix: credit notes keep the original tax rate (BILL-358)", 5*time.Hour)
+	d := githubPR(now, "acme/billing", 60, "fix: credit notes keep the original tax rate (BILL-358)", 5*time.Hour, 7*time.Hour)
 	d.Author, d.Assignees = user("carol"), users("alice", "carol")
 	d.Reviewers = []forge.Reviewer{reviewer("alice", forge.ReviewPending)}
 	d.SourceBranch = "fix/BILL-358-credit-note-tax"
@@ -148,7 +148,7 @@ func creditNotesPR(now time.Time) forge.Detail {
 }
 
 func pdfInvoicesPR(now time.Time) forge.Detail {
-	d := githubPR(now, "acme/billing", 57, "feat: PDF invoices in the customer's language (BILL-361)", 4*time.Hour)
+	d := githubPR(now, "acme/billing", 57, "feat: PDF invoices in the customer's language (BILL-361)", 4*time.Hour, 100*time.Hour)
 	d.State, d.Merge = forge.StateDraft, forge.MergeDraft
 	d.Author, d.Assignees = user("alice"), users("alice")
 	d.SourceBranch = "feature/BILL-361-pdf-locale"
@@ -162,7 +162,7 @@ func pdfInvoicesPR(now time.Time) forge.Detail {
 }
 
 func dunningPR(now time.Time) forge.Detail {
-	d := githubPR(now, "acme/billing", 55, "refactor: move dunning levels to config", 6*time.Hour)
+	d := githubPR(now, "acme/billing", 55, "refactor: move dunning levels to config", 6*time.Hour, 170*time.Hour)
 	d.Author, d.Assignees = user("bob"), users("bob")
 	d.Reviewers = []forge.Reviewer{reviewer("alice", forge.ReviewPending)}
 	d.SourceBranch = "refactor/dunning-config"
@@ -177,7 +177,7 @@ func dunningPR(now time.Time) forge.Detail {
 }
 
 func terraformPR(now time.Time) forge.Detail {
-	d := githubPR(now, "acme/infra", 31, "chore: pin terraform to 1.10", 9*time.Hour)
+	d := githubPR(now, "acme/infra", 31, "chore: pin terraform to 1.10", 9*time.Hour, 10*time.Hour)
 	d.Author, d.Assignees = user("dave"), users("alice")
 	d.Reviewers = []forge.Reviewer{reviewer("alice", forge.ReviewApproved)}
 	d.SourceBranch = "chore/terraform-1.10"
@@ -192,7 +192,7 @@ func terraformPR(now time.Time) forge.Detail {
 }
 
 func emptyBasketPR(now time.Time) forge.Detail {
-	d := githubPR(now, "acme/shop-ios", 12, "fix: crash when the basket is empty (SHOP-1251)", 11*time.Hour)
+	d := githubPR(now, "acme/shop-ios", 12, "fix: crash when the basket is empty (SHOP-1251)", 11*time.Hour, 30*time.Hour)
 	d.Author, d.Assignees = user("carol"), users("carol")
 	d.Reviewers = []forge.Reviewer{reviewer("alice", forge.ReviewPending), reviewer("bob", forge.ReviewApproved)}
 	d.SourceBranch = "fix/SHOP-1251-empty-basket"
@@ -208,7 +208,7 @@ func emptyBasketPR(now time.Time) forge.Detail {
 }
 
 func searchSynonymsPR(now time.Time) forge.Detail {
-	d := githubPR(now, "acme/shop", 201, "feat: search synonyms (SHOP-1190)", 28*time.Hour)
+	d := githubPR(now, "acme/shop", 201, "feat: search synonyms (SHOP-1190)", 28*time.Hour, 75*time.Hour)
 	d.State, d.Merge = forge.StateMerged, forge.MergeMerged
 	d.Author, d.Assignees = user("alice"), users("alice")
 	d.Reviewers = []forge.Reviewer{reviewer("bob", forge.ReviewApproved)}
@@ -224,7 +224,7 @@ func searchSynonymsPR(now time.Time) forge.Detail {
 }
 
 func oldCheckoutPR(now time.Time) forge.Detail {
-	d := githubPR(now, "acme/shop", 198, "feat: one-page checkout", 70*time.Hour)
+	d := githubPR(now, "acme/shop", 198, "feat: one-page checkout", 70*time.Hour, 240*time.Hour)
 	d.State, d.Merge = forge.StateClosed, forge.MergeClosed
 	d.Author, d.Assignees = user("bob"), users("alice")
 	d.SourceBranch = "feature/one-page-checkout"

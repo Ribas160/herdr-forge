@@ -3,7 +3,9 @@ package ui
 import (
 	"fmt"
 	"strings"
+	"time"
 
+	"charm.land/lipgloss/v2"
 	"github.com/charmbracelet/x/ansi"
 
 	"github.com/Ribas160/herdr-forge/internal/forge"
@@ -21,6 +23,7 @@ const (
 type previewField struct {
 	name  string
 	value string
+	label lipgloss.Style
 }
 
 func (m *Model) renderPreview(height int) string {
@@ -35,7 +38,7 @@ func (m *Model) renderPreview(height int) string {
 	lines = append(lines, "")
 
 	for _, field := range m.previewFields(item) {
-		lines = append(lines, m.styles.dim.Render(padRight(field.name, fieldLabelWidth))+field.value)
+		lines = append(lines, m.renderPreviewField(field))
 	}
 
 	lines = append(lines, m.previewExcerpt(item, width)...)
@@ -60,14 +63,36 @@ func (m *Model) previewHeading(item forge.ChangeRequest, width int) []string {
 }
 
 func (m *Model) previewFields(item forge.ChangeRequest) []previewField {
+	showsCreated := m.activeFilter().Sort.ShowsCreated()
+
 	return []previewField{
-		{name: m.terms.PipelineNoun, value: m.previewPipeline(item)},
-		{name: "Merge", value: m.mergeText(item)},
-		{name: "Approvals", value: m.styles.text.Render(approvalsText(item, m.terms))},
-		{name: "Threads", value: m.styles.text.Render(threadsText(item))},
-		{name: "Changes", value: m.changesText(item)},
-		{name: "Updated", value: m.styles.text.Render(relativeAge(m.now().Sub(item.UpdatedAt)))},
+		m.previewTextField(m.terms.PipelineNoun, m.previewPipeline(item)),
+		m.previewTextField("Merge", m.mergeText(item)),
+		m.previewTextField("Approvals", m.styles.text.Render(approvalsText(item, m.terms))),
+		m.previewTextField("Threads", m.styles.text.Render(threadsText(item))),
+		m.previewTextField("Changes", m.changesText(item)),
+		m.dateField("Created", item.CreatedAt, showsCreated),
+		m.dateField("Updated", item.UpdatedAt, !showsCreated),
 	}
+}
+
+func (m *Model) previewTextField(name, value string) previewField {
+	return previewField{name: name, value: value, label: m.styles.dim}
+}
+
+func (m *Model) dateField(name string, at time.Time, shown bool) previewField {
+	text := m.ageText(at, relativeAge)
+	style := m.styles.subtext
+
+	if shown {
+		style = m.styles.text.Bold(true)
+	}
+
+	return previewField{name: name, value: style.Render(text), label: style}
+}
+
+func (m *Model) renderPreviewField(field previewField) string {
+	return field.label.Render(padRight(field.name, fieldLabelWidth)) + field.value
 }
 
 func (m *Model) previewPipeline(item forge.ChangeRequest) string {

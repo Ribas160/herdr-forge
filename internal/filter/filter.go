@@ -38,6 +38,7 @@ type Filter struct {
 	Reviewer string        `json:"reviewer"`
 	Author   string        `json:"author"`
 	Search   string        `json:"search,omitempty"`
+	Sort     Sort          `json:"sort,omitempty"`
 }
 
 type SummaryItem struct {
@@ -99,6 +100,10 @@ func (f Filter) DiffersFromPreset(me string) bool {
 	preset := Default(f.Tab, me)
 
 	if !slices.Equal(f.SelectedStateNames(), preset.SelectedStateNames()) || len(f.Repos) > 0 || f.SearchText() != "" {
+		return true
+	}
+
+	if f.Sort.Normalized() != preset.Sort.Normalized() {
 		return true
 	}
 
@@ -182,6 +187,7 @@ func (f Filter) Query(me string) (forge.Query, error) {
 		Reviewer:     f.Person(forge.RoleReviewer),
 		Author:       f.Person(forge.RoleAuthor),
 		Search:       f.SearchText(),
+		Order:        f.Sort.Order(),
 	}, nil
 }
 
@@ -281,7 +287,7 @@ func (f Filter) Summary() []SummaryItem {
 		summary = append(summary, SummaryItem{Key: "search", Value: QuotedSearch(search)})
 	}
 
-	return summary
+	return append(summary, SummaryItem{Key: "sort", Value: f.Sort.Label()})
 }
 
 func QuotedSearch(text string) string {

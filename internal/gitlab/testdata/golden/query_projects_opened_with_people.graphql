@@ -21,6 +21,7 @@ fragment MRFields on MergeRequest {
   reviewers { nodes { username mergeRequestInteraction { reviewState approved } } }
   sourceBranch
   targetBranch
+  createdAt
   updatedAt
   conflicts
   detailedMergeStatus

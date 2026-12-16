@@ -35,6 +35,7 @@ var prFieldsFragment = fmt.Sprintf(`fragment PRFields on PullRequest {
   latestReviews(first: %[1]d) { nodes { state author { login } } }
   headRefName
   baseRefName
+  createdAt
   updatedAt
   reviewDecision
   statusCheckRollup { state }
@@ -64,7 +65,6 @@ var detailQuery = fmt.Sprintf(`query Detail($owner: String!, $name: String!, $nu
     pullRequest(number: $number) {
       ...PRFields
       ...MergeFields
-      createdAt
       body
       assignees(first: %[1]d) { nodes { login } }
       labels(first: %[1]d) { nodes { name } }

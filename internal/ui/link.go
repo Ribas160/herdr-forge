@@ -110,6 +110,7 @@ func (m *Model) closeOverlays() {
 	m.closeRepoPicker()
 	m.closeUserPicker()
 	m.form = nil
+	m.sortMenu = nil
 }
 
 func (m *Model) renderBreadcrumb() string {

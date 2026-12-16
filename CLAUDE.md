@@ -94,6 +94,44 @@ Review the diff of any rewritten golden file before committing it.
 - `Provider.ListURL` returns `""` when the provider has no single page for the query; the UI then explains that in
   the status line instead of opening something wider.
 
+## List sort
+
+- Eight user sorts, `filter.Sort` in `internal/filter/sort.go`, saved per tab as `Filter.Sort` (`omitempty`): one
+  value per field and direction, `updated-desc` (default), `updated-asc`, `created-desc`, `created-asc`, `repo-az`,
+  `repo-za`, `status-blocked`, `status-ready`. `""` and unknown values (also the pre-direction `repo`/`status`) mean
+  `updated-desc` in every method (`Normalized`); `State.sanitized()` drops unknown saved values (no state version
+  bump). Every property comes from one ordered table, `sortSpecs` (field, direction text, summary label, order,
+  compare; entry 0 the fallback, each field's first entry its first direction). `Label` is the summary text
+  (`sort updated ↓`, always the last summary item, never cut), `MenuLabel` the form-row text `<Field> · <direction>`.
+  A non-default sort counts in `DiffersFromPreset` (tab `*`).
+- Field and direction, all derived from `sortSpecs`: `SortField` (`updated`, `created`, `repo`, `status`),
+  `AllSortFields()` (menu order), `SortField.Label()` (capitalised), `SortField.First()`; `Sort.Field()`,
+  `Sort.DirectionLabel()` (`newest first`, `A–Z`, `blocked first`, …) and `Sort.Flipped()` (the field's other sort).
+  The `s` menu (`sortMenu` in `internal/ui/sortmenu.go`) holds one sort per field row (current field → current sort,
+  others → `First()`); `keys.sortFlip` (`←→`/`h l`) flips the cursor row, `enter` applies it. The form's Sort row
+  cycles `AllSorts()` with wrap-around.
+- Forge order: `Sort.Order()` maps to a `forge.Order` (four date orders; Repo/Status → `OrderUpdatedDesc`), sent
+  as `forge.Query.Order`. Providers put it in the request and the list URL and merge their state groups with
+  `forge.SortItems(items, order)` (stable sorted copy, zero dates last); the demo provider returns the same.
+- `forge.ChangeRequest.CreatedAt` (moved from `Detail`; the detail header's "opened N ago" reads it) comes from
+  `createdAt` in `MRFields`/`PRFields`; the detail queries no longer ask it.
+- `filter.Arrange(items, sort)` always arranges: date sorts re-sort with `forge.SortItems` (a no-op on a
+  forge-sorted page), Repo compares the full path case-insensitive, Status ranks by `statusRank` (conflicts: `Merge`
+  conflicts or `HasConflicts` on an open or draft MR, as `MergeBlockers` words it; then an open MR with a failed
+  pipeline, then the merge-status order in `mergeRankOrder`); Z–A wraps the compare in `reversed`, ready first
+  compares `readyFirstRank` (ranks up to ready reversed; draft, merged, closed and unknown stay last in both
+  directions). Local sorts pre-sort updated-desc and sort stably, so ties stay most recently updated first in both
+  directions. The UI arranges every list response with the sort current when it arrives.
+- Refetch or re-arrange: `Model.applySort` (the `s` menu, and a filter-form apply where only the sort changed,
+  `onlySortChanged`, on a shown list, `canRearrangeList`; on the loading, error or blocked screen the form always
+  goes through `reloadList`) saves the filter and re-arranges the loaded page at once, keeping the selection by ref.
+  Only when `Order()` changes does it call `startList()` without resetting `m.list` (`listState.reordering` shows `loading…` in
+  the header while the rows stay). Any other filter change goes through `reloadList` as before, so Status → updated-desc
+  needs no request.
+- `ShowsCreated()` (Created, both directions) switches the age column to the created date (`–` when unknown) and
+  bolds the preview's Created row; `Local()` (Repo, Status, both directions) adds `sorted within the <n> loaded` to
+  the capped footer.
+
 ## Changes (diff)
 
 - `Provider.Changes(ctx, ref)` is separate from `Detail` and lazy: the UI calls it only when section `4` opens
@@ -147,18 +185,20 @@ Review the diff of any rewritten golden file before committing it.
   PNGs drawn in `pictures.go` by file name (`pictureName` also reads GitLab's repository files endpoint), `GraphQL`
   and `Get` always fail (`ErrNoRequests`). `Changes` answers the showcase MR `!479` and PR `#214` from `changes.go`
   (the design's files and hunks, a thread on `PromoCodeService.php:88`, a binary banner image); other items answer
-  with the not-in-the-demo error. `Me`, `List` (filtered by the
-  query's groups, repos, people and search words, newest first, with `TabCounts`), `Detail` and the searches answer
-  from the fixtures in `gitlab.go`/`github.go`, built relative to the start time.
+  with the not-in-the-demo error. `Me`, `List` (filtered by the query's groups, repos, people and search words, in
+  the query's order via `forge.SortItems`, with `TabCounts`), `Detail` and the searches answer from the fixtures in
+  `gitlab.go`/`github.go`, built relative to the start time. Each fixture's created time is its own opened age, so
+  the Created sorts differ from the Updated ones.
 - Tests: `demo_test.go` rejects real-looking data (hosts other than `gitlab.example.com`/`github.com`, people other
   than alice/bob/bobby/carol/dave, repos outside `acme/`, ticket keys other than `SHOP-`/`BILL-`, e-mail addresses,
   local paths) and checks the mix of states the recording relies on; `cmd/herdr-forge/demo_test.go` runs `--demo`
   and the real UI (teatest) with `gh`, `glab`, `herdr`, `git` and the openers stubbed on `PATH` to fail the test.
 - Recording: `docs/demo.tape` (VHS 2.0, Menlo 14, 1400×780 ≈ 145×46 cells, Catppuccin Mocha) builds
-  `/tmp/herdr-forge-demo`, records `docs/demo.gif` (~47 s, ~1.5 MB; keep it under 2 MB) and screenshots
-  `docs/images/filters.png`, `detail.png`, `changes.png` (the open thread, after `Down@60ms 13`), `github.png` (shrink
-  them with the ffmpeg line in the tape's header). Look at the result (extract
-  frames with ffmpeg) before committing: glyphs, nothing cut off, half-block image, made-up data only. A fixture or
+  `/tmp/herdr-forge-demo`, records `docs/demo.gif` (~54 s, ~1.8 MB; keep it under 2 MB) and screenshots
+  `docs/images/filters.png`, `sort.png` (the menu on Status, the 4th row; the tape then goes back to Updated so the
+  selection stays on `!479`), `detail.png`, `changes.png` (the open thread, after `Down@60ms 13`), `github.png`
+  (shrink them with the ffmpeg line in the tape's header). Look at the result (extract frames with ffmpeg) before
+  committing: glyphs, nothing cut off, half-block image, made-up data only. A fixture or
   key change that moves things on screen may need the tape's `Down`/`Sleep` steps adjusted.
 
 ## Images
@@ -218,8 +258,11 @@ Review the diff of any rewritten golden file before committing it.
 - People are picked, not typed: `Provider.SearchUsers` feeds the user picker (GitLab: `users(search:, active: true,
   humans: true, first: 20)`, cost 15; blank text sends nothing).
 - Usernames, repos and the search text go in GraphQL variables; only controlled values (state, draft, sort, first)
-  are literals. Declare only the variables a document uses. Search sends `search` only: GitLab's default `in`
-  already covers title and description.
+  are literals. The list's `sort:` is `UPDATED_DESC|UPDATED_ASC|CREATED_DESC|CREATED_ASC` from `sortByOrder` in
+  `mapping.go` (`""` and unknown → `UPDATED_DESC`; the count-only `TabCounts` request has none); `ListURL`'s `sort=`
+  is `webSort` (`updated_desc|updated_asc|created_date|created_asc`, the web list's own keys; not verified live).
+  Declare only the variables a document uses. Search sends `search` only: GitLab's default `in` already covers title
+  and description.
 - Enum tables live in `mapping.go`; `schema_test.go` fails when a value in `testdata/schema/` has no explicit
   mapping. Unknown values map to a safe default, never panic.
 
@@ -236,8 +279,10 @@ Review the diff of any rewritten golden file before committing it.
   `ErrTimeout` (GitHub's own 10 s limit on heavy searches; the next refresh usually succeeds).
 - Lists use `search(type: ISSUE)`, one document per state group plus one `TabCounts` document of
   `search(first: 0) { issueCount }` aliases, run concurrently. Query string: `is:pr archived:false <state>
-  repo:… assignee:… review-requested:… author:… <"quoted" words> in:title,body sort:updated-desc`; states are
+  repo:… assignee:… review-requested:… author:… <"quoted" words> in:title,body sort:<order>`; states are
   `is:open` (+ `draft:false`/`draft:true`), `is:merged`, `is:closed is:unmerged`. Several `repo:` qualifiers OR.
+  `<order>` is `updated-desc|updated-asc|created-desc|created-asc` from `sortByOrder` in `mapping.go` (`""` and
+  unknown → `updated-desc`); the `TabCounts` searches and `ListURL` carry it too.
   "Reviewer" means `review-requested:`: a PR leaves the Review tab once the reviewer has reviewed.
 - Search strings are built from user input, so logins and repos are validated (`loginPattern`,
   `repoNamePattern`; invalid → `errInvalidLogin`/`errInvalidRepo`, no request) and every search word is quoted
@@ -282,7 +327,8 @@ Review the diff of any rewritten golden file before committing it.
 ## UI
 
 - Root model `*ui.Model` with pointer receivers. Key routing order in `handleKey`: `ctrl+c`, help, repo picker,
-  user picker, filter form, search box (`/`), `q`, detail, list. Overlays and the search box swallow every other key.
+  user picker, filter form, search box (`/`), sort menu (`s`), `q`, detail, list. Overlays and the search box swallow
+  every other key.
 - Drivers (`drivers.go`): `ui.Config.Drivers` + `Active`; the model keeps the active driver's provider, terms, host,
   state and saver in its usual fields. `d` (list incl. its error states, and the setup screen) calls
   `activateDriver`: write `m.state` back into the driver, `cancelAll`, clear view/overlays/detail cache, load the

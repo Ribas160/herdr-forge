@@ -330,6 +330,7 @@ func (st State) sanitized() State {
 		saved.States = knownStatesOnly(saved.States)
 		saved.Repos = saved.Repos[:min(len(saved.Repos), filter.MaxRepos)]
 		saved.Search = filter.NormalizeSearch(saved.Search)
+		saved.Sort = knownSortOnly(saved.Sort)
 
 		if !isKnownTab(saved.Tab) || len(saved.States) == 0 || clean.filterIndex(saved.Tab) >= 0 {
 			continue
@@ -343,6 +344,14 @@ func (st State) sanitized() State {
 
 func isKnownTab(tab filter.Tab) bool {
 	return slices.Contains(filter.AllTabs(), tab)
+}
+
+func knownSortOnly(sort filter.Sort) filter.Sort {
+	if sort.Normalized() == sort {
+		return sort
+	}
+
+	return ""
 }
 
 func knownStatesOnly(states []forge.State) []forge.State {

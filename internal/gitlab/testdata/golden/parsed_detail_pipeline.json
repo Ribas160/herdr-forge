@@ -13,6 +13,7 @@
   "Reviewers": null,
   "SourceBranch": "feature/change-14",
   "TargetBranch": "staging",
+  "CreatedAt": "2026-08-18T11:58:23Z",
   "UpdatedAt": "2026-12-01T09:33:17Z",
   "HasConflicts": false,
   "Merge": "merged",
@@ -31,7 +32,6 @@
       "Name": ""
     }
   ],
-  "CreatedAt": "2026-08-18T11:58:23Z",
   "Description": "## Summary\n\nScrubbed description 1.\n\n- first change\n- second change\n",
   "Labels": null,
   "Diverged": true,

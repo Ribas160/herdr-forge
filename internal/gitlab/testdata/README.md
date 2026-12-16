@@ -25,6 +25,9 @@ enum values, counts and timestamps are real. Lists keep the first 6 nodes per co
 `count` stays, so the page is capped) and the detail keeps 9 of its discussions (system, positioned
 and plain ones).
 
+The list recordings (`list_viewer.json`, `list_user.json`, `list_projects.json`) predate `createdAt` in `MRFields`,
+so their items parse with a zero `CreatedAt`; the detail recordings already carry it. Re-record them to cover it.
+
 `recorded/changes_binary.json` (a renamed binary and a modified file) and `changes_files.json` (six files, one a
 generated lock file) are the GraphQL `Changes` answer and the first REST diffs page of two MRs from the same
 instance, scrubbed further: every path becomes `<made-up dir>/File<N>.<ext>` (extensions outside a short list

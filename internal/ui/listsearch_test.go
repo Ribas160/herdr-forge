@@ -106,7 +106,7 @@ func TestSearchEnterAppliesAtOnceAndCloses(t *testing.T) {
 		t.Fatalf("a pause after enter searched again")
 	}
 
-	requireView(t, h.model, "assignee @alice   reviewer any   author any   search “cart”", "f filters   / search   R repos")
+	requireView(t, h.model, "assignee @alice   reviewer any   author any   search “cart”   sort updated ↓")
 }
 
 func TestSearchEnterWithoutChangeKeepsList(t *testing.T) {
@@ -225,6 +225,7 @@ func TestSearchIsKeptPerTabAndCounted(t *testing.T) {
 		RootIsViewer: true,
 		Assignee:     "alice",
 		Search:       "cart",
+		Order:        forge.OrderUpdatedDesc,
 	}
 
 	if !reflect.DeepEqual(assignedCount, want) {

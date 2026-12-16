@@ -26,7 +26,6 @@ type detailResponse struct {
 }
 
 type detailExtras struct {
-	CreatedAt   time.Time    `json:"createdAt"`
 	Body        string       `json:"body"`
 	Assignees   actorNodes   `json:"assignees"`
 	Labels      labelNodes   `json:"labels"`
@@ -148,7 +147,6 @@ func detailFromNode(raw json.RawMessage) (forge.Detail, error) {
 	return forge.Detail{
 		ChangeRequest:    node.changeRequest(),
 		Assignees:        extras.Assignees.users(),
-		CreatedAt:        extras.CreatedAt,
 		Description:      extras.Body,
 		Labels:           extras.Labels.names(),
 		Diverged:         behind,

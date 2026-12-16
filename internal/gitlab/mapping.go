@@ -49,6 +49,21 @@ var pipelineStatusByGitLab = map[string]forge.PipelineStatus{
 	"MANUAL":               forge.PipelineManual,
 }
 
+var sortByOrder = map[forge.Order]string{
+	forge.OrderUpdatedDesc: "UPDATED_DESC",
+	forge.OrderUpdatedAsc:  "UPDATED_ASC",
+	forge.OrderCreatedDesc: "CREATED_DESC",
+	forge.OrderCreatedAsc:  "CREATED_ASC",
+}
+
+// The web list's sort keys are not the GraphQL enum lowercased: GitLab's Vue list calls newest first created_date.
+var webSortByOrder = map[forge.Order]string{
+	forge.OrderUpdatedDesc: "updated_desc",
+	forge.OrderUpdatedAsc:  "updated_asc",
+	forge.OrderCreatedDesc: "created_date",
+	forge.OrderCreatedAsc:  "created_asc",
+}
+
 var stateByGitLab = map[string]forge.State{
 	"opened": forge.StateOpen,
 	"locked": forge.StateOpen,
@@ -91,6 +106,22 @@ func mapPipelineStatus(status string) forge.PipelineStatus {
 	}
 
 	return forge.PipelineNone
+}
+
+func gitlabSort(order forge.Order) string {
+	return sortFor(sortByOrder, order)
+}
+
+func webSort(order forge.Order) string {
+	return sortFor(webSortByOrder, order)
+}
+
+func sortFor(table map[forge.Order]string, order forge.Order) string {
+	if sort, ok := table[order]; ok {
+		return sort
+	}
+
+	return table[forge.OrderUpdatedDesc]
 }
 
 func mapState(state string, draft bool) forge.State {

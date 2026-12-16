@@ -88,6 +88,7 @@ type Model struct {
 	search     *listSearch
 	picker     *repoPicker
 	userPicker *userPicker
+	sortMenu   *sortMenu
 	openURL    func(string) error
 	startLink  LinkRequest
 	links      <-chan LinkRequest
@@ -276,6 +277,10 @@ func (m *Model) handleKey(msg tea.KeyPressMsg) tea.Cmd {
 		return m.handleSearchKey(msg)
 	}
 
+	if m.sortMenu != nil {
+		return m.handleSortMenuKey(msg)
+	}
+
 	if key.Matches(msg, m.keys.quit) {
 		return m.quit()
 	}
@@ -309,6 +314,8 @@ func (m *Model) handleListKey(msg tea.KeyPressMsg) tea.Cmd {
 		m.openFilterForm()
 	case key.Matches(msg, m.keys.search):
 		m.openListSearch()
+	case key.Matches(msg, m.keys.sort):
+		m.openSortMenu()
 	case key.Matches(msg, m.keys.repos):
 		return m.openRepoPicker(false)
 	case key.Matches(msg, m.keys.browser):
@@ -370,6 +377,24 @@ func (m *Model) switchTab(tab filter.Tab) tea.Cmd {
 	m.saveState()
 
 	return m.reloadList()
+}
+
+func (m *Model) applySort(sort filter.Sort) tea.Cmd {
+	active := m.activeFilter()
+	orderChanged := active.Sort.Order() != sort.Order()
+	active.Sort = sort
+	m.state.SetFilter(active)
+	m.saveState()
+	m.list.arrange(sort)
+	m.scrollList()
+
+	if !orderChanged {
+		return nil
+	}
+
+	m.list.reordering = m.list.loaded
+
+	return m.startList()
 }
 
 func (m *Model) reloadList() tea.Cmd {
@@ -481,10 +506,13 @@ func (m *Model) handleList(res response[forge.Page]) tea.Cmd {
 		return nil
 	}
 
-	m.list.apply(res.value)
-	m.dropStaleDetails(res.value.Items)
+	page := res.value
+	page.Items = filter.Arrange(page.Items, m.activeFilter().Sort)
+	m.list.apply(page)
+	m.dropStaleDetails(page.Items)
 	m.list.updatedAt = m.now()
 	m.list.refreshErr = nil
+	m.list.reordering = false
 	m.loadErr = nil
 	m.scrollList()
 	m.rememberTabCounts(res.value)
@@ -513,6 +541,7 @@ func (m *Model) recordListError(err error) {
 		delete(m.tabCounts, string(m.state.ActiveTab))
 	case m.list.loaded:
 		m.list.refreshErr = err
+		m.list.reordering = false
 		m.scrollList()
 	default:
 		m.loadErr = err

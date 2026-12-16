@@ -224,15 +224,45 @@ The lists are presets: each keeps its own filters (`f`), and every field is edit
 - **Assignee, reviewer, author:** empty means anyone. `space` on the row opens a user picker with `any`, you, and
   a search by name or username.
 - **Search:** `/` searches titles and descriptions; the list reloads 300 ms after you stop typing.
+- **Sort:** Updated · newest first by default; `s` or the Sort row picks another (see [Sorting](#sorting)).
 
 ![The filter form of the Assigned to me list with Merged added and @bob as reviewer](docs/images/filters.png)
 
 A filter needs at least one repo or one person. A list whose filters differ from its preset shows `*` after its name;
 `ctrl+r` in the filter form (then `enter`) resets it.
 
-The list refreshes every 60 seconds and keeps your selection; `r` refreshes at once. Each state shows its newest 50
-MRs (GitLab) or 30 PRs (GitHub); past that the footer says so and `o` opens the full list on the forge when the
-forge has one page for that filter.
+The list refreshes every 60 seconds and keeps your selection; `r` refreshes at once. Each state shows its first 50
+MRs (GitLab) or 30 PRs (GitHub) in the list's sort; past that the footer says so and `o` opens the full list on the
+forge, in the same sort (Updated · newest first for Repo and Status), when the forge has one page for that filter.
+
+### Sorting
+
+`s` opens the sort menu of the current list: one row per field, each with two directions. `↑` `↓` pick the field,
+`←` `→` flip its direction and `enter` applies it. The Sort row of the filter form (`←` `→`) steps through all eight
+sorts. The summary line shows the sort last (`sort updated ↓`).
+
+| Field | Directions | Summary | Sorted by |
+|---|---|---|---|
+| Updated | newest first (default) · oldest first | `updated ↓` · `updated ↑` | the forge |
+| Created | newest first · oldest first | `created ↓` · `created ↑` | the forge |
+| Repo | A–Z · Z–A | `repo A–Z` · `repo Z–A` | the loaded rows |
+| Status | blocked first · ready first | `status blocked first` · `status ready first` | the loaded rows |
+
+- **Sorted by the forge:** the forge returns the rows in that order, so on a capped list Created · oldest first
+  really shows the oldest PRs or MRs. Changing between these sorts reloads the list; the rows stay on screen until it
+  arrives.
+- **Loaded rows:** Repo and Status rearrange the rows already loaded (the Updated · newest first ones) without a
+  request; on a capped list the footer says `sorted within the 50 loaded`. Status · blocked first puts conflicts
+  and failed pipelines first, then blocked, needs rebase, open threads, needs approval, pipeline or checks must pass,
+  checking, ready, draft, merged and closed. Status · ready first reverses the open part (ready, checking, pipeline
+  or checks must pass, needs approval, open threads, needs rebase, blocked, failed pipelines, conflicts) and keeps
+  draft, merged and closed last. Ties stay most recently updated first.
+- Under Created the age column shows when each PR or MR was opened instead of its last update; the preview shows
+  both dates and makes the one in the column bold.
+- Each list keeps its own sort per forge, saved with its filters; a sort other than Updated · newest first marks the
+  list with `*`.
+
+![The sort menu of the Assigned to me list over the list, with Repo and Status marked as sorting the loaded rows](docs/images/sort.png)
 
 ### Detail
 
@@ -272,12 +302,13 @@ view there; when the link belongs to the other forge, the tab switches to it fir
 
 `?` lists every key in the tab. `ctrl+c` quits from anywhere.
 
-- **List:** `↑` `↓` (`k` `j`) move · `enter` open · `1`-`4` switch list · `f` filters · `/` search · `R` repos ·
-  `o` open in the browser (on the capped footer: the full list) · `y` copy URL · `r` refresh · `d` switch between
-  GitHub and GitLab (also on the error and "Can't start" screens) · `?` help · `q` close the tab
-- **Filters:** `↑` `↓` field · `←` `→` pick a state · `space` toggle it, or on a person row open the user picker ·
-  type to edit the search (on that row `R`, `q`, `r` are typed) · `R` pick repos · `enter` apply · `ctrl+r` reset
-  to the list's preset · `esc` cancel
+- **List:** `↑` `↓` (`k` `j`) move · `enter` open · `1`-`4` switch list · `f` filters · `/` search · `s` sort ·
+  `R` repos · `o` open in the browser (on the capped footer: the full list) · `y` copy URL · `r` refresh · `d`
+  switch between GitHub and GitLab (also on the error and "Can't start" screens) · `?` help · `q` close the tab
+- **Sort menu:** `↑` `↓` (`k` `j`) field · `←` `→` (`h` `l`) flip the direction · `enter` apply · `esc` cancel
+- **Filters:** `↑` `↓` field · `←` `→` pick a state (on the Sort row: change the sort) · `space` toggle it, or on
+  a person row open the user picker · type to edit the search (on that row `R`, `q`, `r` are typed) · `R` pick
+  repos · `enter` apply · `ctrl+r` reset to the list's preset · `esc` cancel
 - **Search box:** type to search title and description · `enter` done · `esc` clear the search and close
 - **Repo picker:** type to search · `↑` `↓` move · `space` toggle · `enter` done · `esc` cancel
 - **User picker:** type a name or username · `↑` `↓` move · `enter` pick and return to the form (`any` clears the
@@ -423,8 +454,9 @@ flags:
 ## Limits
 
 - One host per forge, `https` only.
-- No pagination: the newest 50 MRs (GitLab) or 30 PRs (GitHub) per state group, at most 50 repos in a filter, the
-  first 100 threads of a PR or MR (GitHub: the first 100 review threads, comments and reviews) and 100 jobs per stage.
+- No pagination: the first 50 MRs (GitLab) or 30 PRs (GitHub) per state group in the list's sort (Repo and
+  Status sort only those), at most 50 repos in a filter, the first 100 threads of a PR or MR (GitHub: the first
+  100 review threads, comments and reviews) and 100 jobs per stage.
 - Changes: the first 300 changed files (a yellow line says when there are more; `o` opens the full diff), lines
   longer than 1000 characters are cut, and a file over 1000 changed lines stays collapsed until `enter`. Diffs the
   forge itself leaves out (too large) only open in the browser.

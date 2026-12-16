@@ -2,7 +2,6 @@ query Detail($repo: ID!, $iid: String!) {
   project(fullPath: $repo) {
     mergeRequest(iid: $iid) {
       ...MRFields
-      createdAt
       assignees { nodes { username } }
       description
       labels { nodes { title } }
@@ -41,6 +40,7 @@ fragment MRFields on MergeRequest {
   reviewers { nodes { username mergeRequestInteraction { reviewState approved } } }
   sourceBranch
   targetBranch
+  createdAt
   updatedAt
   conflicts
   detailedMergeStatus

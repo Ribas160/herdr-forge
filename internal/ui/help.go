@@ -39,6 +39,7 @@ func (k keyMap) helpColumns() [][]helpSection {
 				describedEntry(k.tabs, "switch list"),
 				bindingEntry(k.filters),
 				describedEntry(k.search, "search title and description"),
+				bindingEntry(k.sort),
 				bindingEntry(k.repos),
 				describedEntry(k.browser, "open in browser (full list on the footer)"),
 				bindingEntry(k.copyURL),
@@ -67,13 +68,18 @@ func (k keyMap) helpColumns() [][]helpSection {
 		{
 			{title: "Filters", entries: []helpEntry{
 				bindingEntry(k.formUp),
-				bindingEntry(k.formLeft),
-				describedEntry(k.formToggle, "toggle state"),
-				bindingEntry(k.formPerson),
+				describedEntry(k.formLeft, "state · sort on the Sort row"),
+				describedEntry(k.formToggle, "toggle state · pick person"),
 				{key: "type", desc: "edit search"},
 				bindingEntry(k.formApply),
 				bindingEntry(k.formRepos),
 				bindingEntry(k.formReset),
+				bindingEntry(k.formCancel),
+			}},
+			{title: "Sort menu", entries: []helpEntry{
+				bindingEntry(k.formUp),
+				bindingEntry(k.sortFlip),
+				bindingEntry(k.formApply),
 				bindingEntry(k.formCancel),
 			}},
 			{title: "Search", entries: []helpEntry{
