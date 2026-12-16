@@ -45,9 +45,11 @@ Review the diff of any rewritten golden file before committing it.
   section of the version) and fails when `TAG` is not `v<manifest version>` or the section is missing.
   `herdr-forge --version` prints `main.version`; a plain `go build` reports the VCS pseudo-version, else `dev`.
 - CI (`.github/workflows/ci.yml`, push and PR): gofmt, `go vet` (also `GOOS=windows`), `go test -race` on
-  ubuntu/macos, `go test` on windows, the real build step per OS (falls back to `go build` until the manifest's
+  ubuntu, `go test` on windows, the real build step per OS (falls back to `go build` until the manifest's
   release exists), and the six cross-builds. Only `actions/checkout@v7` and `actions/setup-go@v7` (Go from
-  `go.mod`). `.gitattributes` keeps LF on Windows checkouts (goldens and fixtures compare bytes).
+  `go.mod`). No macOS runner: GitHub's hosted macOS jobs were often never picked up (15 min timeout), so macOS
+  is covered by the darwin cross-builds and by running the suite locally. `.gitattributes` keeps LF on Windows
+  checkouts (goldens and fixtures compare bytes).
 - Release: (1) bump `version` in `herdr-plugin.toml` and move the `Unreleased` notes of `CHANGELOG.md` to
   `## [<version>] - <date>` (update the compare links); `TestManifestVersionIsReleased` checks the section exists;
   (2) commit `chore: release v<version>`; (3) `git tag v<version>` and push the tag first, wait for
